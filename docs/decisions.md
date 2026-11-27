@@ -1,6 +1,8 @@
 # Decisions
 
-## Decided
+> **Everything here is a working assumption until mentors validate it.** Update this file after each mentor chat.
+
+## Working assumptions (may change)
 
 | # | Decision | Why |
 |---|---|---|

@@ -2,6 +2,8 @@
 
 Welcome aboard. The product lead is already building the **frontend on mock data**. Your area is `backend/` and `scripts/`: data, detectors and Sentinel-1 ship detection.
 
+> **Everything is subject to change until the mentors validate it,** including who the customer is. Some work is safe to start now because we need it whichever way that goes: the AIS recorder, the asset geometry, sanctions matching, Sentinel-1 ship detection and offline mode. Keep the detectors and alert wording easy to change.
+
 ## 1. Get set up (about 15 min)
 
 - [ ] Accept the GitHub invite to `hulvaton/cassini-vcv` and clone the repo.

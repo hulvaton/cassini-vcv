@@ -4,7 +4,7 @@ Our entry to the **12th CASSINI Hackathon, "EU Space for Peace and Resilience"**
 
 **One line:** an early-warning and evidence service that tells owners of subsea infrastructure (cables, pipelines) when a risky vessel, such as one from the shadow fleet, behaves dangerously over their assets. It uses live AIS and Copernicus Sentinel-1.
 
-> Customer focus is still **open**: subsea infrastructure owners or coastal authorities. We'll decide after talking to the mentors. See [docs/decisions.md](docs/decisions.md).
+> **Everything in this repo is subject to change until the mentors validate it.** That includes the customer (subsea infrastructure owners or coastal authorities), the features and the name. See [docs/decisions.md](docs/decisions.md).
 
 ## Start here (new teammate, 15 min)
 
