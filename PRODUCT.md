@@ -19,6 +19,7 @@ React + Vite + TypeScript + MapLibre GL in `frontend/`, confirmed by the product
 - **After an incident (hypothesis):** the asset manager and legal, who need evidence for a damages claim.
 - **First audience, confirmed:** the jury and mentors at the 12th CASSINI Hackathon in Espoo, who see the product on a projector during a 3-minute live pitch on 29 Nov 2026.
 - **Open:** the customer may change to coastal authorities (Border Guard, VTS) after mentor interviews.
+- **Open:** a land version for owners of power lines ("where to walk first") exists as a mock, after Fingrid's feedback on 27 Nov. See `docs/mentor-notes.md`.
 
 ## Product Purpose
 

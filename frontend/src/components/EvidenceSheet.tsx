@@ -91,7 +91,7 @@ export function EvidenceSheet({ alert, alerts, vessel: v, assets, scenario, gene
 
       <article className="sheet">
         <header className="sheet__head">
-          <p className="sheet__org">{copy.product} · {copy.strapline}</p>
+          <p className="sheet__org">{copy.product} · {copy.strapline.sea}</p>
           <h1>{copy.evidence.title}</h1>
           <p className="sheet__ref">
             {copy.feed.number} {seqNo(alert.seq)} · {asset?.name ?? 'No asset'} · {v.name} · generated {utc(generatedAt)}

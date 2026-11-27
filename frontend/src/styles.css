@@ -144,6 +144,11 @@ button { font: inherit; color: inherit; border-radius: 0; }
   to { clip-path: inset(0 0 0 0); }
 }
 
+.notice--quiet .notice__subject, .notice--quiet .notice__text { color: var(--ink-2); }
+.feed__summary { display: grid; justify-items: start; gap: 0.45rem; padding: 0.9rem var(--gutter) 1.1rem; border-bottom: 1.5px solid var(--ink); }
+.feed__summary p:not(.lead):not(.stamp) { font-size: 0.97rem; line-height: 1.46; color: var(--ink-2); }
+.linerow { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.8rem; row-gap: 0.15rem; padding: 0.65rem var(--gutter); border-bottom: 1px solid var(--rule-soft); }
+
 .watchlist .fineprint { padding: 0.7rem var(--gutter) 0.6rem; }
 .watchrow {
   display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); column-gap: 0.85rem;

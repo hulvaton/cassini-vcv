@@ -37,6 +37,7 @@
 - **Idea:** free Sentinel-1 radar shows where people and machines have been active near a power line (digging, logging, new tracks). The product tells the owner which stretch to walk first.
 - **For:** it is Fingrid's own local challenge, in their own words; walking is how they already work; free data answers "too expensive".
 - **Against:** 10 m pixels see earthworks, not a person; it will not catch sabotage in the act; the radar pipeline is unproven and the backend has not been started.
+- **Status:** a clickable mock exists in the console (Sea / Land switch). Line routes are real; the findings are samples. Nothing behind it is built.
 - **Could combine with option 1** as one product: "human activity near your assets", real-time at sea (ships), every few days on land (machines).
 
 ### A2. Who is the operator, i.e. the person inside the customer? (hypothesis)

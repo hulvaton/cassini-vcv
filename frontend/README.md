@@ -40,6 +40,8 @@ Assets, radar detections and the replay scenario come from the backend when `VIT
 | Replay scenario and its vessel | Synthetic. Always labelled "Reconstructed scenario" |
 | Sentinel-1 detections | Mock. Labelled as sample detections |
 | Live warnings | None until the backend runs the detectors |
+| Land view: 400 kV line routes, roads, towns | Real, from OpenStreetMap |
+| Land view: findings ("where to walk first") | Samples written by hand. Labelled as such. No radar pipeline exists yet |
 
 ## Rebuild the mock data
 
@@ -48,6 +50,14 @@ npm run mock:build
 ```
 
 This refetches the AIS snapshot and Balticconnector, and regenerates the scenario and the sample radar detections. The scenario's parameters (route, speeds, how far before the cable the anchor starts to drag) are at the top of section 5 in `scripts/build-mock-data.mjs`.
+
+The land view's data is built separately, from two OpenStreetMap exports (the Overpass queries are at the top of the script):
+
+```bash
+node scripts/build-land-mock.mjs --lines /path/to/lines.json --context /path/to/context.json
+```
+
+The sample findings are defined in `SPECS` in that script.
 
 To rebuild the coastline too, download Natural Earth's `ne_10m_land.geojson` and pass it in:
 
@@ -62,7 +72,7 @@ src/copy.ts            every word on screen
 src/types.ts           data shapes (draft API contract)
 src/api.ts             data loading and fallbacks
 src/lib/risk.ts        interim risk scoring
-src/components/        Masthead, AlertFeed, ChartView, SidePanel, ReplayBar, EvidenceSheet
+src/components/        Masthead, AlertFeed, ChartView, SidePanel, ReplayBar, EvidenceSheet, Land
 src/styles.css         the whole look (see ../DESIGN.md)
 ```
 

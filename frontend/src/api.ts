@@ -6,7 +6,7 @@
 //   3. the saved snapshot in public/mock (works offline)
 // Add ?offline to the address to force the saved snapshot.
 
-import type { Alert, AssetCollection, RawVessel, SarFeed, Scenario, Vessel, VesselFeed } from './types';
+import type { Alert, AssetCollection, LandData, RawVessel, SarFeed, Scenario, Vessel, VesselFeed } from './types';
 import { scoreVessel } from './lib/risk';
 
 const API = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '');
@@ -25,6 +25,7 @@ const mock = <T,>(file: string) => getJson<T>(`/mock/${file}`);
 
 export const loadAssets = () => (API ? getJson<AssetCollection>(`${API}/assets`) : mock<AssetCollection>('assets.geojson'));
 export const loadSar = () => (API ? getJson<SarFeed>(`${API}/sar`) : mock<SarFeed>('sar.json'));
+export const loadLand = () => (API ? getJson<LandData>(`${API}/land`) : mock<LandData>('land.json'));
 export const loadScenario = () =>
   API ? getJson<Scenario>(`${API}/scenarios/anchor-drag-estlink-2`) : mock<Scenario>('scenario.json');
 

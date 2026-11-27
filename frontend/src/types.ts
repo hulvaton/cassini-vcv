@@ -152,5 +152,57 @@ export interface VesselFeed {
   sanctionsConnected: boolean;
 }
 
-export type Selection = { kind: 'vessel'; mmsi: number } | { kind: 'sar'; id: string } | null;
+export type Selection = { kind: 'vessel'; mmsi: number } | { kind: 'sar'; id: string } | { kind: 'finding'; id: string } | null;
 export type Mode = 'live' | 'replay';
+export type Domain = 'sea' | 'land';
+
+// ---------- land view: "where to walk first" ----------
+
+/** first = walk this stretch first; round = include in this inspection round; noted = no visit needed */
+export type LandPriority = 'first' | 'round' | 'noted';
+
+/** One place where radar shows human activity near a line. GET /land returns LandData. */
+export interface LandFinding {
+  id: string;
+  seq: number;
+  priority: LandPriority;
+  kind: 'earthworks' | 'tracks' | 'logging' | 'construction' | 'other';
+  title: string;
+  reason: string; // one plain-language sentence or two
+  action: string;
+  lineId: string;
+  lineName: string;
+  lon: number;
+  lat: number;
+  distanceM: number; // from the line
+  areaHa: number | null;
+  firstSeen: number; // epoch ms of the radar pass that first showed it
+  lastPass: number;
+  /** null = no declared work (forestry, excavation) matches */
+  declaredWork: string | null;
+  where: string; // "6 km north-east of Loviisa"
+  stretchKm: number;
+  stretch: [number, number][]; // the section of line to walk, [lon, lat]
+  score: number; // 0-100
+  factors: RiskFactor[];
+  mock: boolean;
+}
+export interface LandLineGroup {
+  id: string;
+  name: string;
+  voltageKv: number;
+  operator: string | null;
+  lengthKm: number;
+}
+export interface LandData {
+  mock: boolean;
+  note: string;
+  lastPass: number;
+  watchedKm: number;
+  bounds: [[number, number], [number, number]];
+  lines: FeatureCollection<LineString, { id: string; name: string; operator: string | null; voltageKv: number }>;
+  lineGroups: LandLineGroup[];
+  roads: FeatureCollection<LineString, { kind: string }>;
+  places: { name: string; lon: number; lat: number }[];
+  findings: LandFinding[];
+}

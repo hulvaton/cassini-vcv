@@ -19,6 +19,12 @@ Add a section after every mentor chat. Keep their words separate from our readin
 - "Too slow" is true for catching someone in the act. It may not be true for deciding where to walk first.
 - Walking is the sensor they trust. A product that aims the walking fits how they work. A product that claims to replace it does not.
 
+**A mock to show them:** the console now has a **Sea / Land** switch (top of the screen). Land shows real Fingrid 400 kV line routes from OpenStreetMap and five *sample* findings ranked as "where to walk first". A way to use it in two minutes:
+
+1. Open Land. Say: "You told us the threat is people and that you check by walking. This is our guess at what would help: free radar every few days, pointing at where machines have been working near a line."
+2. Click finding No. 001. Say: "These five are made up. If they were real, would this change where you send people this week?"
+3. Then stop talking and write down what they say. The useful answers are "no, because…" and "yes, if it also…".
+
 **Still to ask them:**
 
 1. How do you decide where to walk this week: a fixed cycle, or by risk? How many km a year, and what does a km cost?

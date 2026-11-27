@@ -5,7 +5,8 @@ import type { AlertLevel, AssetKind, RiskLevel } from './types';
 
 export const copy = {
   product: 'Ankkuri',
-  strapline: 'Subsea asset watch · Gulf of Finland',
+  strapline: { sea: 'Subsea asset watch · Gulf of Finland', land: 'Power line watch · Southern Finland' },
+  domain: { sea: 'Sea', land: 'Land' },
 
   mode: { live: 'Live', replay: 'Replay' },
   layers: { title: 'Chart layers', corridors: 'Asset corridors', sar: 'Sentinel-1 detections' },
@@ -18,6 +19,8 @@ export const copy = {
     sarMock: 'Sentinel-1: sample detections, not real results',
     sarReal: (when: string) => `Sentinel-1 pass ${when}`,
     loading: 'Loading data',
+    landMock: (when: string) => `Sentinel-1: sample findings, not real results. Sample pass ${when}.`,
+    landRoutes: 'Line routes, roads and towns are real, from OpenStreetMap.',
   },
 
   feed: {
@@ -123,6 +126,30 @@ export const copy = {
     ],
   },
 
-  attribution: 'Land: Natural Earth. AIS: Fintraffic Digitraffic, CC BY 4.0. Pipeline: EMODnet Human Activities. Cable routes approximate.',
+  land: {
+    feedTitle: 'Where to walk first',
+    summaryUnit: 'km to walk first',
+    summaryBody: (stretches: number, watchedKm: number) =>
+      `${stretches} ${stretches === 1 ? 'stretch' : 'stretches'}, out of ${watchedKm} km of line watched. Each one is a place where radar shows people or machines at work near a line.`,
+    priority: { first: 'Walk first', round: 'This round', noted: 'Noted' },
+    firstSeen: 'seen',
+    sample: 'Sample finding. Not a real Sentinel-1 result.',
+    scoreTitle: 'Priority score',
+    todo: 'What to do',
+    details: 'Details',
+    line: 'Line',
+    distance: 'Distance from line',
+    area: 'Area changed',
+    firstSeenLong: 'First seen',
+    lastPass: 'Latest pass',
+    declared: 'Declared work',
+    declaredNone: 'None found',
+    stretch: 'Stretch to walk',
+    linesTitle: 'Lines watched',
+    moreLines: (n: number) => `And ${n} more.`,
+    linesNote: 'Line routes are from OpenStreetMap. A real customer would load its own routes. Sentinel-1 radar passes over the same track every 6 days, in the dark and through cloud, at no cost.',
+  },
+
+  attribution: 'Land: Natural Earth. AIS: Fintraffic Digitraffic, CC BY 4.0. Pipeline: EMODnet. Power lines, roads, towns: OpenStreetMap contributors. Cable routes approximate.',
   loadError: 'Could not load the data. Check that the mock files exist (npm run mock:build) or that the backend is running.',
 };

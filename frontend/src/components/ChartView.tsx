@@ -4,7 +4,8 @@ import type { GeoJSONSource, PointLike, StyleSpecification } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Feature, FeatureCollection } from 'geojson';
-import type { AssetCollection, SarDetection, Selection, Vessel } from '../types';
+import type { AssetCollection, LandFinding, SarDetection, Selection, Vessel } from '../types';
+import { seqNo } from '../lib/format';
 import { AREA_BOUNDS, type CorridorCollection } from '../lib/geo';
 import { copy } from '../copy';
 
@@ -14,6 +15,7 @@ setWorkerUrl(workerUrl);
 const C = {
   sea: '#e9f1f5', land: '#f1e4b4', coast: '#8c7b45', ink: '#111417', inkSoft: '#5a626a',
   magenta: '#b5237c', magentaText: '#8f1a61', red: '#c4161c', amber: '#d98a00', seaText: '#5b7f97',
+  road: '#cdb878', walk: '#f2b430',
 };
 
 export interface Focus {
@@ -29,7 +31,16 @@ export interface ReplayLayer {
   faultPoint: [number, number] | null;
   faultAssetId: string | null;
 }
+/** Everything the land view draws. Null in the sea view. */
+export interface LandLayer {
+  lines: FeatureCollection;
+  roads: FeatureCollection;
+  places: { name: string; lon: number; lat: number }[];
+  findings: LandFinding[];
+  stretches: [number, number][][];
+}
 interface Props {
+  land: LandLayer | null;
   assets: AssetCollection | null;
   corridors: CorridorCollection | null;
   vessels: Vessel[];
@@ -60,6 +71,7 @@ const PLACES: FeatureCollection = {
     ['Ust-Luga', 28.3, 59.67], ['Primorsk', 28.61, 60.36], ['Vyborg', 28.75, 60.71], ['St Petersburg', 30.2, 59.94],
   ].map(([name, lon, lat]) => point(lon as number, lat as number, { name, kind: 'town' })),
 };
+const CHART_PLACE_NAMES = new Set(PLACES.features.map((f) => String(f.properties?.name)));
 const SEA_LABELS: FeatureCollection = {
   type: 'FeatureCollection',
   features: [point(27.75, 60.04, { name: 'GULF OF FINLAND' })],
@@ -132,6 +144,28 @@ const wave = (color: string, lw: number, amp: number) =>
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
+  });
+// Overhead power line, as on charts: a line with pylon circles.
+const pylon = (color: string) =>
+  drawImage(30, 10, (ctx) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(-1, 5); ctx.lineTo(31, 5);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(15, 5, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.stroke();
+  });
+const square = (d: number, fill: string, stroke: string, lw: number) =>
+  drawImage(d, d, (ctx) => {
+    ctx.fillStyle = fill;
+    ctx.fillRect(lw, lw, d - 2 * lw, d - 2 * lw);
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = stroke;
+    ctx.strokeRect(lw / 2 + 0.5, lw / 2 + 0.5, d - lw - 1, d - lw - 1);
   });
 const faultMark = () =>
   drawImage(26, 26, (ctx) => {
@@ -216,8 +250,12 @@ export function ChartView(props: Props) {
       add('wave', wave(C.magenta, 1.9, 2.8));
       add('wave-thin', wave(C.magenta, 1.3, 2.2));
       add('fault-x', faultMark());
+      add('pylon', pylon(C.magenta));
+      add('finding-first', square(22, C.walk, C.ink, 2.4));
+      add('finding-round', square(18, '#ffffff', C.ink, 2.2));
+      add('finding-noted', square(13, '#ffffff', C.inkSoft, 1.5));
 
-      for (const id of ['graticule', 'corridors', 'assets', 'places', 'sea-labels', 'sar', 'vessels', 'track', 'course', 'scenario', 'fault', 'selected']) {
+      for (const id of ['graticule', 'corridors', 'assets', 'places', 'sea-labels', 'sar', 'vessels', 'track', 'course', 'scenario', 'fault', 'selected', 'land-roads', 'land-lines', 'land-places', 'land-stretches', 'land-findings']) {
         map.addSource(id, { type: 'geojson', data: EMPTY });
       }
       (map.getSource('graticule') as GeoJSONSource).setData(GRATICULE);
@@ -225,6 +263,7 @@ export function ChartView(props: Props) {
       (map.getSource('sea-labels') as GeoJSONSource).setData(SEA_LABELS);
 
       map.addLayer({ id: 'graticule', type: 'line', source: 'graticule', paint: { 'line-color': 'rgba(17,20,23,0.08)', 'line-width': 0.6 } });
+      map.addLayer({ id: 'land-roads', type: 'line', source: 'land-roads', paint: { 'line-color': C.road, 'line-width': ['case', ['==', ['get', 'kind'], 'motorway'], 1.8, 1.2] } });
       map.addLayer({
         id: 'sea-labels', type: 'symbol', source: 'sea-labels',
         layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Italic'], 'text-size': 15, 'text-letter-spacing': 0.42 },
@@ -241,6 +280,21 @@ export function ChartView(props: Props) {
         layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Italic'], 'text-size': 12.5, 'text-offset': [0, -1.05] },
         paint: { 'text-color': C.magentaText, 'text-halo-color': 'rgba(255,255,255,0.9)', 'text-halo-width': 1.6 },
       });
+      map.addLayer({ id: 'land-lines-casing', type: 'line', source: 'land-lines', paint: { 'line-color': C.magenta, 'line-opacity': 0.1, 'line-width': 14 } });
+      map.addLayer({ id: 'land-lines', type: 'line', source: 'land-lines', paint: { 'line-pattern': 'pylon', 'line-width': 10 } });
+      map.addLayer({
+        id: 'land-line-labels', type: 'symbol', source: 'land-lines',
+        layout: { 'symbol-placement': 'line', 'symbol-spacing': 520, 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Italic'], 'text-size': 12, 'text-offset': [0, -1.05] },
+        paint: { 'text-color': C.magentaText, 'text-halo-color': 'rgba(255,255,255,0.9)', 'text-halo-width': 1.6 },
+      });
+      map.addLayer({ id: 'land-stretch-casing', type: 'line', source: 'land-stretches', layout: { 'line-cap': 'round' }, paint: { 'line-color': C.ink, 'line-width': 10 } });
+      map.addLayer({ id: 'land-stretch', type: 'line', source: 'land-stretches', layout: { 'line-cap': 'round' }, paint: { 'line-color': C.walk, 'line-width': 5.5 } });
+      map.addLayer({ id: 'land-place-dots', type: 'circle', source: 'land-places', paint: { 'circle-radius': 2.6, 'circle-color': C.ink } });
+      map.addLayer({
+        id: 'land-place-labels', type: 'symbol', source: 'land-places',
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 12.5, 'text-anchor': 'bottom-left', 'text-offset': [0.35, -0.2] },
+        paint: { 'text-color': C.ink, 'text-halo-color': 'rgba(255,255,255,0.85)', 'text-halo-width': 1.4 },
+      });
       map.addLayer({ id: 'place-dots', type: 'circle', source: 'places', paint: { 'circle-radius': 2.6, 'circle-color': C.ink } });
       map.addLayer({
         id: 'place-labels', type: 'symbol', source: 'places',
@@ -255,6 +309,14 @@ export function ChartView(props: Props) {
           'text-anchor': 'left', 'text-offset': [1.1, 0], 'text-optional': true,
         },
         paint: { 'text-color': C.ink, 'text-halo-color': '#fff', 'text-halo-width': 1.8 },
+      });
+      map.addLayer({
+        id: 'land-findings', type: 'symbol', source: 'land-findings',
+        layout: {
+          'icon-image': ['concat', 'finding-', ['get', 'priority']], 'icon-allow-overlap': true, 'symbol-sort-key': ['get', 'score'],
+          'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 13.5, 'text-anchor': 'left', 'text-offset': [1.15, 0], 'text-allow-overlap': true,
+        },
+        paint: { 'text-color': C.ink, 'text-halo-color': '#fff', 'text-halo-width': 2 },
       });
       map.addLayer({
         id: 'vessels', type: 'symbol', source: 'vessels',
@@ -288,12 +350,13 @@ export function ChartView(props: Props) {
         paint: { 'text-color': C.ink, 'text-halo-color': '#fff', 'text-halo-width': 2 },
       });
 
-      const hitLayers = ['scenario', 'vessels', 'sar'];
+      const hitLayers = ['scenario', 'vessels', 'sar', 'land-findings'];
       const hitBox = (p: { x: number; y: number }): [PointLike, PointLike] => [[p.x - 7, p.y - 7], [p.x + 7, p.y + 7]];
       map.on('click', (e) => {
         const hit = map.queryRenderedFeatures(hitBox(e.point), { layers: hitLayers })[0];
         if (!hit) return onSelectRef.current(null);
-        if (hit.layer.id === 'sar') onSelectRef.current({ kind: 'sar', id: String(hit.properties.id) });
+        if (hit.layer.id === 'land-findings') onSelectRef.current({ kind: 'finding', id: String(hit.properties.id) });
+        else if (hit.layer.id === 'sar') onSelectRef.current({ kind: 'sar', id: String(hit.properties.id) });
         else onSelectRef.current({ kind: 'vessel', mmsi: Number(hit.properties.mmsi) });
       });
       map.on('mousemove', (e) => {
@@ -323,7 +386,7 @@ export function ChartView(props: Props) {
   useEffect(() => {
     if (!ready) return;
     const map = mapRef.current!;
-    for (const id of ['corridor-fill', 'corridor-line']) map.setLayoutProperty(id, 'visibility', props.showCorridors ? 'visible' : 'none');
+    for (const id of ['corridor-fill', 'corridor-line', 'land-lines-casing']) map.setLayoutProperty(id, 'visibility', props.showCorridors ? 'visible' : 'none');
     map.setLayoutProperty('sar', 'visibility', props.showSar ? 'visible' : 'none');
   }, [ready, props.showCorridors, props.showSar]);
 
@@ -355,6 +418,17 @@ export function ChartView(props: Props) {
     setData('fault', { type: 'FeatureCollection', features: r.faultPoint ? [point(r.faultPoint[0], r.faultPoint[1])] : [] });
     map.setFilter('asset-fault', ['==', ['get', 'id'], r.faultAssetId ?? '']);
   }, [ready, props.replay]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const l = props.land;
+    const fc = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
+    setData('land-roads', l?.roads ?? EMPTY);
+    setData('land-lines', l?.lines ?? EMPTY);
+    setData('land-places', fc(l ? l.places.filter((p) => !CHART_PLACE_NAMES.has(p.name)).map((p) => point(p.lon, p.lat, { name: p.name })) : []));
+    setData('land-stretches', fc(l ? l.stretches.map((s) => line(s)) : []));
+    setData('land-findings', fc(l ? l.findings.map((f) => point(f.lon, f.lat, { id: f.id, priority: f.priority, score: f.score, label: `No. ${seqNo(f.seq)}` })) : []));
+  }, [ready, props.land]);
 
   useEffect(() => {
     if (!ready) return;

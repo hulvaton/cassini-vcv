@@ -63,6 +63,8 @@ Rules:
 - Vessels: arrowheads pointing along their heading; dots when stopped. White with a grey outline for low risk, amber for elevated, red for high. Background traffic in replay is dimmed.
 - Radar detections: small grey diamonds when they match an AIS position; a bold black diamond labelled "No AIS match" when they don't.
 - A faulted asset: a red dashed line over the cable, with a red cross at the fault point.
+- Power lines on land: a magenta line with small pylon circles. Roads: thin lines a shade darker than the land.
+- Land findings: numbered squares. Amber for "walk first", white for the rest. The stretch to walk is a thick amber line with an ink edge. Nothing on land is red, because a finding is days old, not an emergency.
 
 ## Motion
 

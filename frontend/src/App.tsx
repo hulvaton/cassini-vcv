@@ -1,18 +1,21 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { Alert, AssetCollection, Mode, SarFeed, Scenario, Selection, Vessel, VesselFeed } from './types';
-import { loadAlerts, loadAssets, loadLiveVessels, loadSar, loadScenario, loadSnapshotVessels } from './api';
+import type { Alert, AssetCollection, Domain, LandData, Mode, SarDetection, SarFeed, Scenario, Selection, Vessel, VesselFeed } from './types';
+import { loadAlerts, loadAssets, loadLand, loadLiveVessels, loadSar, loadScenario, loadSnapshotVessels } from './api';
 import { AREA_BOUNDS, buildCorridors, corridorAt, interpolateTrack, trackBounds } from './lib/geo';
 import { levelFor } from './lib/risk';
 import { ago, utc } from './lib/format';
 import { copy } from './copy';
 import { Masthead } from './components/Masthead';
 import { AlertFeed } from './components/AlertFeed';
-import { ChartView, type Focus, type ReplayLayer } from './components/ChartView';
+import { ChartView, type Focus, type LandLayer, type ReplayLayer } from './components/ChartView';
+import { FindingPanel, LinesPanel, WalkFeed } from './components/Land';
 import { AssetsPanel, SarPanel, VesselPanel } from './components/SidePanel';
 import { ReplayBar } from './components/ReplayBar';
 import { EvidenceSheet } from './components/EvidenceSheet';
 
 const LIVE_POLL_MS = 30_000;
+const NO_VESSELS: Vessel[] = [];
+const NO_SAR: SarDetection[] = [];
 const SEVERITY = { watch: 1, warning: 2, critical: 3 } as const;
 /** The earliest of the most severe warnings: what an evidence pack is about. */
 const mostSevere = (list: Alert[]) =>
@@ -25,8 +28,10 @@ export default function App() {
   const [liveAlerts, setLiveAlerts] = useState<Alert[]>([]);
   const [sar, setSar] = useState<SarFeed | null>(null);
   const [scenario, setScenario] = useState<Scenario | null>(null);
+  const [land, setLand] = useState<LandData | null>(null);
   const [failed, setFailed] = useState(false);
 
+  const [domain, setDomain] = useState<Domain>('sea');
   const [mode, setMode] = useState<Mode>('live');
   const [layers, setLayers] = useState({ corridors: true, sar: false });
   const [selected, setSelected] = useState<Selection>(null);
@@ -44,6 +49,7 @@ export default function App() {
     loadSar().then(setSar).catch(() => undefined);
     loadScenario().then(setScenario).catch(() => undefined);
     loadSnapshotVessels().then(setSnapshot).catch(() => undefined);
+    loadLand().then(setLand).catch(() => undefined);
   }, []);
 
   useEffect(() => {
@@ -141,9 +147,24 @@ export default function App() {
 
   const selectedVessel = selected?.kind === 'vessel' ? findVessel(selected.mmsi) : null;
   const selectedSar = selected?.kind === 'sar' ? (sar?.detections.find((d) => d.id === selected.id) ?? null) : null;
+  const selectedFinding = selected?.kind === 'finding' ? (land?.findings.find((f) => f.id === selected.id) ?? null) : null;
   const selectedPoint: [number, number] | null = selectedVessel
     ? [selectedVessel.lon, selectedVessel.lat]
-    : selectedSar ? [selectedSar.lon, selectedSar.lat] : null;
+    : selectedSar ? [selectedSar.lon, selectedSar.lat]
+    : selectedFinding ? [selectedFinding.lon, selectedFinding.lat] : null;
+
+  // ---- land view ----
+  const selectedFindingId = selectedFinding?.id ?? null;
+  const landLayer = useMemo<LandLayer | null>(() => {
+    if (domain !== 'land' || !land) return null;
+    return {
+      lines: land.lines,
+      roads: land.roads,
+      places: land.places,
+      findings: land.findings,
+      stretches: land.findings.filter((f) => f.priority === 'first' || f.id === selectedFindingId).map((f) => f.stretch),
+    };
+  }, [domain, land, selectedFindingId]);
   const currentAlert = selectedVessel
     ? ([...alerts].reverse().find((a) => a.mmsi === selectedVessel.mmsi && a.kind === 'alert') ?? null)
     : null;
@@ -177,6 +198,20 @@ export default function App() {
     const lats = pts.map((p) => p[1]);
     setFocus({ nonce: nonce(), bounds: [[Math.min(...lons) - 0.15, Math.min(...lats) - 0.08], [Math.max(...lons) + 0.15, Math.max(...lats) + 0.08]] });
   };
+  const changeDomain = (next: Domain) => {
+    if (next === domain) return;
+    setDomain(next);
+    setPlaying(false);
+    setEvidence(null);
+    setSelected(null);
+    if (next === 'land' && land) setFocus({ nonce: nonce(), bounds: land.bounds });
+    else setFocus({ nonce: nonce(), bounds: mode === 'replay' && scenario ? trackBounds(scenario.track) : AREA_BOUNDS });
+  };
+  const selectFinding = (id: string) => {
+    setSelected({ kind: 'finding', id });
+    const f = land?.findings.find((x) => x.id === id);
+    if (f) setFocus({ nonce: nonce(), center: [f.lon, f.lat], zoom: 11.5 });
+  };
   const togglePlay = useCallback(() => {
     if (!scenario) return;
     setT((prev) => (prev >= scenario.durationS ? 0 : prev));
@@ -190,22 +225,25 @@ export default function App() {
         if (evidence) setEvidence(null);
         else setSelected(null);
       }
-      if (e.key === ' ' && mode === 'replay' && !evidence && !['BUTTON', 'INPUT', 'A'].includes(el.tagName)) {
+      if (e.key === ' ' && domain === 'sea' && mode === 'replay' && !evidence && !['BUTTON', 'INPUT', 'A'].includes(el.tagName)) {
         e.preventDefault();
         togglePlay();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [mode, evidence, togglePlay]);
+  }, [domain, mode, evidence, togglePlay]);
 
   // ---- status line ----
   const statusLines: string[] = [];
-  if (mode === 'replay') statusLines.push(copy.status.replay);
+  if (domain === 'land') {
+    if (land) statusLines.push(copy.status.landMock(utc(land.lastPass)), copy.status.landRoutes);
+    else statusLines.push(copy.status.loading);
+  } else if (mode === 'replay') statusLines.push(copy.status.replay);
   else if (!live) statusLines.push(copy.status.loading);
   else if (live.source === 'snapshot') statusLines.push(copy.status.snapshot(utc(live.fetchedAt)));
   else statusLines.push(copy.status[live.source](ago(live.fetchedAt, now)));
-  if (layers.sar && sar) statusLines.push(sar.mock ? copy.status.sarMock : copy.status.sarReal(utc(sar.detections[0]?.acquiredAt ?? now)));
+  if (domain === 'sea' && layers.sar && sar) statusLines.push(sar.mock ? copy.status.sarMock : copy.status.sarReal(utc(sar.detections[0]?.acquiredAt ?? now)));
 
   if (evidence && selectedVessel) {
     return (
@@ -224,15 +262,21 @@ export default function App() {
   return (
     <div className={`console console--${mode}`}>
       <Masthead
+        domain={domain}
+        onDomain={changeDomain}
+        landAvailable={land != null}
         mode={mode}
         onMode={changeMode}
         replayAvailable={scenario != null}
         statusLines={statusLines}
-        notLive={mode === 'replay' || live?.source === 'snapshot'}
+        notLive={domain === 'land' || mode === 'replay' || live?.source === 'snapshot'}
         layers={layers}
         onLayers={setLayers}
       />
 
+      {domain === 'land' && land ? (
+        <WalkFeed land={land} selectedId={selectedFindingId} onSelect={selectFinding} />
+      ) : (
       <AlertFeed
         mode={mode}
         alerts={alerts}
@@ -244,6 +288,7 @@ export default function App() {
         selected={selected}
         onSelectVessel={selectVessel}
       />
+      )}
 
       {failed && !assets ? (
         <section className="chart chart--error"><p>{copy.loadError}</p></section>
@@ -251,20 +296,23 @@ export default function App() {
         <ChartView
           assets={assets}
           corridors={corridors}
-          vessels={vessels}
+          land={landLayer}
+          vessels={domain === 'land' ? NO_VESSELS : vessels}
           dimVessels={mode === 'replay'}
-          sar={sar?.detections ?? []}
+          sar={domain === 'land' ? NO_SAR : (sar?.detections ?? NO_SAR)}
           showCorridors={layers.corridors}
           showSar={layers.sar}
           selected={selected}
           selectedPoint={selectedPoint}
-          replay={replay?.layer ?? null}
+          replay={domain === 'land' ? null : (replay?.layer ?? null)}
           focus={focus}
           onSelect={setSelected}
         />
       )}
 
-      {selectedVessel ? (
+      {domain === 'land' ? (
+        selectedFinding ? <FindingPanel finding={selectedFinding} onClose={() => setSelected(null)} /> : <LinesPanel land={land} />
+      ) : selectedVessel ? (
         <VesselPanel
           vessel={selectedVessel}
           alert={currentAlert}
@@ -285,7 +333,7 @@ export default function App() {
         <AssetsPanel assets={assets} faultAssetId={replay?.faulted ? scenario!.faultAssetId : null} onFocus={focusAsset} />
       )}
 
-      {mode === 'replay' && scenario && (
+      {domain === 'sea' && mode === 'replay' && scenario && (
         <ReplayBar
           scenario={scenario}
           t={t}
