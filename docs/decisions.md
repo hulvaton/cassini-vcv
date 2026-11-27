@@ -33,7 +33,17 @@
 - The core feature changes from "alert me about my cable" to "prioritise which of today's N risky vessels to check or contact" (insurance, flag, behaviour).
 - The evidence pack becomes a "boarding or inquiry brief".
 
+### A2. Who is the operator, i.e. the person inside the customer? (hypothesis)
+
+- **Daily user:** the security duty officer or the 24/7 grid control room. They get the alert and decide whether to escalate.
+- **Buyer:** the head of security, or the owner of the interconnector assets.
+- **After an incident:** the asset manager and legal, who use the evidence pack.
+- **What the operator actually does:** they can't stop a ship. They escalate to Fintraffic VTS (which can radio the ship) and to the Border Guard.
+- **Risk:** maybe nobody watches a map all day, and they only want push alerts plus evidence. In that case the console is a demo and analyst view, and the product is the alert itself.
+
 ### B. Stack (tech lead to confirm)
+
+**Frontend (product lead, decided 27 Nov):** React + Vite + TypeScript + MapLibre. Light theme for the projector. OpenFreeMap basemap when online, with a bundled coastline GeoJSON as the offline fallback. The frontend's `src/types.ts` is the **draft** API contract for the tech lead to sign off.
 
 The default in the prompt is a Python/FastAPI backend with a React, Vite and MapLibre frontend, using SQLite. Change it if the tech lead prefers something else.
 

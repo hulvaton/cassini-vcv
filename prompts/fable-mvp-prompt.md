@@ -71,9 +71,9 @@ Put every threshold in a single `config.yaml`.
 - AIS gap longer than 30 min in the last 24 h
 - position-integrity flags
 
-**Behaviour detectors** (evaluated only near assets):
+**Behaviour detectors** (evaluated near assets, except the anchor-drag signature, which runs everywhere so we can warn *before* the ship reaches a cable):
 - **Corridor approach / entry:** the vessel is inside the buffer, or projected to enter it within 15 min.
-- **Anchor-drag signature:** inside the buffer **and** SOG between 0.5 and 6 kn for more than 10 min **and** at least one of the following:
+- **Anchor-drag signature:** anywhere in the area **and** SOG between 0.5 and 6 kn for more than 10 min **and** at least one of the following (if the projected track crosses an asset, raise a WARNING with an ETA; inside the buffer, raise CRITICAL):
   - navStat = 1 (at anchor) while moving
   - SOG has dropped well below the vessel's own previous-hour mean
   - heading and COG diverge by more than 30°
@@ -97,7 +97,7 @@ Put every threshold in a single `config.yaml`.
 
 The app is an operator console, not a hobby map:
 - **Left:** the alert feed, with severity, time and a one-line reason.
-- **Centre:** a MapLibre GL map on a dark basemap, with assets shown as bright lines plus their buffers, vessels as risk-coloured markers, and an optional SAR layer.
+- **Centre:** a MapLibre GL map on a **light** basemap (dark UIs wash out on projectors). Use OpenFreeMap when online and fall back to a bundled Gulf of Finland coastline GeoJSON when offline. Show assets as strong blue lines plus their buffers, vessels as risk-coloured markers, and an optional SAR layer.
 - **Right:** the selected vessel's card: name, IMO, flag and type, the risk breakdown, the last 2 h of track, the recommended action and an "Export evidence" button.
 - **Top:** a Live / Replay toggle, with a timeline scrubber in Replay. Show the age of the data ("AIS updated 12 s ago", "Sentinel-1 pass: 28 Nov 05:12 UTC").
 

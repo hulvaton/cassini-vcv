@@ -16,6 +16,7 @@ Rules of thumb:
 5. What would make you ignore an alert? How many false alarms per week can you tolerate?
 6. For the damages claim, what evidence did you need, and what was hard to get?
 7. Who owns this risk and this budget: security, asset management or the control room?
+7b. Who would actually look at a screen like this? Or should it only push alerts to someone (by SMS, email, or into the control-room system)?
 8. Would you share your as-laid cable routes with a vendor? Under what conditions?
 9. Compared with a €50–60M repair, what would continuous monitoring be worth to you per year? (Let them say a number first.)
 10. Would you try a pilot? Who else should we talk to?

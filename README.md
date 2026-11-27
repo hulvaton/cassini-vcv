@@ -56,8 +56,11 @@ There is no "technical complexity" criterion. The submission contains:
 ## Repo layout
 
 ```
+frontend/   the operator console (runs on mock and live data, see frontend/README.md)
 docs/       research brief, decisions, data sources, interview guide
 prompts/    prompts for the coding agent
+PRODUCT.md  who it's for and what it does (working assumptions)
+DESIGN.md   how the console looks and why
 ```
 
-The application code will be scaffolded by the coding agent from `prompts/fable-mvp-prompt.md`.
+The backend (`backend/`, `scripts/`) is still to be built by the tech lead.

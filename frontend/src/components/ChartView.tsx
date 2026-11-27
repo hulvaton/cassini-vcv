@@ -1,0 +1,380 @@
+import { useEffect, useRef, useState } from 'react';
+import { Map as MapLibreMap, NavigationControl, ScaleControl, setWorkerUrl } from 'maplibre-gl';
+import type { GeoJSONSource, PointLike, StyleSpecification } from 'maplibre-gl';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import type { Feature, FeatureCollection } from 'geojson';
+import type { AssetCollection, SarDetection, Selection, Vessel } from '../types';
+import { AREA_BOUNDS, type CorridorCollection } from '../lib/geo';
+import { copy } from '../copy';
+
+setWorkerUrl(workerUrl);
+
+// Paper-chart colours. Cables are magenta wavy lines, as on real nautical charts.
+const C = {
+  sea: '#e9f1f5', land: '#f1e4b4', coast: '#8c7b45', ink: '#111417', inkSoft: '#5a626a',
+  magenta: '#b5237c', magentaText: '#8f1a61', red: '#c4161c', amber: '#d98a00', seaText: '#5b7f97',
+};
+
+export interface Focus {
+  nonce: number;
+  bounds?: [[number, number], [number, number]];
+  center?: [number, number];
+  zoom?: number;
+}
+export interface ReplayLayer {
+  vessel: Vessel;
+  trail: [number, number][];
+  course: [number, number][] | null;
+  faultPoint: [number, number] | null;
+  faultAssetId: string | null;
+}
+interface Props {
+  assets: AssetCollection | null;
+  corridors: CorridorCollection | null;
+  vessels: Vessel[];
+  dimVessels: boolean;
+  sar: SarDetection[];
+  showCorridors: boolean;
+  showSar: boolean;
+  selected: Selection;
+  selectedPoint: [number, number] | null;
+  replay: ReplayLayer | null;
+  focus: Focus | null;
+  onSelect: (s: Selection) => void;
+}
+
+const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] };
+const point = (lon: number, lat: number, properties: Record<string, unknown> = {}): Feature => ({
+  type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties,
+});
+const line = (coordinates: [number, number][], properties: Record<string, unknown> = {}): Feature => ({
+  type: 'Feature', geometry: { type: 'LineString', coordinates }, properties,
+});
+
+const PLACES: FeatureCollection = {
+  type: 'FeatureCollection',
+  features: [
+    ['Helsinki', 24.94, 60.17], ['Tallinn', 24.75, 59.44], ['Porvoo', 25.66, 60.39], ['Kotka', 26.95, 60.47],
+    ['Hanko', 22.97, 59.82], ['Inkoo', 24.0, 60.05], ['Paldiski', 24.05, 59.35], ['Kunda', 26.53, 59.5],
+    ['Ust-Luga', 28.3, 59.67], ['Primorsk', 28.61, 60.36], ['Vyborg', 28.75, 60.71], ['St Petersburg', 30.2, 59.94],
+  ].map(([name, lon, lat]) => point(lon as number, lat as number, { name, kind: 'town' })),
+};
+const SEA_LABELS: FeatureCollection = {
+  type: 'FeatureCollection',
+  features: [point(27.75, 60.04, { name: 'GULF OF FINLAND' })],
+};
+const GRATICULE: FeatureCollection = {
+  type: 'FeatureCollection',
+  features: [
+    ...Array.from({ length: 12 }, (_, i) => line([[20 + i, 58], [20 + i, 62]])),
+    ...Array.from({ length: 8 }, (_, i) => line([[20, 58.5 + i * 0.5], [32, 58.5 + i * 0.5]])),
+  ],
+};
+
+function drawImage(w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void): ImageData {
+  const canvas = document.createElement('canvas');
+  canvas.width = w * 2;
+  canvas.height = h * 2;
+  const ctx = canvas.getContext('2d')!;
+  ctx.scale(2, 2);
+  draw(ctx);
+  return ctx.getImageData(0, 0, canvas.width, canvas.height);
+}
+// AIS target: an arrowhead pointing north, rotated to the vessel's heading.
+const arrow = (w: number, h: number, fill: string, stroke: string, lw: number) =>
+  drawImage(w, h, (ctx) => {
+    ctx.beginPath();
+    ctx.moveTo(w / 2, 1.5);
+    ctx.lineTo(w - 1.5, h - 1.5);
+    ctx.lineTo(w / 2, h - 5);
+    ctx.lineTo(1.5, h - 1.5);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  });
+const dot = (d: number, fill: string, stroke: string, lw: number) =>
+  drawImage(d, d, (ctx) => {
+    ctx.beginPath();
+    ctx.arc(d / 2, d / 2, d / 2 - lw, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  });
+const diamond = (d: number, stroke: string, lw: number) =>
+  drawImage(d, d, (ctx) => {
+    ctx.beginPath();
+    ctx.moveTo(d / 2, lw);
+    ctx.lineTo(d - lw, d / 2);
+    ctx.lineTo(d / 2, d - lw);
+    ctx.lineTo(lw, d / 2);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fill();
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  });
+const wave = (color: string, lw: number, amp: number) =>
+  drawImage(24, 10, (ctx) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lw;
+    ctx.beginPath();
+    for (let x = -1; x <= 25; x += 0.5) {
+      const y = 5 + amp * Math.sin((x / 24) * Math.PI * 2);
+      if (x === -1) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  });
+const faultMark = () =>
+  drawImage(26, 26, (ctx) => {
+    ctx.beginPath();
+    ctx.arc(13, 13, 11, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = C.red;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(8, 8); ctx.lineTo(18, 18); ctx.moveTo(18, 8); ctx.lineTo(8, 18);
+    ctx.stroke();
+  });
+
+function vesselFeatures(vessels: Vessel[], dim: boolean): FeatureCollection {
+  return {
+    type: 'FeatureCollection',
+    features: vessels.map((v) => {
+      const moving = v.sog >= 0.5;
+      const tone = dim ? 'dim' : v.riskLevel;
+      return point(v.lon, v.lat, {
+        mmsi: v.mmsi,
+        icon: `${moving ? 'tri' : 'dot'}-${tone}`,
+        rot: moving ? (v.heading ?? v.cog) : 0,
+        name: v.name,
+        score: v.riskScore,
+        label: !dim && v.riskLevel !== 'low',
+      });
+    }),
+  };
+}
+
+export function ChartView(props: Props) {
+  const container = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const onSelectRef = useRef(props.onSelect);
+  onSelectRef.current = props.onSelect;
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const style: StyleSpecification = {
+      version: 8,
+      glyphs: `${window.location.origin}/fonts/{fontstack}/{range}.pbf`,
+      sources: { land: { type: 'geojson', data: '/basemap/land.geojson' } },
+      layers: [
+        { id: 'sea', type: 'background', paint: { 'background-color': C.sea } },
+        { id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': C.land } },
+        { id: 'coast', type: 'line', source: 'land', paint: { 'line-color': C.coast, 'line-width': 0.8 } },
+      ],
+    };
+    const map = new MapLibreMap({
+      container: container.current!,
+      style,
+      bounds: AREA_BOUNDS,
+      fitBoundsOptions: { padding: 24 },
+      maxBounds: [[20.8, 58.6], [31.2, 61.3]],
+      minZoom: 5,
+      maxZoom: 13,
+      attributionControl: false,
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
+    });
+    mapRef.current = map;
+    if (import.meta.env.DEV) (window as unknown as { __ankkuriMap?: MapLibreMap }).__ankkuriMap = map;
+    map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+    map.addControl(new ScaleControl({ unit: 'nautical', maxWidth: 140 }), 'bottom-left');
+
+    map.on('load', () => {
+      const add = (name: string, data: ImageData) => map.addImage(name, data, { pixelRatio: 2 });
+      add('tri-low', arrow(13, 17, 'rgba(255,255,255,0.92)', C.inkSoft, 1.4));
+      add('tri-elevated', arrow(15, 20, C.amber, C.ink, 1.5));
+      add('tri-high', arrow(18, 24, C.red, C.ink, 1.6));
+      add('tri-dim', arrow(12, 16, 'rgba(255,255,255,0.7)', 'rgba(90,98,106,0.5)', 1.2));
+      add('dot-low', dot(9, 'rgba(255,255,255,0.92)', C.inkSoft, 1.4));
+      add('dot-elevated', dot(11, C.amber, C.ink, 1.5));
+      add('dot-high', dot(13, C.red, C.ink, 1.6));
+      add('dot-dim', dot(8, 'rgba(255,255,255,0.7)', 'rgba(90,98,106,0.5)', 1.2));
+      add('diamond-match', diamond(12, C.inkSoft, 1.3));
+      add('diamond-dark', diamond(20, C.ink, 2.6));
+      add('wave', wave(C.magenta, 1.9, 2.8));
+      add('wave-thin', wave(C.magenta, 1.3, 2.2));
+      add('fault-x', faultMark());
+
+      for (const id of ['graticule', 'corridors', 'assets', 'places', 'sea-labels', 'sar', 'vessels', 'track', 'course', 'scenario', 'fault', 'selected']) {
+        map.addSource(id, { type: 'geojson', data: EMPTY });
+      }
+      (map.getSource('graticule') as GeoJSONSource).setData(GRATICULE);
+      (map.getSource('places') as GeoJSONSource).setData(PLACES);
+      (map.getSource('sea-labels') as GeoJSONSource).setData(SEA_LABELS);
+
+      map.addLayer({ id: 'graticule', type: 'line', source: 'graticule', paint: { 'line-color': 'rgba(17,20,23,0.08)', 'line-width': 0.6 } });
+      map.addLayer({
+        id: 'sea-labels', type: 'symbol', source: 'sea-labels',
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Italic'], 'text-size': 15, 'text-letter-spacing': 0.42 },
+        paint: { 'text-color': C.seaText, 'text-halo-color': C.sea, 'text-halo-width': 1 },
+      });
+      map.addLayer({ id: 'corridor-fill', type: 'fill', source: 'corridors', paint: { 'fill-color': C.magenta, 'fill-opacity': 0.07 } });
+      map.addLayer({ id: 'corridor-line', type: 'line', source: 'corridors', paint: { 'line-color': C.magenta, 'line-width': 1, 'line-dasharray': [3, 3], 'line-opacity': 0.75 } });
+      map.addLayer({ id: 'asset-gas', type: 'line', source: 'assets', filter: ['==', ['get', 'kind'], 'gas'], paint: { 'line-color': C.magenta, 'line-width': 2.2, 'line-dasharray': [4, 1.6] } });
+      map.addLayer({ id: 'asset-power', type: 'line', source: 'assets', filter: ['==', ['get', 'kind'], 'power'], paint: { 'line-pattern': 'wave', 'line-width': 10 } });
+      map.addLayer({ id: 'asset-telecom', type: 'line', source: 'assets', filter: ['==', ['get', 'kind'], 'telecom'], paint: { 'line-pattern': 'wave-thin', 'line-width': 8 } });
+      map.addLayer({ id: 'asset-fault', type: 'line', source: 'assets', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': C.red, 'line-width': 4, 'line-dasharray': [1.4, 1] } });
+      map.addLayer({
+        id: 'asset-labels', type: 'symbol', source: 'assets',
+        layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Italic'], 'text-size': 12.5, 'text-offset': [0, -1.05] },
+        paint: { 'text-color': C.magentaText, 'text-halo-color': 'rgba(255,255,255,0.9)', 'text-halo-width': 1.6 },
+      });
+      map.addLayer({ id: 'place-dots', type: 'circle', source: 'places', paint: { 'circle-radius': 2.6, 'circle-color': C.ink } });
+      map.addLayer({
+        id: 'place-labels', type: 'symbol', source: 'places',
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 12.5, 'text-anchor': 'bottom-left', 'text-offset': [0.35, -0.2] },
+        paint: { 'text-color': C.ink, 'text-halo-color': 'rgba(255,255,255,0.85)', 'text-halo-width': 1.4 },
+      });
+      map.addLayer({
+        id: 'sar', type: 'symbol', source: 'sar',
+        layout: {
+          'icon-image': ['case', ['get', 'dark'], 'diamond-dark', 'diamond-match'], 'icon-allow-overlap': true,
+          'text-field': ['case', ['get', 'dark'], copy.sar.dark, ''], 'text-font': ['Noto Sans Bold'], 'text-size': 12.5,
+          'text-anchor': 'left', 'text-offset': [1.1, 0], 'text-optional': true,
+        },
+        paint: { 'text-color': C.ink, 'text-halo-color': '#fff', 'text-halo-width': 1.8 },
+      });
+      map.addLayer({
+        id: 'vessels', type: 'symbol', source: 'vessels',
+        layout: {
+          'icon-image': ['get', 'icon'], 'icon-rotate': ['get', 'rot'], 'icon-rotation-alignment': 'map',
+          'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['get', 'score'],
+        },
+      });
+      map.addLayer({
+        id: 'vessel-labels', type: 'symbol', source: 'vessels', filter: ['==', ['get', 'label'], true],
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 11.5, 'text-anchor': 'top', 'text-offset': [0, 0.95] },
+        paint: { 'text-color': C.ink, 'text-halo-color': 'rgba(255,255,255,0.9)', 'text-halo-width': 1.5 },
+      });
+      map.addLayer({ id: 'track', type: 'line', source: 'track', paint: { 'line-color': C.ink, 'line-width': 1.8 } });
+      map.addLayer({ id: 'course', type: 'line', source: 'course', paint: { 'line-color': C.ink, 'line-width': 1.3, 'line-dasharray': [1.5, 2.2] } });
+      map.addLayer({ id: 'selected', type: 'circle', source: 'selected', paint: { 'circle-radius': 17, 'circle-color': 'rgba(255,255,255,0.01)', 'circle-stroke-color': C.ink, 'circle-stroke-width': 2 } });
+      map.addLayer({
+        id: 'fault', type: 'symbol', source: 'fault',
+        layout: {
+          'icon-image': 'fault-x', 'icon-allow-overlap': true, 'text-field': copy.feed.fault, 'text-font': ['Noto Sans Bold'],
+          'text-size': 13.5, 'text-anchor': 'bottom-left', 'text-offset': [0.9, -0.5], 'text-allow-overlap': true,
+        },
+        paint: { 'text-color': C.red, 'text-halo-color': '#fff', 'text-halo-width': 2 },
+      });
+      map.addLayer({
+        id: 'scenario', type: 'symbol', source: 'scenario',
+        layout: {
+          'icon-image': ['get', 'icon'], 'icon-rotate': ['get', 'rot'], 'icon-rotation-alignment': 'map', 'icon-allow-overlap': true,
+          'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 13, 'text-anchor': 'top', 'text-offset': [0, 1.2], 'text-allow-overlap': true,
+        },
+        paint: { 'text-color': C.ink, 'text-halo-color': '#fff', 'text-halo-width': 2 },
+      });
+
+      const hitLayers = ['scenario', 'vessels', 'sar'];
+      const hitBox = (p: { x: number; y: number }): [PointLike, PointLike] => [[p.x - 7, p.y - 7], [p.x + 7, p.y + 7]];
+      map.on('click', (e) => {
+        const hit = map.queryRenderedFeatures(hitBox(e.point), { layers: hitLayers })[0];
+        if (!hit) return onSelectRef.current(null);
+        if (hit.layer.id === 'sar') onSelectRef.current({ kind: 'sar', id: String(hit.properties.id) });
+        else onSelectRef.current({ kind: 'vessel', mmsi: Number(hit.properties.mmsi) });
+      });
+      map.on('mousemove', (e) => {
+        const over = map.queryRenderedFeatures(hitBox(e.point), { layers: hitLayers }).length > 0;
+        map.getCanvas().style.cursor = over ? 'pointer' : '';
+      });
+      setReady(true);
+    });
+
+    return () => {
+      setReady(false);
+      mapRef.current = null;
+      map.remove();
+    };
+  }, []);
+
+  const setData = (id: string, data: FeatureCollection) => (mapRef.current?.getSource(id) as GeoJSONSource | undefined)?.setData(data);
+
+  useEffect(() => {
+    if (ready && props.assets) setData('assets', props.assets);
+  }, [ready, props.assets]);
+
+  useEffect(() => {
+    if (ready && props.corridors) setData('corridors', props.corridors);
+  }, [ready, props.corridors]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const map = mapRef.current!;
+    for (const id of ['corridor-fill', 'corridor-line']) map.setLayoutProperty(id, 'visibility', props.showCorridors ? 'visible' : 'none');
+    map.setLayoutProperty('sar', 'visibility', props.showSar ? 'visible' : 'none');
+  }, [ready, props.showCorridors, props.showSar]);
+
+  useEffect(() => {
+    if (ready) setData('vessels', vesselFeatures(props.vessels, props.dimVessels));
+  }, [ready, props.vessels, props.dimVessels]);
+
+  useEffect(() => {
+    if (!ready) return;
+    setData('sar', {
+      type: 'FeatureCollection',
+      features: props.sar.map((d) => point(d.lon, d.lat, { id: d.id, dark: d.matchedMmsi == null })),
+    });
+  }, [ready, props.sar]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const map = mapRef.current!;
+    const r = props.replay;
+    if (!r) {
+      for (const id of ['scenario', 'track', 'course', 'fault']) setData(id, EMPTY);
+      map.setFilter('asset-fault', ['==', ['get', 'id'], '']);
+      return;
+    }
+    const v = r.vessel;
+    setData('scenario', { type: 'FeatureCollection', features: [point(v.lon, v.lat, { mmsi: v.mmsi, icon: `tri-${v.riskLevel}`, rot: v.heading ?? v.cog, name: v.name })] });
+    setData('track', { type: 'FeatureCollection', features: r.trail.length > 1 ? [line(r.trail)] : [] });
+    setData('course', { type: 'FeatureCollection', features: r.course ? [line(r.course)] : [] });
+    setData('fault', { type: 'FeatureCollection', features: r.faultPoint ? [point(r.faultPoint[0], r.faultPoint[1])] : [] });
+    map.setFilter('asset-fault', ['==', ['get', 'id'], r.faultAssetId ?? '']);
+  }, [ready, props.replay]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const p = props.selectedPoint;
+    setData('selected', { type: 'FeatureCollection', features: p ? [point(p[0], p[1])] : [] });
+  }, [ready, props.selectedPoint]);
+
+  useEffect(() => {
+    if (!ready || !props.focus) return;
+    const map = mapRef.current!;
+    const f = props.focus;
+    map.resize(); // the replay bar may just have changed the chart's height
+    if (f.bounds) map.fitBounds(f.bounds, { padding: 48, duration: 900 });
+    else if (f.center) map.easeTo({ center: f.center, zoom: Math.max(map.getZoom(), f.zoom ?? 8.5), duration: 700 });
+  }, [ready, props.focus]);
+
+  return (
+    <section className="chart" aria-label="Chart of the Gulf of Finland">
+      <div ref={container} className="chart__map" />
+      <p className="chart__attribution">{copy.attribution}</p>
+    </section>
+  );
+}
