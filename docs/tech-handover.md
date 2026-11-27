@@ -13,6 +13,9 @@ Two things were built overnight. Neither replaces your decisions below; take wha
    - **The forest pattern itself is unique enough even at 120 m** (81 %, none wrong, when the view is cut from the map). The weak link is how well a 10 m view agrees with the map. Real drone photos may do better; only real flights can tell.
    - **From 400 m up it works if the search is small:** 66–72 % right at 400 m and 82–85 % at 600 m, with a 300 m search. Galileo keeps the search small.
    - **Wrong fixes slide along the line, not across it** (median sideways error 11–16 m). Counting pylons, whose positions are known, could pin the position along the line.
+   - **ALAN's own matcher now runs on Copernicus data** (`alan/refmaps.py`, `ALAN_MAP=worldcover`; done Saturday morning). Flown 21 km along the line with no satellite positioning at all (E52):
+     - at 400 m on a winter Sentinel-2 scene it stayed within 50 m for 19 of 21 km, with no confidently wrong fix;
+     - at 120 m it found no fix, but never a wrong one either.
    - **Proposed design:** when Galileo is lost, climb from 120 m to 400 m to re-fix, then come back down. In the simulation this keeps the uncertainty under about 26 m (1 sigma) over 4 km. Staying at 120 m it reaches 61 m, and the filter accepted one confidently wrong fix.
 2. **The console now has Plan and Fly views** (`frontend/`; run `npm run dev`).
    - **Plan** ranks stretches to fly first. The findings are samples.
@@ -180,12 +183,19 @@ Read `alan-vcv`'s README before touching it. It lists what was left out and why,
 - [ ] **The replay format.** A starting sketch is below. Change it freely and write the result down as `docs/api-contract.md`.
 - [ ] **`CLAUDE.md` for this repo:** the shared rules for both coding agents.
 
-**Build** (a suggested order; yours to change):
+**Build** (a suggested order; yours to change). Steps 1–3 of the original list were done on Saturday morning, on the `alan-vcv` branch `overnight/satellite-only-test`:
 
-1. In `alan-vcv`, make the matcher's reference map pluggable. Today `alan/matcher.py` reads the laser forest map through `experiments/oracle_lowalt.py: forest_map`. Add WorldCover and a forest/open map classified from Sentinel-2. `experiments/make_patches.py` and `match_semantic.py` already fetch both.
-2. Run an altitude sweep along the chosen stretch with satellite-only maps: where do fixes hold, and where do they stop?
-3. Simulate one patrol mission. Include a jammed section where Galileo drops out and ALAN takes over, and a stretch without link. Export it in the replay format.
-4. If time allows: one real Sentinel-1 or Sentinel-2 change near a line, for the Plan view.
+- ~~Make the matcher's reference map pluggable~~: done. `alan/refmaps.py`; ESA WorldCover with `ALAN_MAP=worldcover`. A Sentinel-2 camera (`SentinelCamera`) lets the whole stack run without aerial photos.
+- ~~Altitude sweep with satellite-only maps~~: done (E50), and the real matcher and filter flown along the line (E52).
+- ~~Simulate one patrol mission~~: done (E51). The console plays it.
+
+What's left, roughly in order of value:
+
+1. **Review the branch** and merge it into `main` if it holds up. Its first commit is untouched.
+2. **Real drone photos against WorldCover.** Everything so far uses 10 m Sentinel-2 views as stand-ins for the camera. ALAN's real test-flight photos are on the product lead's PC. Running them against WorldCover answers the biggest open question: do real photos do better at low altitude?
+3. **A second satellite map**: forest/open classified from a fresh, same-season Sentinel-2 scene, next to WorldCover 2021.
+4. **One real Sentinel-1 or Sentinel-2 change near a line**, for the Plan view.
+5. **Pylon counting** for the position along the line (E50: the satellite map pins the drone sideways but not along the line).
 
 **Starting sketch of the mission replay** (one JSON file per mission):
 
