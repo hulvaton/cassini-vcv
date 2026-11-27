@@ -4,6 +4,21 @@ From the product lead to the tech lead, Fri 27 Nov 2026, late evening. **This re
 
 > Everything here is a working plan until the mentors and Fingrid confirm it. The product and business leads are still refining it tonight, so expect changes. Where this says "you decide", you do.
 
+## Update, Sat 28 Nov early morning
+
+Two things were built overnight. Neither replaces your decisions below; take what is useful.
+
+1. **The satellite-only test (E50) and a simulated patrol (E51)** are in `alan-vcv` on the branch `overnight/satellite-only-test`, not merged into `main`. Read `docs/satellite-only-test.md` there. In short:
+   - **At patrol height (100–150 m), a single view can't place the drone on Sentinel-based maps.** About 1 view in 10 is right and 1 in 5 confidently wrong.
+   - **The forest pattern itself is unique enough even at 120 m** (81 %, none wrong, when the view is cut from the map). The weak link is how well a 10 m view agrees with the map. Real drone photos may do better; only real flights can tell.
+   - **From 400 m up it works if the search is small:** 66–72 % right at 400 m and 82–85 % at 600 m, with a 300 m search. Galileo keeps the search small.
+   - **Wrong fixes slide along the line, not across it** (median sideways error 11–16 m). Counting pylons, whose positions are known, could pin the position along the line.
+   - **Proposed design:** when Galileo is lost, climb from 120 m to 400 m to re-fix, then come back down. In the simulation this keeps the uncertainty under about 26 m (1 sigma) over 4 km. Staying at 120 m it reaches 61 m, and the filter accepted one confidently wrong fix.
+2. **The console now has Plan and Fly views** (`frontend/`; run `npm run dev`).
+   - **Plan** ranks stretches to fly first. The findings are samples.
+   - **Fly** replays a simulated 20 km patrol of the Kymi–Yllikkälä 400 kV line. It shows the position source, the uncertainty from ALAN's filter, Galileo authentication, the link state, and when each report reaches the operator.
+   - The replay reads `frontend/public/mock/mission.json`, written by `e51_patrol_mission.py`. Its format is the draft sketched in section 8; change it as you like.
+
 ## 1. What changed today
 
 - **Dropped:** shadow-fleet and subsea-cable early warning (the sea idea).
