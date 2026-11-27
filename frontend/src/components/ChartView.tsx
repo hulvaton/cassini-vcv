@@ -494,7 +494,7 @@ export function ChartView(props: Props) {
     setData('mission-truth', fc(m.truth ? [point(m.truth[0], m.truth[1])] : []));
     setData('mission-findings', fc(m.findings.map((f) => point(f.lon, f.lat, { id: f.id, level: f.level, label: `No. ${seqNo(f.seq)}` }))));
     setData('mission-drone', fc([point(d.lon, d.lat, { rot: d.heading })]));
-    if (props.follow) {
+    if (props.follow && !mapRef.current!.isMoving()) { // never cut short a camera move already under way
       const map = mapRef.current!;
       const px = map.project([d.lon, d.lat]);
       const { width, height } = map.getCanvas().getBoundingClientRect();
