@@ -33,6 +33,12 @@
 - The core feature changes from "alert me about my cable" to "prioritise which of today's N risky vessels to check or contact" (insurance, flag, behaviour).
 - The evidence pack becomes a "boarding or inquiry brief".
 
+**Option 3: owners of infrastructure on land** (raised by Fingrid's feedback on 27 Nov, see [mentor-notes.md](mentor-notes.md))
+- **Idea:** free Sentinel-1 radar shows where people and machines have been active near a power line (digging, logging, new tracks). The product tells the owner which stretch to walk first.
+- **For:** it is Fingrid's own local challenge, in their own words; walking is how they already work; free data answers "too expensive".
+- **Against:** 10 m pixels see earthworks, not a person; it will not catch sabotage in the act; the radar pipeline is unproven and the backend has not been started.
+- **Could combine with option 1** as one product: "human activity near your assets", real-time at sea (ships), every few days on land (machines).
+
 ### A2. Who is the operator, i.e. the person inside the customer? (hypothesis)
 
 - **Daily user:** the security duty officer or the 24/7 grid control room. They get the alert and decide whether to escalate.

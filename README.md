@@ -12,7 +12,7 @@ Our entry to the **12th CASSINI Hackathon, "EU Space for Peace and Resilience"**
 2. Read [docs/research-brief.md](docs/research-brief.md): the hackathon rules, the competition, and why we're *not* building "an ML shadow-fleet detector".
 3. Read [prompts/fable-mvp-prompt.md](prompts/fable-mvp-prompt.md): the build spec we'll give the coding agent. **Tech lead:** check the *Tech* and *Detection logic* sections and change whatever you disagree with.
 4. Try the data: [docs/data-sources.md](docs/data-sources.md) has curl commands that work.
-5. Before talking to mentors: [docs/mentor-interview-guide.md](docs/mentor-interview-guide.md).
+5. Before talking to mentors: [docs/mentor-interview-guide.md](docs/mentor-interview-guide.md). What they have told us so far: [docs/mentor-notes.md](docs/mentor-notes.md).
 6. **Tech lead:** work through [docs/tech-lead-checklist.md](docs/tech-lead-checklist.md).
 
 ## Deadlines (Espoo time)
