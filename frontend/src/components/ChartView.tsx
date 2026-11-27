@@ -39,8 +39,23 @@ export interface LandLayer {
   findings: LandFinding[];
   stretches: [number, number][][];
 }
+/** Everything the patrol (Fly) view draws. Null elsewhere. */
+export interface MissionLayer {
+  stretch: [number, number][];
+  flown: [number, number][];
+  drone: { lon: number; lat: number; heading: number; r95: number };
+  truth: [number, number] | null;
+  jammed: [number, number][] | null;
+  findings: { id: string; seq: number; lon: number; lat: number; level: 'watch' | 'warning' | 'critical' }[];
+}
 interface Props {
   land: LandLayer | null;
+  mission?: MissionLayer | null;
+  /** Keep the drone in view while the mission plays. */
+  follow?: boolean;
+  attribution?: string;
+  /** Scale bar units: nautical miles at sea, metres on land. */
+  metric?: boolean;
   assets: AssetCollection | null;
   corridors: CorridorCollection | null;
   vessels: Vessel[];
@@ -62,6 +77,17 @@ const point = (lon: number, lat: number, properties: Record<string, unknown> = {
 const line = (coordinates: [number, number][], properties: Record<string, unknown> = {}): Feature => ({
   type: 'Feature', geometry: { type: 'LineString', coordinates }, properties,
 });
+
+/** A circle of radius r metres around lon, lat, as a polygon. */
+const circle = (lon: number, lat: number, r: number): Feature => {
+  const dLat = r / 111_320;
+  const dLon = r / (111_320 * Math.cos((lat * Math.PI) / 180));
+  const ring = Array.from({ length: 49 }, (_, i) => {
+    const a = (i / 48) * Math.PI * 2;
+    return [lon + dLon * Math.cos(a), lat + dLat * Math.sin(a)];
+  });
+  return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: {} };
+};
 
 const PLACES: FeatureCollection = {
   type: 'FeatureCollection',
@@ -224,7 +250,7 @@ export function ChartView(props: Props) {
       fitBoundsOptions: { padding: 24 },
       maxBounds: [[20.8, 58.6], [31.2, 61.3]],
       minZoom: 5,
-      maxZoom: 13,
+      maxZoom: 16,
       attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false,
@@ -233,7 +259,7 @@ export function ChartView(props: Props) {
     mapRef.current = map;
     if (import.meta.env.DEV) (window as unknown as { __ankkuriMap?: MapLibreMap }).__ankkuriMap = map;
     map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
-    map.addControl(new ScaleControl({ unit: 'nautical', maxWidth: 140 }), 'bottom-left');
+    map.addControl(new ScaleControl({ unit: props.metric ? 'metric' : 'nautical', maxWidth: 140 }), 'bottom-left');
 
     map.on('load', () => {
       const add = (name: string, data: ImageData) => map.addImage(name, data, { pixelRatio: 2 });
@@ -254,8 +280,12 @@ export function ChartView(props: Props) {
       add('finding-first', square(22, C.walk, C.ink, 2.4));
       add('finding-round', square(18, '#ffffff', C.ink, 2.2));
       add('finding-noted', square(13, '#ffffff', C.inkSoft, 1.5));
+      add('finding-watch', square(18, '#ffffff', C.ink, 2.2));
+      add('finding-warning', square(20, C.walk, C.ink, 2.4));
+      add('finding-critical', square(22, C.red, C.ink, 2.4));
+      add('drone', arrow(18, 24, C.ink, '#ffffff', 1.8));
 
-      for (const id of ['graticule', 'corridors', 'assets', 'places', 'sea-labels', 'sar', 'vessels', 'track', 'course', 'scenario', 'fault', 'selected', 'land-roads', 'land-lines', 'land-places', 'land-stretches', 'land-findings']) {
+      for (const id of ['graticule', 'corridors', 'assets', 'places', 'sea-labels', 'sar', 'vessels', 'track', 'course', 'scenario', 'fault', 'selected', 'land-roads', 'land-lines', 'land-places', 'land-stretches', 'land-findings', 'mission-stretch', 'mission-jammed', 'mission-flown', 'mission-circle', 'mission-truth', 'mission-findings', 'mission-drone']) {
         map.addSource(id, { type: 'geojson', data: EMPTY });
       }
       (map.getSource('graticule') as GeoJSONSource).setData(GRATICULE);
@@ -318,6 +348,24 @@ export function ChartView(props: Props) {
         },
         paint: { 'text-color': C.ink, 'text-halo-color': '#fff', 'text-halo-width': 2 },
       });
+      map.addLayer({ id: 'mission-jammed', type: 'line', source: 'mission-jammed', layout: { 'line-cap': 'butt' }, paint: { 'line-color': C.walk, 'line-width': 14, 'line-opacity': 0.85 } });
+      map.addLayer({ id: 'mission-stretch', type: 'line', source: 'mission-stretch', paint: { 'line-color': C.ink, 'line-width': 1.4, 'line-dasharray': [2, 2.5] } });
+      map.addLayer({ id: 'mission-flown', type: 'line', source: 'mission-flown', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-width': 3 } });
+      map.addLayer({ id: 'mission-circle-fill', type: 'fill', source: 'mission-circle', paint: { 'fill-color': C.ink, 'fill-opacity': 0.08 } });
+      map.addLayer({ id: 'mission-circle-line', type: 'line', source: 'mission-circle', paint: { 'line-color': C.ink, 'line-width': 1.4 } });
+      map.addLayer({ id: 'mission-truth', type: 'circle', source: 'mission-truth', paint: { 'circle-radius': 4, 'circle-color': '#ffffff', 'circle-stroke-color': C.inkSoft, 'circle-stroke-width': 1.6 } });
+      map.addLayer({
+        id: 'mission-findings', type: 'symbol', source: 'mission-findings',
+        layout: {
+          'icon-image': ['concat', 'finding-', ['get', 'level']], 'icon-allow-overlap': true,
+          'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 13.5, 'text-anchor': 'left', 'text-offset': [1.15, 0], 'text-allow-overlap': true,
+        },
+        paint: { 'text-color': C.ink, 'text-halo-color': '#fff', 'text-halo-width': 2 },
+      });
+      map.addLayer({
+        id: 'mission-drone', type: 'symbol', source: 'mission-drone',
+        layout: { 'icon-image': 'drone', 'icon-rotate': ['get', 'rot'], 'icon-rotation-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+      });
       map.addLayer({
         id: 'vessels', type: 'symbol', source: 'vessels',
         layout: {
@@ -350,12 +398,12 @@ export function ChartView(props: Props) {
         paint: { 'text-color': C.ink, 'text-halo-color': '#fff', 'text-halo-width': 2 },
       });
 
-      const hitLayers = ['scenario', 'vessels', 'sar', 'land-findings'];
+      const hitLayers = ['scenario', 'vessels', 'sar', 'land-findings', 'mission-findings'];
       const hitBox = (p: { x: number; y: number }): [PointLike, PointLike] => [[p.x - 7, p.y - 7], [p.x + 7, p.y + 7]];
       map.on('click', (e) => {
         const hit = map.queryRenderedFeatures(hitBox(e.point), { layers: hitLayers })[0];
         if (!hit) return onSelectRef.current(null);
-        if (hit.layer.id === 'land-findings') onSelectRef.current({ kind: 'finding', id: String(hit.properties.id) });
+        if (hit.layer.id === 'land-findings' || hit.layer.id === 'mission-findings') onSelectRef.current({ kind: 'finding', id: String(hit.properties.id) });
         else if (hit.layer.id === 'sar') onSelectRef.current({ kind: 'sar', id: String(hit.properties.id) });
         else onSelectRef.current({ kind: 'vessel', mmsi: Number(hit.properties.mmsi) });
       });
@@ -432,6 +480,32 @@ export function ChartView(props: Props) {
 
   useEffect(() => {
     if (!ready) return;
+    const m = props.mission;
+    const fc = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
+    if (!m) {
+      for (const id of ['mission-stretch', 'mission-jammed', 'mission-flown', 'mission-circle', 'mission-truth', 'mission-findings', 'mission-drone']) setData(id, EMPTY);
+      return;
+    }
+    const d = m.drone;
+    setData('mission-stretch', fc([line(m.stretch)]));
+    setData('mission-jammed', fc(m.jammed && m.jammed.length > 1 ? [line(m.jammed)] : []));
+    setData('mission-flown', fc(m.flown.length > 1 ? [line(m.flown)] : []));
+    setData('mission-circle', fc([circle(d.lon, d.lat, d.r95)]));
+    setData('mission-truth', fc(m.truth ? [point(m.truth[0], m.truth[1])] : []));
+    setData('mission-findings', fc(m.findings.map((f) => point(f.lon, f.lat, { id: f.id, level: f.level, label: `No. ${seqNo(f.seq)}` }))));
+    setData('mission-drone', fc([point(d.lon, d.lat, { rot: d.heading })]));
+    if (props.follow) {
+      const map = mapRef.current!;
+      const px = map.project([d.lon, d.lat]);
+      const { width, height } = map.getCanvas().getBoundingClientRect();
+      if (Math.abs(px.x - width / 2) > width * 0.22 || Math.abs(px.y - height / 2) > height * 0.22) {
+        map.easeTo({ center: [d.lon, d.lat], duration: 600 });
+      }
+    }
+  }, [ready, props.mission, props.follow]);
+
+  useEffect(() => {
+    if (!ready) return;
     const p = props.selectedPoint;
     setData('selected', { type: 'FeatureCollection', features: p ? [point(p[0], p[1])] : [] });
   }, [ready, props.selectedPoint]);
@@ -446,9 +520,9 @@ export function ChartView(props: Props) {
   }, [ready, props.focus]);
 
   return (
-    <section className="chart" aria-label="Chart of the Gulf of Finland">
+    <section className="chart" aria-label={props.mission || props.land ? 'Map of the power lines' : 'Chart of the Gulf of Finland'}>
       <div ref={container} className="chart__map" />
-      <p className="chart__attribution">{copy.attribution}</p>
+      <p className="chart__attribution">{props.attribution ?? copy.attribution}</p>
     </section>
   );
 }

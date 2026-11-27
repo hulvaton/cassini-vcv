@@ -1,4 +1,4 @@
-// The land view: "where to walk first" for power lines.
+// The Plan view: "where to fly first" along power lines.
 // Line routes are real (OpenStreetMap). Findings are samples until a radar pipeline exists.
 
 import type { LandData, LandFinding, LandPriority } from '../types';
@@ -57,7 +57,7 @@ export function WalkFeed({ land, selectedId, onSelect }: FeedProps) {
   );
 }
 
-export function FindingPanel({ finding: f, onClose }: { finding: LandFinding; onClose: () => void }) {
+export function FindingPanel({ finding: f, onClose, onFly }: { finding: LandFinding; onClose: () => void; onFly?: () => void }) {
   const level = f.priority === 'first' ? 'elevated' : 'low';
   return (
     <aside className="side" aria-label={f.title}>
@@ -94,6 +94,12 @@ export function FindingPanel({ finding: f, onClose }: { finding: LandFinding; on
         </h3>
         <p>{f.reason}</p>
         <p className="actionbox__action"><b>{copy.feed.action}</b> {f.action}</p>
+        {onFly && f.missionId && (
+          <>
+            <button type="button" className="btn btn--solid" onClick={onFly}>{copy.land.fly}</button>
+            <p className="fineprint actionbox__note">{copy.land.flyNote}</p>
+          </>
+        )}
       </section>
 
       <section>

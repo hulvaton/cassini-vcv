@@ -1,6 +1,6 @@
-# Ankkuri frontend
+# Line patrol console (frontend)
 
-The operator console. React + Vite + TypeScript + MapLibre GL.
+The operator console for drone patrols along power lines. React + Vite + TypeScript + MapLibre GL.
 
 ## Run it
 
@@ -12,10 +12,36 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173.
+Then open http://localhost:5173. Everything runs offline: the map, fonts, line routes and the mission are bundled files.
 
-- Add `?offline` to the address to force the saved AIS snapshot instead of the live feed. Use this if venue Wi-Fi is bad.
-- Nothing on the page needs the internet except the live AIS feed. The chart, fonts and labels are bundled.
+- `?view=fly` opens straight on the Fly view.
+- `?sea` opens the earlier shadow-fleet console (kept for reference; its notes are further down).
+
+## The two views
+
+| View | What it shows | What is real |
+|---|---|---|
+| **1 Plan**: where to fly first | Power lines and the stretches flagged for a patrol, ranked by a priority score | Line routes, roads and towns: real (OpenStreetMap). Findings: **samples**, not Sentinel-1 results |
+| **2 Fly**: the patrol | A replay of one patrol along 20 km of the Kymi–Yllikkälä 400 kV line: the drone's position and its uncertainty, where it comes from (Galileo HAS, Galileo open service, ALAN, inertial only), Galileo authentication, the link to the operator, and what the drone reports and when | The line route: real. The position and its uncertainty: computed by ALAN's navigation filter (`nav_core.eskf`) on a simulated flight. Jamming, spoofing, link gaps and the three findings: **scripted**. ALAN's fixes: **modelled** at the rate the satellite-only test measured |
+
+Open Plan, select No. 001 and press **Fly this stretch**. Space plays and pauses the patrol. Esc clears the selection.
+
+## Patrol data
+
+- `public/mock/mission.json`: written by `experiments/e51_patrol_mission.py` in the `alan-vcv` repo (branch `overnight/satellite-only-test`). Its format is the draft in `src/types.ts` (Mission) and in `docs/tech-handover.md`; the tech lead owns it.
+- `public/mock/land.json`: rebuild with the mission, so the Plan view's top flag sits on the mission's stretch:
+
+```bash
+node scripts/build-land-mock.mjs --lines <overpass-lines.json> --context <overpass-context.json> --mission public/mock/mission.json
+```
+
+The Overpass queries are at the top of the script. The context for the mission area (towns and roads around Lappeenranta) came from a second query over 60.55–61.15 N, 26.95–28.6 E.
+
+Patrol code: `src/PatrolApp.tsx`, `src/components/Patrol.tsx`, `src/lib/mission.ts`, the mission layers in `src/components/ChartView.tsx`.
+
+---
+
+# The earlier sea console (`?sea`)
 
 ## Where the data comes from
 

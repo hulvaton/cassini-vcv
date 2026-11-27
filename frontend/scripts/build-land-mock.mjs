@@ -1,6 +1,9 @@
-// Builds public/mock/land.json: the mock for the land view ("where to walk first").
+// Builds public/mock/land.json: the mock for the Plan view ("where to fly first").
 //
-//   node scripts/build-land-mock.mjs --lines <overpass-lines.json> --context <overpass-context.json>
+//   node scripts/build-land-mock.mjs --lines <overpass-lines.json> --context <overpass-context.json> [--mission public/mock/mission.json]
+//
+// With --mission, the top sample finding sits where the simulated mission's drone later finds the excavator,
+// and its stretch is the mission's stretch, so Plan and Fly tell one story.
 //
 // Inputs are Overpass API exports from OpenStreetMap (ODbL):
 //   lines:   way["power"="line"]["voltage"~"400000"](60.2,24.9,60.9,27.0); out geom tags;
@@ -18,6 +21,7 @@ const argv = process.argv.slice(2);
 const arg = (name) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : null);
 const linesPath = arg('--lines');
 const contextPath = arg('--context');
+const missionPath = arg('--mission');
 if (!linesPath || !contextPath) {
   console.error('usage: node scripts/build-land-mock.mjs --lines <file> --context <file>');
   process.exit(1);
@@ -93,7 +97,7 @@ const lineGroups = [...groups.values()].map((g) => ({ ...g, lengthKm: round(g.le
 const watchedKm = Math.round(lines.reduce((s, l) => s + l.km, 0));
 
 const places = context
-  .filter((e) => e.type === 'node' && e.tags?.name)
+  .filter((e) => e.type === 'node' && e.tags?.name && !/[\u0400-\u04FF]/.test(e.tags.name))
   .map((e) => ({ name: e.tags.name, lon: round(e.lon, 4), lat: round(e.lat, 4), kind: e.tags.place }));
 
 // Roads: thin the points so the file stays small.
@@ -135,17 +139,7 @@ const KIND = {
 
 const longestWay = (name) => lines.filter((l) => l.name === name).sort((a, b) => b.km - a.km)[0] ?? [...lines].sort((a, b) => b.km - a.km)[0];
 
-const findings = SPECS.map((s, i) => {
-  const way = longestWay(s.line);
-  const xy = way.coords.map(toXY);
-  const d = way.km * s.frac;
-  const { p, dir } = pointAlong(xy, d);
-  const side = i % 2 ? 1 : -1;
-  const spot = [p[0] + (-dir[1] * side * s.distanceM) / 1000, p[1] + (dir[0] * side * s.distanceM) / 1000];
-  const from = Math.max(0, d - 0.9);
-  const to = Math.min(way.km, d + 0.9);
-  const stretch = slice(xy, from, to).map(toLL).map(([lon, lat]) => [round(lon, 5), round(lat, 5)]);
-  const where = whereText(p, places);
+function describe(s, i, { way, spot, stretch, km, where, missionId }) {
 
   const factors = [];
   if (s.distanceM <= 50) factors.push({ id: 'distance', label: 'Within 50 m of the line', points: 40 });
@@ -159,27 +153,26 @@ const findings = SPECS.map((s, i) => {
 
   const first = day(pass(s.firstPass));
   const line = way.name;
-  const km = round(to - from, 1);
   const text = {
     earthworks: {
       title: `New earthworks ${s.distanceM} m from the line`,
       reason: `About ${s.areaHa} ha of ground has been dug up ${s.distanceM} m from the ${line} line, ${where}. It first showed in the radar pass of ${first} and is still there. No declared work matches.`,
-      action: `Walk this ${km} km stretch first. Check whether excavators are working towards the line.`,
+      action: `Fly this ${km} km stretch first. Check whether excavators are working towards the line.`,
     },
     tracks: {
       title: 'Machine tracks cross under the line',
       reason: `Fresh vehicle tracks cross under the ${line} line, ${where}. They first showed in the radar pass of ${first}. No declared work matches.`,
-      action: `Walk this ${km} km stretch first. Look at the tower bases and the guy wires.`,
+      action: `Fly this ${km} km stretch first. Look at the tower bases and the guy wires.`,
     },
     logging: {
       title: `Tree felling ${s.distanceM} m from the line`,
       reason: `Trees have been felled over about ${s.areaHa} ha, ${s.distanceM} m from the ${line} line, ${where}. First seen in the radar pass of ${first}. A forest-use declaration covers the area.`,
-      action: `Phone the forest owner before the felling reaches the line. Walk this ${km} km stretch in this round.`,
+      action: `Phone the forest owner before the felling reaches the line. Fly this ${km} km stretch in this round.`,
     },
     construction: {
       title: `New building site ${s.distanceM} m from the line`,
       reason: `A cleared and levelled plot of about ${s.areaHa} ha has appeared ${s.distanceM} m from the ${line} line, ${where}. First seen in the radar pass of ${first}. No declared work matches. Building permits are not connected yet.`,
-      action: `Walk this ${km} km stretch in this round. Check for cranes near the line.`,
+      action: `Fly this ${km} km stretch in this round. Check for cranes near the line.`,
     },
     other: {
       title: `Surface change ${s.distanceM} m from the line`,
@@ -193,10 +186,38 @@ const findings = SPECS.map((s, i) => {
     id: `finding-${i + 1}`, seq: 0, priority, kind: s.kind, ...text,
     lineId: way.id, lineName: line, lon: round(lon, 5), lat: round(lat, 5),
     distanceM: s.distanceM, areaHa: s.areaHa, firstSeen: pass(s.firstPass), lastPass,
-    declaredWork: s.declared, where, stretchKm: km, stretch, score, factors, mock: true,
+    declaredWork: s.declared, where, stretchKm: km, stretch, score, factors, mock: true, ...(missionId ? { missionId } : {}),
   };
-})
-  .sort((a, b) => b.score - a.score)
+}
+
+const specFindings = SPECS.map((s, i) => {
+  const way = longestWay(s.line);
+  const xy = way.coords.map(toXY);
+  const d = way.km * s.frac;
+  const { p, dir } = pointAlong(xy, d);
+  const side = i % 2 ? 1 : -1;
+  const spot = [p[0] + (-dir[1] * side * s.distanceM) / 1000, p[1] + (dir[0] * side * s.distanceM) / 1000];
+  const from = Math.max(0, d - 0.9);
+  const to = Math.min(way.km, d + 0.9);
+  const stretch = slice(xy, from, to).map(toLL).map(([lon, lat]) => [round(lon, 5), round(lat, 5)]);
+  return describe(s, i, { way, spot, stretch, km: round(to - from, 1), where: whereText(p, places) });
+});
+
+// The mission's flag: the radar sees ground being dug where the drone will later find the excavator.
+const missionFindings = [];
+if (missionPath) {
+  const m = JSON.parse(await readFile(missionPath, 'utf8'));
+  const f = m.findings.find((x) => x.kind === 'excavator') ?? m.findings[m.findings.length - 1];
+  const way = lines.find((l) => l.id === m.line.id) ?? longestWay(m.line.name);
+  const spec = { line: way.name, kind: 'earthworks', distanceM: f.distanceM, areaHa: 0.3, declared: null, firstPass: 1, passes: 2 };
+  missionFindings.push(describe(spec, SPECS.length, {
+    way, spot: toXY([f.lon, f.lat]), stretch: m.stretch.coords, km: round(m.stretch.lengthKm, 1),
+    where: whereText(toXY([f.lon, f.lat]), places), missionId: m.missionId,
+  }));
+}
+
+const findings = [...specFindings, ...missionFindings]
+  .sort((a, b) => b.score - a.score || Number(Boolean(b.missionId)) - Number(Boolean(a.missionId)))
   .map((f, i) => ({ ...f, seq: i + 1 }));
 
 const lons = findings.map((f) => f.lon);

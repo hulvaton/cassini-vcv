@@ -158,7 +158,7 @@ export type Domain = 'sea' | 'land';
 
 // ---------- land view: "where to walk first" ----------
 
-/** first = walk this stretch first; round = include in this inspection round; noted = no visit needed */
+/** first = fly this stretch first; round = include in this patrol round; noted = no visit needed */
 export type LandPriority = 'first' | 'round' | 'noted';
 
 /** One place where radar shows human activity near a line. GET /land returns LandData. */
@@ -182,10 +182,12 @@ export interface LandFinding {
   declaredWork: string | null;
   where: string; // "6 km north-east of Loviisa"
   stretchKm: number;
-  stretch: [number, number][]; // the section of line to walk, [lon, lat]
+  stretch: [number, number][]; // the section of line to fly, [lon, lat]
   score: number; // 0-100
   factors: RiskFactor[];
   mock: boolean;
+  /** Set when a planned (or simulated) drone mission covers this stretch. */
+  missionId?: string;
 }
 export interface LandLineGroup {
   id: string;
@@ -205,4 +207,77 @@ export interface LandData {
   roads: FeatureCollection<LineString, { kind: string }>;
   places: { name: string; lon: number; lat: number }[];
   findings: LandFinding[];
+}
+
+// ---------------------------------------------------------------------------
+// Patrol mission replay. DRAFT format, see docs/tech-handover.md section 8.
+// The tech lead owns it; alan-vcv experiments/e51_patrol_mission.py writes it.
+// ---------------------------------------------------------------------------
+
+/** Where the drone's position comes from at this moment. */
+export type PositionSource = 'galileo_has' | 'galileo_os' | 'alan' | 'inertial';
+export type LinkState = 'mobile' | 'satellite' | 'none';
+export type OsnmaState = 'ok' | 'failed' | 'unavailable';
+
+export interface MissionSample {
+  t: number; // s since take-off
+  km: number; // along the stretch
+  lon: number; // where the drone believes it is
+  lat: number;
+  truthLon: number; // where it really is (simulation only)
+  truthLat: number;
+  altM: number;
+  source: PositionSource;
+  sigmaM: number; // 1-sigma horizontal uncertainty from the navigation filter
+  errorM: number; // distance between belief and truth (simulation only)
+  osnma: OsnmaState;
+  link: LinkState;
+  /** Set on seconds when ALAN tried a fix: fix/rejected/nofix while navigating, agrees/disagrees while checking Galileo. */
+  alan?: 'fix' | 'rejected' | 'nofix' | 'agrees' | 'disagrees';
+}
+
+export type MissionEventKind =
+  | 'takeoff' | 'has_converged' | 'spoofing_suspected' | 'jamming_start' | 'jamming_end'
+  | 'link_lost' | 'link_satellite' | 'link_back' | 'climb' | 'descend' | 'finding' | 'finding_sent' | 'landed';
+
+export interface MissionEvent {
+  t: number;
+  km: number;
+  kind: MissionEventKind;
+  findingId?: string;
+  via?: LinkState;
+  altM?: number;
+}
+
+export interface MissionFinding {
+  id: string;
+  t: number; // when the camera saw it
+  km: number;
+  lon: number;
+  lat: number;
+  sigmaM: number; // the drone's position uncertainty at that moment
+  kind: 'felling' | 'tracks' | 'excavator';
+  title: string;
+  distanceM: number; // from the line
+  sentAt: number; // when the operator received it
+  via: LinkState;
+  photo: 'thumbnail' | 'after landing';
+}
+
+export interface Mission {
+  missionId: string;
+  simulated: boolean;
+  note: string;
+  generatedBy: string;
+  line: { id: string; name: string; voltageKv: number; operator: string };
+  stretch: { lengthKm: number; coords: [number, number][] };
+  altitudeM: number;
+  speedKmh: number;
+  imuGrade: string;
+  durationS: number;
+  /** ALAN's single-view fix rates used in the simulation, at patrol height and after the climb. */
+  alanFixModel: { pFix: number; pWrong: number; pFixClimbed: number; pWrongClimbed: number; climbAltM: number | null; everyM: number; sigmaM: number; note: string };
+  samples: MissionSample[];
+  events: MissionEvent[];
+  findings: MissionFinding[];
 }
