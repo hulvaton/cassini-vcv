@@ -2,6 +2,8 @@
 
 Our entry to the **12th CASSINI Hackathon, "EU Space for Peace and Resilience"**, Espoo hub, 27–29 Nov 2026. The product's working name is **Ankkuri**.
 
+> **Pivoted on Fri 27 Nov evening** to autonomous drone patrols along power lines. See [docs/decisions.md](docs/decisions.md). The line below describes the earlier direction.
+
 **One line:** an early-warning and evidence service that tells owners of subsea infrastructure (cables, pipelines) when a risky vessel, such as one from the shadow fleet, behaves dangerously over their assets. It uses live AIS and Copernicus Sentinel-1.
 
 > **Everything in this repo is subject to change until the mentors validate it.** That includes the customer (subsea infrastructure owners or coastal authorities), the features and the name. See [docs/decisions.md](docs/decisions.md).

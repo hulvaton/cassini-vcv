@@ -2,6 +2,15 @@
 
 > **Everything here is a working assumption until mentors validate it.** Update this file after each mentor chat.
 
+## Pivot (Fri 27 Nov, evening)
+
+- **Dropped:** shadow-fleet and subsea-cable early warning. The console in `frontend/` stays in the repo; its land view ("where to walk first") may be reused.
+- **New direction:** autonomous drone patrols along Fingrid's power lines, built on ALAN, the product lead's existing drone navigation project (kept in its own private repo).
+- **Why:** mentors pushed for European space tools used head-on (Galileo HAS, Copernicus Sentinel-1 and -2), Fingrid asked for power-line monitoring, and ALAN is a working asset nobody else in the room has. Notes in [mentor-notes.md](mentor-notes.md).
+- **Open:** what each space component does in the product; what of ALAN goes into the hackathon build; what was built before vs during the weekend (to state plainly in the submission).
+
+Everything below this line is from before the pivot.
+
 ## Working assumptions (may change)
 
 | # | Decision | Why |

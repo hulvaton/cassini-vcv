@@ -33,3 +33,15 @@ Add a section after every mentor chat. Keep their words separate from our readin
 4. If a free radar pass every few days flagged new digging or logging within 50 m of a line, would you send someone? How many false alarms a week could you live with?
 5. For Estlink: who watches the ships today, and what did you miss on 25 December 2024?
 6. "Too slow": compared with what, and for which threat? Hours, or days?
+
+## Mentors (Fri 27 Nov, evening)
+
+**What they said** (translated from Finnish):
+
+- **A mentor from CGI:** Do something that interests you. Data is the challenge in this hack: there isn't much of it and it isn't very precise, but it comes from above, and that is its strength (about Copernicus). Work out what a sufficient link to space capability is.
+- **A mentor from Saab:** Galileo HAS gives accuracy of tens of centimetres. Galileo's basic open service is already good, 1–2 m. A good way to do well in this hack is to use European tools, and HAS is something they want to promote.
+
+**Our reading:**
+
+- Two directions were on the table: (a) combine many sources into one early-warning picture for border control, or (b) use European tools head-on (Galileo HAS, Copernicus Sentinel-1 and -2) for Fingrid's power-line request.
+- We chose (b). See `decisions.md`.
