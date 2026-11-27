@@ -7,7 +7,13 @@
 - **Dropped:** shadow-fleet and subsea-cable early warning. The console in `frontend/` stays in the repo; its land view ("where to walk first") may be reused.
 - **New direction:** autonomous drone patrols along Fingrid's power lines, built on ALAN, the product lead's existing drone navigation project (kept in its own private repo).
 - **Why:** mentors pushed for European space tools used head-on (Galileo HAS, Copernicus Sentinel-1 and -2), Fingrid asked for power-line monitoring, and ALAN is a working asset nobody else in the room has. Notes in [mentor-notes.md](mentor-notes.md).
-- **Open:** what each space component does in the product; what of ALAN goes into the hackathon build; what was built before vs during the weekend (to state plainly in the submission).
+- **Decided later the same evening** (working plan; details in [tech-handover.md](tech-handover.md)):
+  - **Roles:** Copernicus Sentinel-1 and -2 pick where to fly; Galileo HAS and OSNMA are the primary positioning; ALAN runs alongside as a cross-check and takes over when Galileo is jammed.
+  - **Case and scale:** Fingrid is the case example, and the pitch must argue how it scales across Europe.
+  - **Space data only:** no laser maps in the hackathon build unless we really need them later.
+  - **Comms:** the link is for reporting, not for flying. Heartbeat and urgent alerts go over mobile, with satellite as backup; full data is uploaded after landing. The link is simulated in the demo.
+  - **ALAN copy:** a code-only snapshot in the private repo `hulvaton/alan-vcv`, with no history, business documents or results. Its first commit is the pre-existing work, and later commits are weekend work. The product lead may add selected results later.
+- **Still open:** Fingrid's validation; the demo stretch; whether we need a backend; the replay format (tech lead).
 
 Everything below this line is from before the pivot.
 

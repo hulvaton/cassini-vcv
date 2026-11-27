@@ -1,21 +1,19 @@
 # cassini-vcv: Team VCV (Vice City Vibers)
 
-Our entry to the **12th CASSINI Hackathon, "EU Space for Peace and Resilience"**, Espoo hub, 27–29 Nov 2026. The product's working name is **Ankkuri**.
+Our entry to the **12th CASSINI Hackathon, "EU Space for Peace and Resilience"**, Espoo hub, 27–29 Nov 2026.
 
-> **Pivoted on Fri 27 Nov evening** to autonomous drone patrols along power lines. See [docs/decisions.md](docs/decisions.md). The line below describes the earlier direction.
+**One line:** autonomous drone patrols along power lines. Copernicus Sentinel-1 and -2 pick the stretch to fly, Galileo (HAS and OSNMA) flies it, and ALAN, the product lead's drone navigation code, keeps it flying when Galileo is jammed. Case example: Fingrid. The pitch argues how it scales across Europe.
 
-**One line:** an early-warning and evidence service that tells owners of subsea infrastructure (cables, pipelines) when a risky vessel, such as one from the shadow fleet, behaves dangerously over their assets. It uses live AIS and Copernicus Sentinel-1.
-
-> **Everything in this repo is subject to change until the mentors validate it.** That includes the customer (subsea infrastructure owners or coastal authorities), the features and the name. See [docs/decisions.md](docs/decisions.md).
+> **Pivoted on Fri 27 Nov evening** from shadow-fleet early warning at sea. See [docs/decisions.md](docs/decisions.md). Some files still describe the earlier direction and say so at the top.
+>
+> **Everything in this repo is subject to change until the mentors and Fingrid validate it.**
 
 ## Start here (new teammate, 15 min)
 
-1. Read this README.
-2. Read [docs/research-brief.md](docs/research-brief.md): the hackathon rules, the competition, and why we're *not* building "an ML shadow-fleet detector".
-3. Read [prompts/fable-mvp-prompt.md](prompts/fable-mvp-prompt.md): the build spec we'll give the coding agent. **Tech lead:** check the *Tech* and *Detection logic* sections and change whatever you disagree with.
-4. Try the data: [docs/data-sources.md](docs/data-sources.md) has curl commands that work.
-5. Before talking to mentors: [docs/mentor-interview-guide.md](docs/mentor-interview-guide.md). What they have told us so far: [docs/mentor-notes.md](docs/mentor-notes.md).
-6. **Tech lead:** work through [docs/tech-lead-checklist.md](docs/tech-lead-checklist.md).
+1. **Tech lead:** read [docs/tech-handover.md](docs/tech-handover.md). It has the plan, the open decisions and your first morning.
+2. What the mentors and Fingrid told us: [docs/mentor-notes.md](docs/mentor-notes.md).
+3. The hackathon rules, judging and past winners: [docs/research-brief.md](docs/research-brief.md) (its domain sections are about the earlier direction).
+4. The navigation code lives in a second private repo, [`hulvaton/alan-vcv`](https://github.com/hulvaton/alan-vcv). Read its README first.
 
 ## Deadlines (Espoo time)
 
@@ -51,18 +49,18 @@ There is no "technical complexity" criterion. The submission contains:
 
 | Role | Owns |
 |---|---|
-| Product lead | Coding-agent prompt, demo script, UI, live demo in the pitch |
-| Tech lead (AI/ML) | Data pipelines, detectors, Sentinel-1 ship detection, code review |
-| Business / gov lead | Mentor interviews, business case, competitor slide, 2-pager, submission form |
+| Product lead | Product plan, console UI, demo script, live demo in the pitch |
+| Tech lead (AI/ML) | Navigation and space-data experiments in `alan-vcv`, the mission replay data, code review |
+| Business / gov lead | Fingrid and mentor interviews, business case and scaling across Europe, regulation, 2-pager, submission form |
 
 ## Repo layout
 
 ```
-frontend/   the operator console (runs on mock and live data, see frontend/README.md)
-docs/       research brief, decisions, data sources, interview guide
-prompts/    prompts for the coding agent
-PRODUCT.md  who it's for and what it does (working assumptions)
-DESIGN.md   how the console looks and why
+frontend/   the operator console; its Land view is the base for the drone patrol views (see frontend/README.md)
+docs/       tech handover, decisions, mentor notes, research brief
+prompts/    prompts for the coding agent (out of date)
+PRODUCT.md  who it's for and what it does (out of date: shadow-fleet direction)
+DESIGN.md   how the console looks and why (still applies)
 ```
 
-The backend (`backend/`, `scripts/`) is still to be built by the tech lead.
+Whether we need a backend at all is the tech lead's call. See the handover.

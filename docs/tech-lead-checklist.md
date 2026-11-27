@@ -1,5 +1,7 @@
 # Tech lead checklist
 
+> **Replaced by [tech-handover.md](tech-handover.md) after the pivot on Fri 27 Nov.** Kept for reference only.
+
 Welcome aboard. The product lead is already building the **frontend on mock data**. Your area is `backend/` and `scripts/`: data, detectors and Sentinel-1 ship detection.
 
 > **Everything is subject to change until the mentors validate it,** including who the customer is. Some work is safe to start now because we need it whichever way that goes: the AIS recorder, the asset geometry, sanctions matching, Sentinel-1 ship detection and offline mode. Keep the detectors and alert wording easy to change.

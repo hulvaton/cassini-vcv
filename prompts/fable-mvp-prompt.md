@@ -1,5 +1,7 @@
 # Fable 5.2 MVP prompt (DRAFT v1)
 
+> **Out of date since the pivot on Fri 27 Nov.** This spec is for the earlier shadow-fleet direction. Current plan: [docs/tech-handover.md](../docs/tech-handover.md).
+
 > Before sending, fill in the `[FILL]` items. Items marked `[ASSUMPTION]` are defaults we haven't confirmed yet: change them if they're wrong.
 > Data endpoints marked "verified" were tested on 27 Nov 2026.
 > **Still open:** the customer (subsea owners or coastal authorities, see `docs/decisions.md` §A) and the stack (tech lead to confirm). The prompt below assumes subsea owners.

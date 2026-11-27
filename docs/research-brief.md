@@ -1,5 +1,7 @@
 # Research brief (27 Nov 2026)
 
+> **Partly out of date since the pivot on Fri 27 Nov.** The hackathon sections (rules, judging, past winners) still apply. The shadow-fleet domain sections describe the earlier direction. Current plan: [tech-handover.md](tech-handover.md).
+
 ## TL;DR
 
 The scoring backs our instinct that a clear product beats a tech demo: the rubric has no technical-complexity criterion. But "an ML model that detects the shadow fleet" is the wrong product:

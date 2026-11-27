@@ -1,5 +1,7 @@
 # Data sources
 
+> **Mostly out of date since the pivot on Fri 27 Nov.** These sources are for the earlier sea direction. Space data for the power-line product is listed in [tech-handover.md](tech-handover.md) and the `alan-vcv` README.
+
 The live AIS feed and EMODnet were tested on 27 Nov 2026. Rows marked "not yet tested" still need checking.
 
 | Source | What | Licence | Status |

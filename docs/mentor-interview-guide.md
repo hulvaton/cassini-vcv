@@ -1,5 +1,7 @@
 # Mentor interview guide
 
+> **Partly out of date since the pivot on Fri 27 Nov.** The method still applies. The questions were written for the earlier sea direction; Fingrid questions are in [mentor-notes.md](mentor-notes.md).
+
 We have three goals: **(1) decide the customer** (decisions.md §A), **(2) collect quotes for the pitch**, and **(3) show the jury that the team talks to real users**, since team quality is ⅓ of the score.
 
 Rules of thumb:

@@ -2,6 +2,8 @@
 
 <!-- impeccable:product-schema 1 -->
 
+> **Out of date since the pivot on Fri 27 Nov.** This describes the earlier shadow-fleet direction and is kept for reference until we rewrite it for the power-line product. Current plan: [docs/tech-handover.md](docs/tech-handover.md).
+
 > Everything here is a working assumption until hackathon mentors validate it (see `docs/decisions.md`). Items marked **(hypothesis)** have not been confirmed by a real customer.
 
 ## Platform
