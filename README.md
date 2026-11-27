@@ -1,0 +1,62 @@
+# Ankkuri (working name)
+
+Our entry to the **12th CASSINI Hackathon, "EU Space for Peace and Resilience"**, Espoo hub, 27–29 Nov 2026.
+
+**One line:** an early-warning and evidence service that tells owners of subsea infrastructure (cables, pipelines) when a risky vessel, such as one from the shadow fleet, behaves dangerously over their assets. It uses live AIS and Copernicus Sentinel-1.
+
+> Customer focus is still **open**: subsea infrastructure owners or coastal authorities. We'll decide after talking to the mentors. See [docs/decisions.md](docs/decisions.md).
+
+## Start here (new teammate, 15 min)
+
+1. Read this README.
+2. Read [docs/research-brief.md](docs/research-brief.md): the hackathon rules, the competition, and why we're *not* building "an ML shadow-fleet detector".
+3. Read [prompts/fable-mvp-prompt.md](prompts/fable-mvp-prompt.md): the build spec we'll give the coding agent. **Tech lead:** check the *Tech* and *Detection logic* sections and change whatever you disagree with.
+4. Try the data: [docs/data-sources.md](docs/data-sources.md) has curl commands that work.
+5. Before talking to mentors: [docs/mentor-interview-guide.md](docs/mentor-interview-guide.md).
+
+## Deadlines (Espoo time)
+
+| When | What |
+|---|---|
+| Fri evening | Scope locked, data flowing (milestone M1) |
+| Sat 14:00 | Checkpoint 2 + mentor assignment: **customer interviews** |
+| Sat 16:00 | Pitching workshop |
+| **Sat 22:00** | **Feature freeze** |
+| Sun 09:00–12:00 | 2-page summary, deck, 2-min backup video |
+| **Sun 12:30** | Submit (hard deadline **13:00**) |
+| Sun 13:45 | Live pitch (about 3 min) |
+| Wed 2 Dec | European Demo Day, online, English (if we win locally) |
+
+## How we're judged
+
+Three criteria, each scored 0–5:
+
+1. **Relevance** of the prototype *and the business idea* to the challenge. This one also breaks ties.
+2. **Innovativeness** and value for future customers.
+3. **Quality of the team.**
+
+There is no "technical complexity" criterion. The submission contains:
+
+- a summary of at most 2 pages
+- team roles
+- a video link
+- how we use space data
+- the APIs we use
+- optionally, a GitHub link
+
+## Roles
+
+| Role | Owns |
+|---|---|
+| Product lead | Coding-agent prompt, demo script, UI, live demo in the pitch |
+| Tech lead (AI/ML) | Data pipelines, detectors, Sentinel-1 ship detection, code review |
+| Business / gov lead | Mentor interviews, business case, competitor slide, 2-pager, submission form |
+
+## Repo layout
+
+```
+docs/       research brief, decisions, data sources, interview guide
+prompts/    prompts for the coding agent
+```
+
+The application code will be scaffolded by the coding agent from `prompts/fable-mvp-prompt.md`.

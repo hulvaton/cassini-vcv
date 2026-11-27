@@ -1,0 +1,29 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# node
+node_modules/
+dist/
+.vite/
+
+# data caches (seed data lives in data/seed and IS committed)
+data/cache/
+*.sqlite
+*.sqlite3
+*.db
+*.tif
+*.SAFE/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/
