@@ -111,15 +111,18 @@ Each person keeps their own list below current. **Before starting something new,
 
 | | Task | By | Status |
 |---|---|---|---|
-| L1 | Fix the three text errors on `analysis/corridor-scan` and merge it into `main` | 11:00 | `todo` |
+| L1 | Fix the three text errors on `analysis/corridor-scan` and merge it into `main` | 11:00 | Merge `done` (H, 16:07). Text errors `blocked`: L has no list of the three. One found and fixed by L: the console said 704 km in one place and 705 km in another (now 705 everywhere, set by `to_console.py`). **H: which are the other two?** |
 | L2 | A person checks the 10 "fly first" findings | 13:30 | `todo` |
-| L3 | Write his next steps here, including the planned backend changes | before starting them | `todo` |
-| L4 | `drone.py` ready for real footage: positions from the photos' GPS, distance to the line | 13:00 | `todo` |
-| L5 | The drone-finding format with H (H2) | 12:00 | `todo` |
+| L3 | Write his next steps here, including the planned backend changes | before starting them | `done` 16:30: see L10–L12. No backend is planned: the console keeps reading files |
+| L4 | `drone.py` ready for real footage: positions from the photos' GPS, distance to the line | 13:00 | `blocked`: the footage, H's experiment and `NOTES.md` are on H's Mac only. The footage has no GPS, so positions need a tower in the frame (see `docs/api-contract.md`, Open 2). L starts when the frames and notes are on his machine |
+| L5 | The drone-finding format with H (H2) | 12:00 | *Draft* `done` 16:30: `docs/api-contract.md` writes down H's `MissionFinding.footage` shape and which fields `drone.py` fills today. H to confirm; one open point on `sigmaM` |
 | L6 | `drone.py` on today's Patrol footage → findings | 19:00 | `doing` (H ran it, *Draft*): unchanged, it flags only treetops and misses the items. An experiment on top of it finds the towel and the person; the backpack is missed at 100 m. Footage, results and notes for L: H's Mac, `VCV-footage/work/NOTES.md` (not in git: it shows a person). L decides what goes into `drone.py` |
 | L7 | Flight planner: from a finding or a known fault to a drone mission (sweep at 120 m, low pass beside each inspection point), as a QGroundControl plan. *Not flown or simulated.* | | `done` (`analysis/flightplan.py`, branch `analysis/corridor-scan`) |
 | L8 | First draft of `docs/space-data.md` and the APIs list | | `done` (same branch); M to review |
-| L9 | His `AGENTS.md` (ownership, generated files, data contract, git rules) and H's (planning rules) both exist: merge them into one when his branch merges | with L1 | `done` by H in the merge: H's rules first, L's sections word for word under "What an agent can break without noticing". L to check |
+| L9 | His `AGENTS.md` (ownership, generated files, data contract, git rules) and H's (planning rules) both exist: merge them into one when his branch merges | with L1 | `done` by H in the merge; checked by L 16:15, nothing lost |
+| L10 | H's three fixes from the real footage into `drone.py`, so the script itself finds the towel and the person. L decides after reading H's notes | 19:00 | `todo`, waits on the frames and notes (as L4) |
+| L11 | `drone.py` writes findings in the `MissionFinding.footage` shape, so the test-site findings come from a script, not by hand | after L10 | `todo` |
+| L12 | Proposal (*Open*): a footage finding's `sigmaM` is its own position uncertainty, not the simulated drone's 0.1 m (`docs/api-contract.md`, Open 1) | | H decides |
 
 ### M
 
