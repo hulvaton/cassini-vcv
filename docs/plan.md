@@ -1,0 +1,182 @@
+# Team plan
+
+**Status: DRAFT, updated Sat 28 Nov 2026, 11:00.** Shared with the team. Nothing here is agreed until it says *Agreed*. We are building the pitch and the product at the same time, so expect this file to change during the day.
+
+People: **H** = Hulvaton, product lead, together with H's Claude session. **L** = Lauri, tech lead. **M** = Miska, business lead.
+
+Labels used below:
+
+- for decisions: **Agreed**, **Draft**, **Open**;
+- for what the demo shows: **Real** (real data, real result), **Simulated** (computed on a simulated flight), **Sample** (made up, labelled), **Not built**;
+- for tasks: `todo`, `doing`, `done`, `blocked`, `dropped`.
+
+## 1. The problem (Draft)
+
+Grid operators check their lines in forests and remote areas largely on foot: someone walks about 10 km to look at one spot. It is slow and costly.
+
+- Fingrid's mentors told us inspection on site is done on foot, and that walking is the sensor they trust ([mentor-notes.md](mentor-notes.md)).
+- **Open:** the real numbers (km walked a year, cost per km, time to reach a spot). Ask at the 14:00 mentors.
+
+## 2. What we're building (Draft)
+
+**A space-enabled drone service that lets a grid operator inspect lines in remote and forested areas without first sending someone on foot.** Space data is what makes it possible:
+
+| Step | Space data | Status |
+|---|---|---|
+| **Plan**: where to go | Copernicus Sentinel-2 and Sentinel-1 find where forest or ground changed near a line | **Real** (Lauri's scan, 705 km; the findings were read by an AI model, not yet by a person) |
+| **Fly**: knowing where the drone is | **Galileo HAS** gives a precise position anywhere, with no ground station and no mobile coverage needed. **OSNMA** proves the signal is genuine. When Galileo is jammed or spoofed, **ALAN** keeps the drone located by matching its camera to a Copernicus map | **Simulated** |
+| **Report**: what's there | The drone's photos, compared with the last pass, or close-ups of one spot | **Not built** in the console; Lauri's `drone.py` tested on synthetic objects only |
+
+**Galileo HAS and ALAN together are the capability.** HAS is the everyday position; ALAN is the backup that keeps the drone working when Galileo is jammed. ALAN doesn't need to work perfectly on Sunday, and the demo can rely on satellite positioning most of the time.
+
+**Why HAS matters here** (Draft; each point to check):
+
+- **Remote areas:** the corrections come from the satellites themselves (Galileo E6 signal), free, Europe-wide. No RTK base station, no mobile network. *Open: which drones or receivers can use HAS today (H3).*
+- **Repeat passes:** finding changes needs the second pass to repeat the first within about 2.5 % of the flying height (Lauri's synthetic test): 2.5 m at 100 m. HAS's 20 cm target is 0.2 % at 100 m. Today's flight measures how well ordinary GNSS repeats a route.
+- **Findings a crew can walk straight to:** a position good to decimetres, not metres.
+- **Inspection near the wires:** holding a precise orbit around one spot.
+- **OSNMA:** a spoofed signal shows up instead of quietly moving the drone.
+
+Facts already checked: HAS Initial Service since Jan 2023, Full Service targeted for 2027. OSNMA Initial Service declared Jul 2025. Sources in [tech-handover.md](tech-handover.md).
+
+**Open:** how to explain the technology in the pitch in a minute or less (M + H).
+
+## 3. Two use cases (Draft)
+
+Not written down anywhere before this file.
+
+| | **Patrol** | **Inspect** |
+|---|---|---|
+| When | Routine, or sent by a Plan finding | A known problem on a stretch, e.g. a reported fault |
+| Flight | A long stretch along the line, higher (up to 120 m in the EU's open category), steady speed | Slow loiter around one spot at about 50 m |
+| Sensor | Camera straight down; thermal later | 4K camera, zoom, good weather; a 3D model if there is time |
+| Output | What changed since the last pass, with its position | Close-ups and maybe a 3D model, for the repair crew |
+| Space data | Copernicus picks the stretch. Galileo HAS for repeat passes and positions. ALAN if jammed | Galileo HAS to hold position near the wires. ALAN if jammed |
+| Status | Change detection **built**, tested on synthetic objects | **Not built** |
+
+**Open:** which use case leads the pitch (M, after the mentors).
+
+## 4. The product flow (Draft)
+
+1. **Plan:** Copernicus findings on a map → the operator picks a stretch (Patrol) or a spot (Inspect) → the route is made and **put on the drone**. Findings **Real**; route and export **Not built**.
+2. **Fly:** the drone flies the route; the operator sees where it is, how sure it is, where the position comes from (HAS, open service, ALAN, inertial), and what it reports as it goes. **Simulated**.
+3. **Report:** findings with a photo and a precise position, or the close-ups and 3D model of one spot. **Not built** in the console.
+
+## 5. What the Sunday demo must show (Draft)
+
+The goal is to show that **space data makes this work possible**, not that every part is finished.
+
+1. Plan with real Copernicus findings, checked by a person. *Real; not person-checked yet.*
+2. A route made from a finding and put on the drone. *Not built.*
+3. Fly: Galileo HAS and OSNMA in normal flight; jamming; ALAN keeps the drone located. *Simulated, labelled as such.*
+4. Report: real changes found in today's real footage, and an Inspect close-up (3D model if time). *Waiting on footage.*
+5. Every space-data claim written down honestly in `docs/space-data.md`. *Not started.*
+
+## 6. Who owns what (Draft)
+
+Which files each owner may change, and the generated files nobody edits by hand: Lauri's table in [`AGENTS.md`](../AGENTS.md). In short:
+
+
+| | Owns | Works in |
+|---|---|---|
+| **H** | Product decisions, the flight, navigation (ALAN, Galileo), the Fly view, the mission simulation | `alan-vcv`, `frontend/src` (UI changes on hold until H decides) |
+| **L** | Satellite analysis, Plan and Report data, drone change detection, backend | `analysis/`, `frontend/public/mock/land.json`, `frontend/public/evidence/`, drone findings |
+| **M** | Product direction, mentors, pitch, submission text | the deck, `docs/space-data.md`, pitch docs |
+
+Data passes between owners as files in an agreed format, written down in `docs/api-contract.md`.
+
+## 7. Today
+
+**Milestones:** 13:30 check-in (15 min, everyone) · 14:00 mentors · 19:00 check-in: the demo run once end to end on `main` · **22:00 feature freeze** · Sun morning `space-data.md` and the "APIs and libraries used" list · **Sun 12:30 submit** (hard deadline 13:00) · 13:45 pitches.
+
+Each person keeps their own list below current. **Before starting something new, add it here first.**
+
+### H
+
+| | Task | By | Status |
+|---|---|---|---|
+| H1 | Fly: footage and notes in the shared folder (section 8) | 13:00 | `doing` |
+| H2 | Agree the drone-finding format with L: photo, size, position, its uncertainty → `docs/api-contract.md` | 12:00 | `todo` |
+| H3 | Can we show real Galileo HAS data? A HAS-capable receiver, a public recording, or EUSPA's published performance. 30 minutes, then decide | 13:30 | `todo` |
+| H4 | Merge the `alan-vcv` overnight branch | | `todo`, H decides |
+| H5 | Inspect footage → a set of close-ups; a 3D model (e.g. OpenDroneMap) if time | 19:00 | `todo`, optional |
+| H6 | Plan → route → drone: show L's flight plan (L7) in the console | | `todo`, after L7; UI changes wait for H's go |
+| H7 | Fly view revision (H's brief, Sat 10:00): the patrol log is the main panel (findings as cards, events as one-line rows); the drone panel becomes a small callout by the drone (trusted / degraded / lost, source, ±m); Sentinel-2 imagery along the route on the plain map; the map tilted about 45°, facing north; fewer map layers; a 3D marker for the next inspection; the timeline kept. ALAN's ideas, not its code or look | 13:30 first version | `done`: first version on the branch `fly-view-revision` (on top of `analysis/corridor-scan`), not merged |
+| H8 | The simulated patrol keeps the Kymi–Yllikkälä stretch for now: Plan No. 026 there is marked for a close look. Revisit after the mentors | | Draft |
+| H9 | ALAN on today's photos against WorldCover | | `dropped`: ALAN is the backup, and the demo may simulate it |
+| H10 | The pitch's tech explanation and the demo script, with M | 19:00 | `todo` |
+
+### L
+
+| | Task | By | Status |
+|---|---|---|---|
+| L1 | Fix the three text errors on `analysis/corridor-scan` and merge it into `main` | 11:00 | `todo` |
+| L2 | A person checks the 10 "fly first" findings | 13:30 | `todo` |
+| L3 | Write his next steps here, including the planned backend changes | before starting them | `todo` |
+| L4 | `drone.py` ready for real footage: positions from the photos' GPS, distance to the line | 13:00 | `todo` |
+| L5 | The drone-finding format with H (H2) | 12:00 | `todo` |
+| L6 | `drone.py` on today's Patrol footage → findings | 19:00 | `todo`, waits on H1 |
+| L7 | Flight planner: from a finding or a known fault to a drone mission (sweep at 120 m, low pass beside each inspection point), as a QGroundControl plan. *Not flown or simulated.* | | `done` (`analysis/flightplan.py`, branch `analysis/corridor-scan`) |
+| L8 | First draft of `docs/space-data.md` and the APIs list | | `done` (same branch); M to review |
+| L9 | His `AGENTS.md` (ownership, generated files, data contract, git rules) and H's (planning rules) both exist: merge them into one when his branch merges | with L1 | `todo` |
+
+### M
+
+| | Task | By | Status |
+|---|---|---|---|
+| M1 | First draft of the product direction: problem, customer, pitch line, which use case leads | 13:30 | `todo` |
+| M2 | Lead the mentor interviews (questions below) | 14:00 | `todo` |
+| M3 | Product direction settled after the mentors | 17:00 | `todo` |
+| M4 | Deck; review L's draft of `docs/space-data.md`; numbers for Europe | 19:00 | `todo` |
+
+**Questions for the mentors** (M2):
+
+1. "The drone does the walk; a person goes only to the spot that needs hands." Is that right for Fingrid? They told us walking is the sensor they trust.
+2. How many km a year do they walk, at what cost per km, and how long to reach a spot?
+3. Which matters more: patrolling long stretches, or inspecting known problems?
+4. Do they use drones or helicopters already, and with whom?
+5. May we show felling declarations (national data, not space data)? Would they share their planned-works list?
+6. Is finding changes once a year useful? A felling in October shows up the following June.
+7. Patrols beyond sight and above 120 m need an operational authorisation. What do they know about getting one?
+
+## 8. Today's flight (H1)
+
+**Goals, in order:**
+
+1. Patrol: real footage for change detection (L6).
+2. Inspect: a close-up set of one spot, enough for a 3D model.
+3. Twenty to thirty seconds of video for the pitch.
+
+**Patrol, about 15 minutes**
+
+1. A straight leg of 1–2 km along something line-like: a road, a forest edge, or a power-line corridor at a safe distance. Forest and open ground mixed.
+2. A **waypoint mission**, so both passes fly the same route. 100–120 m, camera straight down, a photo every 1–2 s (or 4K video), locked exposure if possible.
+3. **Pass A.**
+4. **Change the scene:** move a car about 10 m, a person standing still in the open, a tarp, a ladder or pallet, one object at the forest edge (the hard case). A phone photo of each with its position: that's the answer key.
+5. **Pass B:** the same mission file, unchanged. This also measures how well ordinary GNSS repeats a route, the baseline HAS improves on.
+6. If the drone has a thermal camera, record one pass with it too.
+
+**Inspect, about 15 minutes**
+
+1. One spot standing in for a known problem: a mast, a building, or a pylon at a safe distance.
+2. A slow orbit at about 50 m height, radius 30–50 m, camera angled down at the spot (about 45°), 4K, a photo every 2 s.
+3. A second orbit at another height or radius if the battery allows (better 3D).
+4. A few zoomed stills of details, as a repair crew would want.
+
+**Then:** the pitch video, and a notes file (drone and camera model, heights, times, what was placed where). Upload the original files, not re-encoded, to the shared folder.
+
+## 9. Not this weekend
+
+Pylon counting, a second satellite map, a radar-only scan, a new console look.
+
+## 10. Open questions
+
+| # | Question | Who |
+|---|---|---|
+| 1 | How to explain the tech in the pitch | M + H |
+| 2 | Which use case leads the pitch | M, after the mentors |
+| 3 | Real HAS data, or EUSPA's published performance (H3) | H |
+| 4 | Which stretch the simulated patrol flies (Draft: Kymi–Yllikkälä, see H8) | H |
+| 5 | Felling declarations in the pitch | M |
+| 6 | Who owns which files: Lauri's table in `AGENTS.md` (Draft) | all |
+| 7 | Lauri's backend changes: what and why (L3) | L |

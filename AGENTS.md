@@ -4,7 +4,7 @@ Team VCV, 12th CASSINI Hackathon, Espoo, 27–29 Nov 2026. Three people, each wo
 
 ## Before every task
 
-1. Read [`docs/plan.md`](docs/plan.md). It is the single source of truth for what we're building, who owns what, and what gets done today. Where any other document disagrees with it, the plan wins. *(Sat 28 Nov morning: H is still drafting the plan and pushes it later today. Until it's here, write your planned next steps in your own message to your person and wait for their OK before building.)*
+1. Read [`docs/plan.md`](docs/plan.md). It is the single source of truth for what we're building, who owns what, and what gets done today. Where any other document disagrees with it, the plan wins.
 2. Find the task in your person's list in the plan (section 7). If it isn't there, add it first (code, task, by when, status `todo`) and show your person. Build only once your person has confirmed it.
 3. Check the task against the other people's lists and the ownership table (section 6). If it touches another owner's files or repeats someone else's task, ask your person to settle it with that owner first.
 
