@@ -135,6 +135,25 @@ Two passes at 100 m over an 800 m stretch of a 110 kV line in frosty forest, 13 
   - Sizes rest on a guessed ground resolution (0.039 m per pixel, from an assumed 73 degree lens): good to about 15 %.
   - No positions: the footage has no GPS. The console's three positions were placed by hand from a tower in the picture (`docs/api-contract.md`).
 
+### How far apart may two passes be? (`offset_test.py`, experiment on real footage, Draft)
+
+One real pass at 100 m is compared with itself: "pass B" is the same video a fraction of a second to 3 seconds later, so the drone has flown on by a known distance and nothing on the ground has changed. Everything flagged is a false alarm. 60 frame pairs per row, forest and corridor. Result files: `results/drone/offset-test/`.
+
+| Passes apart | Share of flying height | Usual tolerance (40 px, 2.3 m): objects flagged, on flat ground | Tight tolerance (8 px, 0.5 m): objects flagged, on flat ground |
+|---|---|---|---|
+| 0.2 m | 0.2 % | 0, 0 | 0, 0 |
+| 1.4 m | 1.4 % | 0, 0 | 0, 0 |
+| 3.4 m | 3.4 % | 0, 0 | 143, 18 |
+| 6.8 m | 6.8 % | 1, 0 | 62, 21 |
+| 13.6 m | 13.6 % | 115, 9 | 94, 30 |
+| 20.2 m | 20.2 % | 152, 21 | 108, 77 |
+
+- **With the usual tolerance, no false alarms up to 3.4 m apart; they start near 7 m and are many by 14 m.** This fits the geometry: the tolerance absorbs a treetop shifting 2.3 m, which a 20 to 25 m tree does when the passes are 7 to 9 m apart.
+- **The team's real passes were 5 to 16 m apart**, on the steep part of the curve. That is where their 7 false alarms on flat ground and 83 tall objects come from, together with frost changing between the passes (which this test leaves out).
+- **A tight tolerance works only when the passes are within about 1.4 m.** Tight is what a low-contrast object needs: the backpack is lost at 40 px because soil just as dark lies within 2.3 m of it. So a repeat good to decimetres would let the comparison look for such objects. **Not shown:** that the backpack is then found. In H's test with a small tolerance it stood far out (82 against a threshold of 14) but was under the size cut-off.
+- **Reading for positioning** (Draft): this method needs the repeat within 3 to 4 % of the flying height, and within about 1.5 % for the tight setting. Hand-flown, the team's repeat was 5 to 16 %. Ordinary GNSS (2 to 5 m) sits at the edge of the first and outside the second. Galileo HAS's 20 cm target is 0.2 %.
+- **Limits:** one pass, one forest, one height; the offset is along the route, not to the side; same minute, so no change of light or frost; the ground resolution is an estimate.
+
 ### The 60 m pair, same settings (Real, Draft)
 
 Same site, passes at 13:40 and 13:54 at 60 m. Which is A and which is B is inferred from the times and the towel. Result: `results/drone/test-site-60m/`.

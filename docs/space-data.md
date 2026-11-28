@@ -35,7 +35,7 @@ What the satellite step proves and does not:
 | OSNMA authentication | Detecting spoofing: when it fails, or Galileo and the camera disagree, the drone distrusts GNSS | **Simulated** |
 | Open service | Fallback when HAS has not settled | **Simulated** |
 
-No Galileo signal was received or processed this weekend. What we did measure (Draft, one pair of passes): in two passes at 100 m, flown by the team, the picture centres were a median 5 m apart sideways and up to 16 m (camera tilt included). Two of three placed items were still found on open ground. Most of what the comparison flagged (83 of 92 objects) was tall things, which had to be filtered out; how much of that a tighter repeat would remove is not measured. *Open: how the second pass was steered, by hand or by the app on GNSS.*
+No Galileo signal was received or processed this weekend. What we measured instead is how exact a repeat pass has to be (Draft; one real pass at 100 m compared with itself at known offsets, `analysis/README.md`): the picture comparison gives no false alarms while two passes are within 3.4 m of each other, and many once they are 7 to 14 m apart. A tighter setting, the kind that could pick out low-contrast objects, holds only within about 1.4 m. The team's own hand-flown repeat was 5 to 16 m off. Ordinary GNSS (2 to 5 m) is at the edge of the first limit and outside the second; HAS's 20 cm target is well inside both.
 
 ## Not space data
 

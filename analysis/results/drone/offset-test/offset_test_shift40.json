@@ -1,0 +1,110 @@
+{
+ "status": "Experiment. One real pass against itself: nothing changed on the ground, every flag is a false alarm.",
+ "clip": "vcv-test-site_2026-11-28_1323_pass-A_100m.mp4",
+ "seconds": [
+  40,
+  100
+ ],
+ "gsd": 0.039,
+ "heightM": 100.0,
+ "results": [
+  {
+   "videoFrames": 1,
+   "offsetM": 0.22,
+   "offsetPctOfHeight": 0.2,
+   "pairs": 60,
+   "changesPerFrame": 0.0,
+   "flatChangesPerFrame": 0.0,
+   "objects": 0,
+   "flatObjects": 0,
+   "flatObjectsSeen": []
+  },
+  {
+   "videoFrames": 6,
+   "offsetM": 1.37,
+   "offsetPctOfHeight": 1.4,
+   "pairs": 60,
+   "changesPerFrame": 0.0,
+   "flatChangesPerFrame": 0.0,
+   "objects": 0,
+   "flatObjects": 0,
+   "flatObjectsSeen": []
+  },
+  {
+   "videoFrames": 15,
+   "offsetM": 3.41,
+   "offsetPctOfHeight": 3.4,
+   "pairs": 60,
+   "changesPerFrame": 0.0,
+   "flatChangesPerFrame": 0.0,
+   "objects": 0,
+   "flatObjects": 0,
+   "flatObjectsSeen": []
+  },
+  {
+   "videoFrames": 30,
+   "offsetM": 6.8,
+   "offsetPctOfHeight": 6.8,
+   "pairs": 60,
+   "changesPerFrame": 6.5,
+   "flatChangesPerFrame": 1.38,
+   "objects": 1,
+   "flatObjects": 0,
+   "flatObjectsSeen": []
+  },
+  {
+   "videoFrames": 60,
+   "offsetM": 13.55,
+   "offsetPctOfHeight": 13.6,
+   "pairs": 60,
+   "changesPerFrame": 39.0,
+   "flatChangesPerFrame": 8.1,
+   "objects": 115,
+   "flatObjects": 9,
+   "flatObjectsSeen": [
+    4,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "videoFrames": 90,
+   "offsetM": 20.24,
+   "offsetPctOfHeight": 20.2,
+   "pairs": 60,
+   "changesPerFrame": 41.3,
+   "flatChangesPerFrame": 10.6,
+   "objects": 152,
+   "flatObjects": 21,
+   "flatObjectsSeen": [
+    6,
+    6,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  }
+ ]
+}
