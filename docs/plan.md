@@ -150,8 +150,8 @@ Each person keeps their own list below current. **Before starting something new,
 **Where (checked Sat 11:40 against Traficom's drone zones and Fintraffic Sky's danger areas; confirm on site with "Create a drone plan"):**
 
 - **Not Espoo south of Niipperi:** temporary military danger area EFD569A–J (NOTAM A6651/26), ground to 1300 ft, drones and flares, active 26 Nov–4 Dec 18:00. Mankkaa is inside it.
-- **Plan A:** Fingrid 400 kV line in Nurmijärvi forest, about 22 km north of Otaniemi: 1 km stretch from 60.3838 N 24.8381 E to 60.3881 N 24.8222 E. 90 % forest around it (WorldCover). Helsinki-Vantaa's drone zone starts at 120 m here; a zone starting at 50 m is 2.7 km south-east.
-- **Plan B:** Fingrid 110 kV line, about 7 km from Otaniemi: 800 m stretch from 60.2445 N 24.8164 E to 60.2487 N 24.8281 E. 94 % forest, some houses within 350 m. Danger area 2.8 km away. Same 120 m zone.
+- **Backup:** Fingrid 400 kV line in Nurmijärvi forest, about 22 km north of Otaniemi: 1 km stretch from 60.3838 N 24.8381 E to 60.3881 N 24.8222 E. 90 % forest around it (WorldCover). Helsinki-Vantaa's drone zone starts at 120 m here; a zone starting at 50 m is 2.7 km south-east.
+- **Chosen (H, 11:50):** Fingrid 110 kV line, about 7 km from Otaniemi: 800 m stretch from 60.2445 N 24.8164 E to 60.2487 N 24.8281 E. 94 % forest, some houses within 350 m. Danger area 2.8 km away. Same 120 m zone.
 
 **Patrol:** one pair of passes at 100 m, 4K video straight down, steady speed, 30–50 m to the side of the line so the corridor is in frame. No GPS log: screenshot the drone app's map at the start and end of each pass.
 
