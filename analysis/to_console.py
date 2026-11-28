@@ -183,7 +183,7 @@ def main():
     seen = [VERDICTS.get(f["properties"]["id"], ("not looked at",))[0] for f in feats]
     lons, lats = [x["lon"] for x in shown], [x["lat"] for x in shown]
     land.update(
-        mock=False, lastPass=ms(last_pass), findings=shown,
+        mock=False, lastPass=ms(last_pass), findings=shown, watchedKm=round(cover["totalKm"]),   # one length everywhere
         note=(f"Real results. Copernicus Sentinel-2, summer 2025 against summer 2026, along {cover['scannedKm']:.0f} km of line: "
               f"{len(feats)} places within {cover['reachM']} m of a line lost forest or ground cover ({cover['minHa']} ha or more). "
               f"Sentinel-1 radar confirms {got('radar', 'confirmed')}. A felling declaration filed beforehand covers {got('declared', 'matched')}. "
