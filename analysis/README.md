@@ -126,7 +126,7 @@ Two passes at 100 m over an 800 m stretch of a 110 kV line in frosty forest, 13 
 | Black backpack | missed | **missed** |
 
 - **The other 7 flat-ground objects** were each seen in 3 or 4 frames: frost or snow on low vegetation that differed between the passes (an AI model's reading of `review.jpg`, not checked by a person). The two real items are the only ones seen in more than 4 frames. A rule "seen for most of the time it was in view" would leave just those two; it is not built, and it would be a rule chosen after seeing the answer.
-- **How far apart the passes flew:** pass A's picture centre lands a median 5.0 m to the side in pass B (9 frames in 10 within 14.4 m, largest 16.4 m), and pass A flew about 2 m lower. That is 5 to 16 % of the flying height, from a pilot repeating a route by the app's map. A Galileo HAS position (20 cm) would make it 0.2 %.
+- **How far apart the passes were:** pass A's picture centre lands a median 5.0 m to the side in pass B (9 frames in 10 within 14.4 m, largest 16.4 m), and pass A's pictures are 2 % larger in scale (about 2 m lower). That is 5 to 16 % of the flying height. The number includes any difference in camera tilt (3° is 5 m at 100 m), and we do not know yet whether pass B was steered by hand or by the app. A 20 cm position (Galileo HAS) is 0.2 % of 100 m.
 - **Speed:** about 1.5 s per 4K frame on a laptop, 5 to 9 minutes for the pass.
 - **Naming at 100 m does not work** (`--describe`, an AI model's reading). Shown the 9 cut-outs, the model called the towel "a small red-and-white object ... its identity is unclear" and the person "a small dark blob". It did sort 3 of the 7 false alarms as light or vegetation only. At 4 cm per pixel there is not enough picture to name anything. That is what the close look is for.
 - **Limits:**
@@ -147,7 +147,7 @@ Frames of one public top-down drone clip stand in for two passes flown a little 
 | 4.9 % | 67 of 70 | 1.0 |
 | 9.7 % | 68 of 70 | 2.6 |
 
-- Last night's version of this table (0.2 to 0.6 false alarms up to 2.5 %, 6.3 at 9.7 %) led to "keep the repeat pass within 2.5 % of the flying height". The real passes were 5 to 16 % apart and the two items were still found, so that reading was too strict for objects on open ground. What a wide offset costs is treetops: 83 of the 92 objects are tall things.
+- Last night's version of this table (0.2 to 0.6 false alarms up to 2.5 %, 6.3 at 9.7 %) led to "keep the repeat pass within 2.5 % of the flying height". The real passes were 5 to 16 % apart and the two items were still found, so that reading was too strict for objects on open ground. 83 of the 92 objects on the real passes are tall things; how much of that is the offset and how much is frost that changed between the passes is not separated.
 - Pasted objects have hard edges and a black shadow. The misses are the grey crate, the pallet and the green tarp: low contrast against their surroundings, like the real backpack.
 
 ### Naming (`--describe`, optional)
