@@ -95,7 +95,7 @@ Each person keeps their own list below current. **Before starting something new,
 
 | | Task | By | Status |
 |---|---|---|---|
-| H1 | Fly: footage and notes in the shared folder (section 8) | 13:00 | `doing` |
+| H1 | Fly: footage and notes in the shared folder (section 8) | 13:00 | `done`: six clips and the comparison results, public release [`footage-2026-11-28`](https://github.com/hulvaton/cassini-vcv/releases/tag/footage-2026-11-28) (no GPS in the footage) |
 | H2 | Agree the drone-finding format with L: photo, size, position, its uncertainty → `docs/api-contract.md` | 12:00 | `todo` |
 | H3 | Can we show real Galileo HAS data? A HAS-capable receiver, a public recording, or EUSPA's published performance. 30 minutes, then decide | 13:30 | `todo` |
 | H4 | Merge the `alan-vcv` overnight branch | | `todo`, H decides |
