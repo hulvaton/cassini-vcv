@@ -12,9 +12,9 @@ const P = copy.patrol;
 const LEVEL_WORD: Record<Level, string> = copy.levels;
 const lineName = (m: Mission) => m.line.name.replace(' - ', '–');
 
-function sentText(f: FindingState): string {
+function sentText(f: FindingState, link: LinkState): string {
   const via = P.link[f.via].toLowerCase();
-  if (!f.sent) return P.sent.queued;
+  if (!f.sent) return link === 'none' ? P.sent.queued : P.sent.sending; // a report takes seconds by mobile, ~20 s by satellite
   if (f.sentAt - f.t > 25) return P.sent.queuedThenSent(clock(f.sentAt), via); // mobile sends in seconds, satellite in ~20 s
   return f.via === 'satellite' ? P.sent.satellite(clock(f.sentAt)) : P.sent.mobile(clock(f.sentAt));
 }
@@ -68,7 +68,7 @@ export function PatrolFeed({ mission, state, selectedId, onSelect, onSelectFindi
                     </span>
                     <span className="notice__subject">{f.title}</span>
                     {open && <span className="notice__text">{P.findingText(f.km.toFixed(1), metres(f.sigmaM * 2.45), f.distanceM)}</span>}
-                    <span className={`notice__sent${f.sent ? '' : ' notice__sent--queued'}`}>{sentText(f)}</span>
+                    <span className={`notice__sent${f.sent || state.sample.link !== 'none' ? '' : ' notice__sent--queued'}`}>{sentText(f, state.sample.link)}</span>
                     {open && <span className="notice__action"><b>{copy.feed.action}</b> {P.findingAction[f.kind]}</span>}
                   </button>
                 </li>
@@ -141,13 +141,13 @@ export function DroneCallout({ mission, state }: { mission: Mission; state: Miss
 }
 
 /** The map's key, top left: what the picture is and what the marks mean. */
-export function FlyKey({ imageryDate, inspectNo, showJammed }: { imageryDate: string | null; inspectNo: string | null; showJammed: boolean }) {
+export function FlyKey({ imageryDate, inspectText, showJammed }: { imageryDate: string | null; inspectText: string | null; showJammed: boolean }) {
   return (
     <ul className="flykey">
       {imageryDate && <li><span className="flykey__sat" aria-hidden="true" />{P.legend.imagery(imageryDate)}</li>}
       <li><span className="flykey__circle" aria-hidden="true" />{P.legend.circle}</li>
       {showJammed && <li><span className="flykey__jammed" aria-hidden="true" />{P.legend.jammed}</li>}
-      {inspectNo && <li><span className="flykey__inspect" aria-hidden="true" />{P.legend.inspect(inspectNo)}</li>}
+      {inspectText && <li><span className="flykey__inspect" aria-hidden="true" />{inspectText}</li>}
     </ul>
   );
 }

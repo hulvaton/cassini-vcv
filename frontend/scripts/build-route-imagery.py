@@ -5,8 +5,9 @@ no account) and reprojected to Web Mercator so MapLibre can lay it on the map as
 strip sits on the plain basemap like a photograph of the route.
 
 Usage (any Python with rasterio, pyproj, shapely, pillow, pystac-client):
-    python scripts/build-route-imagery.py [--scene S2B_35VNH_20260622_0_L2A]
-Writes public/imagery/<missionId>.png and public/mock/route-imagery.json.
+    python scripts/build-route-imagery.py [--mission public/mock/mission.json] [--scene S2B_35VNH_20260622_0_L2A]
+Without --scene it picks the clearest summer 2026 scene over the strip itself (scene classification: cloud and
+cloud shadow within the strip). Writes public/imagery/<missionId>.png and an entry in public/mock/route-imagery.json.
 """
 import argparse
 import json
@@ -34,12 +35,40 @@ FEATHER_M = 140.0  # the outer part of the strip fades to transparent
 MARGIN_M = 600.0   # extra ground around the route's ends
 
 
+def clearest_scene(transform, w, h, strip, bbox, season):
+    """The summer scene with the least cloud and cloud shadow inside the strip (Sentinel-2 scene classification)."""
+    lon0, lat0, lon1, lat1 = bbox
+    items = list(Client.open(STAC).search(collections=["sentinel-2-l2a"], bbox=[lon0, lat0, lon1, lat1], datetime=season,
+                                          query={"eo:cloud_cover": {"lt": 30}}, max_items=40).items())
+    items.sort(key=lambda i: i.properties["eo:cloud_cover"])
+    best = None
+    for it in items[:8]:
+        scl = np.zeros((h, w), np.uint8)
+        with rasterio.open(it.assets["scl"].href) as src:
+            reproject(rasterio.band(src, 1), scl, dst_transform=transform, dst_crs="EPSG:3857",
+                      src_nodata=0, dst_nodata=0, resampling=Resampling.nearest)
+        inside = scl[strip]
+        if (inside == 0).mean() > 0.02:                                 # the strip runs off this scene's edge
+            continue
+        bad = np.isin(inside, [3, 8, 9, 10]).mean()                     # cloud shadow, cloud, cirrus
+        print(f"  {it.id}: {100 * bad:.2f} % cloud or shadow in the strip")
+        if best is None or bad < best[0]:
+            best = (bad, it)
+        if bad == 0:
+            break
+    if best is None:
+        raise SystemExit("no summer scene covers the whole strip")
+    return best[1]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--scene", default="S2B_35VNH_20260622_0_L2A", help="Earth Search item id (cloud-free over the route)")
+    ap.add_argument("--mission", default="public/mock/mission.json", help="mission file, relative to frontend/")
+    ap.add_argument("--scene", help="Earth Search item id; default: the clearest summer 2026 scene over the strip")
+    ap.add_argument("--season", default="2026-06-01/2026-08-31")
     a = ap.parse_args()
 
-    mission = json.loads((ROOT / "public/mock/mission.json").read_text())
+    mission = json.loads((ROOT / a.mission).read_text())
     coords = np.array(mission["stretch"]["coords"])
     lat0 = float(coords[:, 1].mean())
     k = math.cos(math.radians(lat0))               # Web Mercator metres per ground metre, at this latitude: 1 / k
@@ -56,7 +85,14 @@ def main():
     w, h = int(math.ceil((x1 - x0) / res)), int(math.ceil((y1 - y0) / res))
     transform = from_origin(x0, y1, res, res)
 
-    item = Client.open(STAC).get_collection("sentinel-2-l2a").get_item(a.scene)
+    strip_mask = None
+    if a.scene:
+        item = Client.open(STAC).get_collection("sentinel-2-l2a").get_item(a.scene)
+    else:
+        cols, rows = np.meshgrid(np.arange(w) + 0.5, np.arange(h) + 0.5)
+        dist = shapely.distance(shapely.points(x0 + cols.ravel() * res, y1 - rows.ravel() * res), route).reshape(h, w) * k
+        strip_mask = dist <= HALF_M
+        item = clearest_scene(transform, w, h, strip_mask, to_ll.transform(x0, y0) + to_ll.transform(x1, y1), a.season)
     rgb = np.zeros((3, h, w), np.uint8)
     with rasterio.open(item.assets["visual"].href) as src:     # TCI: true colour, 8 bit, 10 m
         for b in range(3):
@@ -88,12 +124,12 @@ def main():
         url=f"imagery/{mid}.png",
         coordinates=[[lon0, lat_top], [lon1, lat_top], [lon1, lat_bot], [lon0, lat_bot]],
         date=item.properties["datetime"][:10],
-        scene=a.scene,
+        scene=item.id,
         source="Copernicus Sentinel-2 L2A, true colour, 10 m (Earth Search on AWS)",
         halfWidthM=HALF_M,
     )
     meta_path.write_text(json.dumps(meta, indent=1) + "\n")
-    print(f"{out} {w}x{h}, {out.stat().st_size / 1e6:.1f} MB; scene {a.scene} {meta[mid]['date']}")
+    print(f"{out} {w}x{h}, {out.stat().st_size / 1e6:.1f} MB; scene {item.id} {meta[mid]['date']}")
 
 
 if __name__ == "__main__":

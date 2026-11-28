@@ -277,7 +277,7 @@ export interface MissionFinding {
   lon: number;
   lat: number;
   sigmaM: number; // the drone's position uncertainty at that moment
-  kind: 'felling' | 'tracks' | 'excavator';
+  kind: 'felling' | 'tracks' | 'excavator' | 'object' | 'person';
   title: string;
   distanceM: number; // from the line
   sentAt: number; // when the operator received it
@@ -301,4 +301,6 @@ export interface Mission {
   samples: MissionSample[];
   events: MissionEvent[];
   findings: MissionFinding[];
+  /** Where the drone takes a close look (the Inspect use case), when the mission plans one. */
+  inspect?: { lon: number; lat: number; label: string };
 }

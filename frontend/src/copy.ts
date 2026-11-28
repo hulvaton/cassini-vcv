@@ -205,12 +205,14 @@ export const copy = {
       circle: 'Where the drone could be (95 %)',
       jammed: 'Flown without trusted Galileo',
       inspect: (no: string) => `Close look planned at Plan No. ${no}. Not part of this simulation yet.`,
+      inspectHere: 'Close look planned here: a slow orbit at about 40 m. Not part of this simulation yet.',
     },
     inspectLabel: (no: string) => `Close look · No. ${no}`,
     sent: {
       mobile: (when: string) => `Sent by mobile network with a photo, ${when}.`,
       satellite: (when: string) => `Sent by satellite as text and position, ${when}. The photo follows after landing.`,
       queued: 'No link: waiting to be sent.',
+      sending: 'Sending now.',
       queuedThenSent: (when: string, via: string) => `No link when found. Sent by ${via} at ${when}.`,
     },
     events: {
@@ -242,6 +244,8 @@ export const copy = {
       felling: 'Check that no tree can fall onto the line. Phone the forest owner.',
       tracks: 'Check the tower bases on the next ground round.',
       excavator: 'Phone the site now and send the nearest crew. Digging this close to a 400 kV line is dangerous.',
+      object: 'Something new in the corridor since the last pass. Check it on the close look.',
+      person: 'Someone in the line corridor. Check it is a known crew before the close look.',
     },
     findingText: (km: string, r95: string, distance: number) =>
       `Seen at km ${km}, ${distance === 0 ? 'right under the line' : `${distance} m from the line`}. Position known to ±${r95} m.`,

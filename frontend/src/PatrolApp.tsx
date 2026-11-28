@@ -43,7 +43,8 @@ export default function PatrolApp() {
 
   useEffect(() => {
     loadLand().then(setLand).catch(() => setFailed(true));
-    loadMission().then(setMission).catch(() => undefined);
+    // ?mission=<id> opens another mission file (mission-<id>.json), e.g. the team's test site
+    loadMission(new URLSearchParams(window.location.search).get('mission')).then(setMission).catch(() => undefined);
     loadRouteImagery().then(setImagery).catch(() => undefined); // without it the route sits on the plain map
   }, []);
 
@@ -96,12 +97,13 @@ export default function PatrolApp() {
   // the Plan finding on this mission's stretch is where the operator asked for a close look
   const planFinding = mission ? (land?.findings.find((f) => f.missionId === mission.missionId) ?? null) : null;
   const inspect = useMemo(
-    () => (planFinding ? { lon: planFinding.lon, lat: planFinding.lat, label: P.inspectLabel(seqNo(planFinding.seq)) } : null),
-    [planFinding],
+    () => mission?.inspect ?? (planFinding ? { lon: planFinding.lon, lat: planFinding.lat, label: P.inspectLabel(seqNo(planFinding.seq)) } : null),
+    [mission, planFinding],
   );
   const missionLayer = useMemo<MissionLayer | null>(() => {
     if (view !== 'fly' || !mission || !state) return null;
     return {
+      route: mission.stretch.coords,
       flown: state.flown,
       drone: { lon: state.lon, lat: state.lat, heading: state.heading, r95: state.r95 },
       jammed: state.jammed,
@@ -232,7 +234,7 @@ export default function PatrolApp() {
             view === 'fly' && mission ? (
               <FlyKey
                 imageryDate={routeImagery ? dayMonthYear(routeImagery.date) : null}
-                inspectNo={planFinding ? seqNo(planFinding.seq) : null}
+                inspectText={mission.inspect ? P.legend.inspectHere : planFinding ? P.legend.inspect(seqNo(planFinding.seq)) : null}
                 showJammed={(state?.deniedS ?? 0) > 0}
               />
             ) : null

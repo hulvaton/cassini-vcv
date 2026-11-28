@@ -7,7 +7,7 @@ export const R95 = 2.45;
 export const GNSS_LOST: PositionSource[] = ['alan', 'inertial'];
 
 export type Level = 'watch' | 'warning' | 'critical';
-export const FINDING_LEVEL: Record<MissionFinding['kind'], Level> = { felling: 'warning', tracks: 'watch', excavator: 'critical' };
+export const FINDING_LEVEL: Record<MissionFinding['kind'], Level> = { felling: 'warning', tracks: 'watch', excavator: 'critical', object: 'watch', person: 'warning' };
 const EVENT_LEVEL: Partial<Record<MissionEvent['kind'], Level>> = { spoofing_suspected: 'warning', jamming_start: 'warning' };
 export const eventLevel = (e: MissionEvent, findings: MissionFinding[]): Level =>
   e.kind === 'finding' ? FINDING_LEVEL[findings.find((f) => f.id === e.findingId)!.kind] : (EVENT_LEVEL[e.kind] ?? 'watch');

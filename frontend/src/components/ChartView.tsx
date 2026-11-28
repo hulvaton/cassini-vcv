@@ -42,6 +42,8 @@ export interface LandLayer {
 }
 /** Everything the patrol (Fly) view draws. Null elsewhere. */
 export interface MissionLayer {
+  /** The line being patrolled, drawn as a power line (the land layer only holds 400 kV lines). */
+  route: [number, number][];
   flown: [number, number][];
   drone: { lon: number; lat: number; heading: number; r95: number };
   jammed: [number, number][] | null;
@@ -316,7 +318,7 @@ export function ChartView(props: Props) {
       add('finding-critical', square(22, C.red, C.ink, 2.4));
       add('drone', arrow(20, 26, '#ffffff', C.ink, 2.2));
 
-      for (const id of ['graticule', 'corridors', 'assets', 'places', 'sea-labels', 'sar', 'vessels', 'track', 'course', 'scenario', 'fault', 'selected', 'land-roads', 'land-lines', 'land-places', 'land-stretches', 'land-findings', 'mission-jammed', 'mission-flown', 'mission-circle', 'mission-findings', 'mission-drone', 'mission-inspect', 'mission-inspect-orbit', 'mission-inspect-label']) {
+      for (const id of ['graticule', 'corridors', 'assets', 'places', 'sea-labels', 'sar', 'vessels', 'track', 'course', 'scenario', 'fault', 'selected', 'land-roads', 'land-lines', 'land-places', 'land-stretches', 'land-findings', 'mission-route', 'mission-jammed', 'mission-flown', 'mission-circle', 'mission-findings', 'mission-drone', 'mission-inspect', 'mission-inspect-orbit', 'mission-inspect-label']) {
         map.addSource(id, { type: 'geojson', data: EMPTY });
       }
       (map.getSource('graticule') as GeoJSONSource).setData(GRATICULE);
@@ -380,6 +382,7 @@ export function ChartView(props: Props) {
         paint: { 'text-color': C.ink, 'text-halo-color': '#fff', 'text-halo-width': 2 },
       });
       // The Fly view draws on a satellite picture of the route, so its marks are white with an ink edge.
+      map.addLayer({ id: 'mission-route', type: 'line', source: 'mission-route', paint: { 'line-pattern': 'pylon', 'line-width': 10 } });
       map.addLayer({ id: 'mission-jammed', type: 'line', source: 'mission-jammed', layout: { 'line-cap': 'butt' }, paint: { 'line-color': C.walk, 'line-width': 14, 'line-opacity': 0.9 } });
       map.addLayer({ id: 'mission-flown-casing', type: 'line', source: 'mission-flown', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-width': 5.5 } });
       map.addLayer({ id: 'mission-flown', type: 'line', source: 'mission-flown', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 2.6 } });
@@ -531,12 +534,13 @@ export function ChartView(props: Props) {
     const fc = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
     const marker = markerRef.current;
     if (!m) {
-      for (const id of ['mission-jammed', 'mission-flown', 'mission-circle', 'mission-findings', 'mission-drone']) setData(id, EMPTY);
+      for (const id of ['mission-route', 'mission-jammed', 'mission-flown', 'mission-circle', 'mission-findings', 'mission-drone']) setData(id, EMPTY);
       marker?.remove();
       return;
     }
     const map = mapRef.current!;
     const d = m.drone;
+    setData('mission-route', fc(m.route.length > 1 ? [line(m.route)] : []));
     setData('mission-jammed', fc(m.jammed && m.jammed.length > 1 ? [line(m.jammed)] : []));
     setData('mission-flown', fc(m.flown.length > 1 ? [line(m.flown)] : []));
     setData('mission-circle', fc([circle(d.lon, d.lat, d.r95)]));

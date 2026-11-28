@@ -23,5 +23,30 @@
   "scene": "S2B_35VNH_20260622_0_L2A",
   "source": "Copernicus Sentinel-2 L2A, true colour, 10 m (Earth Search on AWS)",
   "halfWidthM": 450.0
+ },
+ "espoo-110kv-test-site": {
+  "url": "imagery/espoo-110kv-test-site.png",
+  "coordinates": [
+   [
+    24.779893495877847,
+    60.2629479695713
+   ],
+   [
+    24.864354504122154,
+    60.2629479695713
+   ],
+   [
+    24.864354504122154,
+    60.232334930349886
+   ],
+   [
+    24.779893495877847,
+    60.232334930349886
+   ]
+  ],
+  "date": "2026-06-27",
+  "scene": "S2C_35VLG_20260627_0_L2A",
+  "source": "Copernicus Sentinel-2 L2A, true colour, 10 m (Earth Search on AWS)",
+  "halfWidthM": 450.0
  }
 }
