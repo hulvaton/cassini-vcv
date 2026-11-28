@@ -105,6 +105,7 @@ Each person keeps their own list below current. **Before starting something new,
 | H8 | The simulated patrol keeps the Kymi–Yllikkälä stretch for now: Plan No. 026 there is marked for a close look. Revisit after the mentors | | Draft |
 | H9 | ALAN on today's photos against WorldCover | | `dropped`: ALAN is the backup, and the demo may simulate it |
 | H10 | The pitch's tech explanation and the demo script, with M | 19:00 | `todo` |
+| H11 | The test site in the console: Sentinel-2 strip (27 Jun 2026) along 2.9 km of the 110 kV line, and a simulated patrol over it (Galileo HAS throughout, three placeholder findings, the close-look point). Open with `?view=fly&mission=espoo-110kv-test-site`. After the flight: replace the placeholders with L's real findings and positions | | `done` (branches `fly-view-revision` here, `test-site-mission` in alan-vcv); positions `todo` after H1 and L6 |
 
 ### L
 
