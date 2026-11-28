@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { Map as MapLibreMap, NavigationControl, ScaleControl, setWorkerUrl } from 'maplibre-gl';
-import type { GeoJSONSource, PointLike, StyleSpecification } from 'maplibre-gl';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { Map as MapLibreMap, Marker, NavigationControl, ScaleControl, setWorkerUrl } from 'maplibre-gl';
+import type { GeoJSONSource, ImageSource, PointLike, StyleSpecification } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Feature, FeatureCollection } from 'geojson';
@@ -41,18 +42,26 @@ export interface LandLayer {
 }
 /** Everything the patrol (Fly) view draws. Null elsewhere. */
 export interface MissionLayer {
-  stretch: [number, number][];
   flown: [number, number][];
   drone: { lon: number; lat: number; heading: number; r95: number };
-  truth: [number, number] | null;
   jammed: [number, number][] | null;
   findings: { id: string; seq: number; lon: number; lat: number; level: 'watch' | 'warning' | 'critical' }[];
+  /** A satellite picture of the route, laid on the map under the line. */
+  imagery?: { url: string; coordinates: [[number, number], [number, number], [number, number], [number, number]] } | null;
+  /** A place on the route marked for a close look, drawn as a small 3D beacon. */
+  inspect?: { lon: number; lat: number; label: string } | null;
 }
 interface Props {
   land: LandLayer | null;
   mission?: MissionLayer | null;
   /** Keep the drone in view while the mission plays. */
   follow?: boolean;
+  /** Camera tilt in degrees, looking north. 0 = straight down. */
+  pitch?: number;
+  /** Shown in a box that travels with the drone. */
+  droneCallout?: ReactNode;
+  /** Drawn over the map's top-left corner. */
+  overlay?: ReactNode;
   attribution?: string;
   /** Scale bar units: nautical miles at sea, metres on land. */
   metric?: boolean;
@@ -88,6 +97,26 @@ const circle = (lon: number, lat: number, r: number): Feature => {
   });
   return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: {} };
 };
+const ringCoords = (lon: number, lat: number, r: number) => (circle(lon, lat, r).geometry as { coordinates: number[][][] }).coordinates[0];
+
+/** The inspection beacon: a faint column with a band floating at its top. Heights are exaggerated to read at patrol zoom. */
+const beacon = (lon: number, lat: number): FeatureCollection => ({
+  type: 'FeatureCollection',
+  features: [
+    { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ringCoords(lon, lat, 55)] }, properties: { part: 'column', base: 0, top: 240 } },
+    {
+      type: 'Feature',
+      geometry: { type: 'Polygon', coordinates: [ringCoords(lon, lat, 150), ringCoords(lon, lat, 118).reverse()] },
+      properties: { part: 'band', base: 240, top: 268 },
+    },
+  ],
+});
+/** Where a fitted or moved camera should end up for a given tilt: tilted views keep the drone in the lower part. */
+const cameraFor = (map: MapLibreMap, pitch: number) => ({
+  pitch,
+  bearing: 0,
+  padding: { top: pitch > 0 ? Math.round(map.getCanvas().clientHeight * 0.32) : 0, right: 0, bottom: 0, left: 0 },
+});
 
 const PLACES: FeatureCollection = {
   type: 'FeatureCollection',
@@ -231,6 +260,8 @@ export function ChartView(props: Props) {
   const onSelectRef = useRef(props.onSelect);
   onSelectRef.current = props.onSelect;
   const [ready, setReady] = useState(false);
+  const calloutEl = useMemo(() => document.createElement('div'), []);
+  const markerRef = useRef<Marker | null>(null);
 
   useEffect(() => {
     const style: StyleSpecification = {
@@ -283,9 +314,9 @@ export function ChartView(props: Props) {
       add('finding-watch', square(18, '#ffffff', C.ink, 2.2));
       add('finding-warning', square(20, C.walk, C.ink, 2.4));
       add('finding-critical', square(22, C.red, C.ink, 2.4));
-      add('drone', arrow(18, 24, C.ink, '#ffffff', 1.8));
+      add('drone', arrow(20, 26, '#ffffff', C.ink, 2.2));
 
-      for (const id of ['graticule', 'corridors', 'assets', 'places', 'sea-labels', 'sar', 'vessels', 'track', 'course', 'scenario', 'fault', 'selected', 'land-roads', 'land-lines', 'land-places', 'land-stretches', 'land-findings', 'mission-stretch', 'mission-jammed', 'mission-flown', 'mission-circle', 'mission-truth', 'mission-findings', 'mission-drone']) {
+      for (const id of ['graticule', 'corridors', 'assets', 'places', 'sea-labels', 'sar', 'vessels', 'track', 'course', 'scenario', 'fault', 'selected', 'land-roads', 'land-lines', 'land-places', 'land-stretches', 'land-findings', 'mission-jammed', 'mission-flown', 'mission-circle', 'mission-findings', 'mission-drone', 'mission-inspect', 'mission-inspect-orbit', 'mission-inspect-label']) {
         map.addSource(id, { type: 'geojson', data: EMPTY });
       }
       (map.getSource('graticule') as GeoJSONSource).setData(GRATICULE);
@@ -348,12 +379,28 @@ export function ChartView(props: Props) {
         },
         paint: { 'text-color': C.ink, 'text-halo-color': '#fff', 'text-halo-width': 2 },
       });
-      map.addLayer({ id: 'mission-jammed', type: 'line', source: 'mission-jammed', layout: { 'line-cap': 'butt' }, paint: { 'line-color': C.walk, 'line-width': 14, 'line-opacity': 0.85 } });
-      map.addLayer({ id: 'mission-stretch', type: 'line', source: 'mission-stretch', paint: { 'line-color': C.ink, 'line-width': 1.4, 'line-dasharray': [2, 2.5] } });
-      map.addLayer({ id: 'mission-flown', type: 'line', source: 'mission-flown', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-width': 3 } });
-      map.addLayer({ id: 'mission-circle-fill', type: 'fill', source: 'mission-circle', paint: { 'fill-color': C.ink, 'fill-opacity': 0.08 } });
-      map.addLayer({ id: 'mission-circle-line', type: 'line', source: 'mission-circle', paint: { 'line-color': C.ink, 'line-width': 1.4 } });
-      map.addLayer({ id: 'mission-truth', type: 'circle', source: 'mission-truth', paint: { 'circle-radius': 4, 'circle-color': '#ffffff', 'circle-stroke-color': C.inkSoft, 'circle-stroke-width': 1.6 } });
+      // The Fly view draws on a satellite picture of the route, so its marks are white with an ink edge.
+      map.addLayer({ id: 'mission-jammed', type: 'line', source: 'mission-jammed', layout: { 'line-cap': 'butt' }, paint: { 'line-color': C.walk, 'line-width': 14, 'line-opacity': 0.9 } });
+      map.addLayer({ id: 'mission-flown-casing', type: 'line', source: 'mission-flown', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-width': 5.5 } });
+      map.addLayer({ id: 'mission-flown', type: 'line', source: 'mission-flown', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 2.6 } });
+      map.addLayer({ id: 'mission-circle-fill', type: 'fill', source: 'mission-circle', paint: { 'fill-color': '#ffffff', 'fill-opacity': 0.16 } });
+      map.addLayer({ id: 'mission-circle-casing', type: 'line', source: 'mission-circle', paint: { 'line-color': C.ink, 'line-width': 3.6 } });
+      map.addLayer({ id: 'mission-circle-line', type: 'line', source: 'mission-circle', paint: { 'line-color': '#ffffff', 'line-width': 1.8 } });
+      map.addLayer({ id: 'mission-inspect-orbit', type: 'line', source: 'mission-inspect-orbit', paint: { 'line-color': '#ffffff', 'line-width': 1.6, 'line-dasharray': [2, 2] } });
+      map.addLayer({
+        id: 'mission-inspect-column', type: 'fill-extrusion', source: 'mission-inspect', filter: ['==', ['get', 'part'], 'column'],
+        paint: { 'fill-extrusion-color': '#ffffff', 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'top'], 'fill-extrusion-opacity': 0.42 },
+      });
+      map.addLayer({
+        id: 'mission-inspect-band', type: 'fill-extrusion', source: 'mission-inspect', filter: ['==', ['get', 'part'], 'band'],
+        paint: { 'fill-extrusion-color': '#ffffff', 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'top'], 'fill-extrusion-opacity': 0.95 },
+      });
+      map.addLayer({
+        id: 'mission-inspect-label', type: 'symbol', source: 'mission-inspect-label',
+        // above the beacon's band, clear of finding labels on the ground
+        layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 13.5, 'text-anchor': 'bottom', 'text-offset': [0, -4.2], 'text-allow-overlap': true },
+        paint: { 'text-color': '#ffffff', 'text-halo-color': C.ink, 'text-halo-width': 2.2 },
+      });
       map.addLayer({
         id: 'mission-findings', type: 'symbol', source: 'mission-findings',
         layout: {
@@ -482,27 +529,63 @@ export function ChartView(props: Props) {
     if (!ready) return;
     const m = props.mission;
     const fc = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
+    const marker = markerRef.current;
     if (!m) {
-      for (const id of ['mission-stretch', 'mission-jammed', 'mission-flown', 'mission-circle', 'mission-truth', 'mission-findings', 'mission-drone']) setData(id, EMPTY);
+      for (const id of ['mission-jammed', 'mission-flown', 'mission-circle', 'mission-findings', 'mission-drone']) setData(id, EMPTY);
+      marker?.remove();
       return;
     }
+    const map = mapRef.current!;
     const d = m.drone;
-    setData('mission-stretch', fc([line(m.stretch)]));
     setData('mission-jammed', fc(m.jammed && m.jammed.length > 1 ? [line(m.jammed)] : []));
     setData('mission-flown', fc(m.flown.length > 1 ? [line(m.flown)] : []));
     setData('mission-circle', fc([circle(d.lon, d.lat, d.r95)]));
-    setData('mission-truth', fc(m.truth ? [point(m.truth[0], m.truth[1])] : []));
     setData('mission-findings', fc(m.findings.map((f) => point(f.lon, f.lat, { id: f.id, level: f.level, label: `No. ${seqNo(f.seq)}` }))));
     setData('mission-drone', fc([point(d.lon, d.lat, { rot: d.heading })]));
-    if (props.follow && !mapRef.current!.isMoving()) { // never cut short a camera move already under way
-      const map = mapRef.current!;
-      const px = map.project([d.lon, d.lat]);
-      const { width, height } = map.getCanvas().getBoundingClientRect();
-      if (Math.abs(px.x - width / 2) > width * 0.22 || Math.abs(px.y - height / 2) > height * 0.22) {
-        map.easeTo({ center: [d.lon, d.lat], duration: 600 });
-      }
+    if (marker && props.droneCallout) {
+      marker.setLngLat([d.lon, d.lat]);
+      if (!marker.getElement().isConnected) marker.addTo(map);
+    } else marker?.remove();
+    // Follow: the camera stays locked on the drone. Never cut short a camera move already under way (a zoom, a drag).
+    if (props.follow && !map.isMoving()) map.jumpTo({ center: [d.lon, d.lat] });
+  }, [ready, props.mission, props.follow, props.droneCallout != null]);
+
+  // the inspection beacon
+  const inspect = props.mission?.inspect ?? null;
+  useEffect(() => {
+    if (!ready) return;
+    const fc = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
+    setData('mission-inspect', inspect ? beacon(inspect.lon, inspect.lat) : EMPTY);
+    setData('mission-inspect-orbit', inspect ? fc([line(ringCoords(inspect.lon, inspect.lat, 150) as [number, number][])]) : EMPTY);
+    setData('mission-inspect-label', inspect ? fc([point(inspect.lon, inspect.lat, { label: inspect.label })]) : EMPTY);
+  }, [ready, inspect?.lon, inspect?.lat, inspect?.label]);
+
+  // the satellite picture along the route
+  const imagery = props.mission?.imagery ?? null;
+  useEffect(() => {
+    if (!ready) return;
+    const map = mapRef.current!;
+    const src = map.getSource('route-imagery') as ImageSource | undefined;
+    if (!imagery) {
+      if (map.getLayer('route-imagery')) map.removeLayer('route-imagery');
+      if (src) map.removeSource('route-imagery');
+      return;
     }
-  }, [ready, props.mission, props.follow]);
+    const url = `/${imagery.url.replace(/^\//, '')}`;
+    if (src) src.updateImage({ url, coordinates: imagery.coordinates });
+    else {
+      map.addSource('route-imagery', { type: 'image', url, coordinates: imagery.coordinates });
+      map.addLayer({ id: 'route-imagery', type: 'raster', source: 'route-imagery', paint: { 'raster-fade-duration': 0 } }, 'land-lines-casing');
+    }
+  }, [ready, imagery?.url]);
+
+  // tilt
+  useEffect(() => {
+    if (!ready) return;
+    const map = mapRef.current!;
+    const p = props.pitch ?? 0;
+    if (Math.abs(map.getPitch() - p) > 0.5) map.easeTo({ ...cameraFor(map, p), duration: 900 });
+  }, [ready, props.pitch]);
 
   useEffect(() => {
     if (!ready) return;
@@ -515,14 +598,28 @@ export function ChartView(props: Props) {
     const map = mapRef.current!;
     const f = props.focus;
     map.resize(); // the replay bar may just have changed the chart's height
-    if (f.bounds) map.fitBounds(f.bounds, { padding: 48, duration: 900 });
-    else if (f.center) map.easeTo({ center: f.center, zoom: Math.max(map.getZoom(), f.zoom ?? 8.5), duration: 700 });
+    const cam = cameraFor(map, props.pitch ?? 0); // every move carries the tilt, so a move never undoes it
+    if (f.bounds) {
+      const fit = map.cameraForBounds(f.bounds, { padding: 48 });
+      if (fit) map.easeTo({ ...fit, ...cam, duration: 900 });
+    } else if (f.center) map.easeTo({ center: f.center, zoom: f.zoom ?? Math.max(map.getZoom(), 8.5), ...cam, duration: 700 });
   }, [ready, props.focus]);
+
+  // the box that travels with the drone
+  useEffect(() => {
+    markerRef.current = new Marker({ element: calloutEl, anchor: 'bottom-left', offset: [18, -16] });
+    return () => {
+      markerRef.current?.remove();
+      markerRef.current = null;
+    };
+  }, [calloutEl]);
 
   return (
     <section className="chart" aria-label={props.mission || props.land ? 'Map of the power lines' : 'Chart of the Gulf of Finland'}>
       <div ref={container} className="chart__map" />
+      {props.overlay && <div className="chart__overlay">{props.overlay}</div>}
       <p className="chart__attribution">{props.attribution ?? copy.attribution}</p>
+      {props.droneCallout && createPortal(props.droneCallout, calloutEl)}
     </section>
   );
 }

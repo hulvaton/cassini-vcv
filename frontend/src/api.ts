@@ -6,7 +6,7 @@
 //   3. the saved snapshot in public/mock (works offline)
 // Add ?offline to the address to force the saved snapshot.
 
-import type { Alert, AssetCollection, LandData, Mission, RawVessel, SarFeed, Scenario, Vessel, VesselFeed } from './types';
+import type { Alert, AssetCollection, LandData, Mission, RawVessel, RouteImagery, SarFeed, Scenario, Vessel, VesselFeed } from './types';
 import { scoreVessel } from './lib/risk';
 
 const API = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '');
@@ -28,6 +28,8 @@ export const loadSar = () => (API ? getJson<SarFeed>(`${API}/sar`) : mock<SarFee
 export const loadLand = () => (API ? getJson<LandData>(`${API}/land`) : mock<LandData>('land.json'));
 /** The patrol mission replay. Always the saved file for now: the demo must run offline. */
 export const loadMission = () => mock<Mission>('mission.json');
+/** Sentinel-2 pictures along each mission's route, keyed by missionId. */
+export const loadRouteImagery = () => mock<Record<string, RouteImagery>>('route-imagery.json');
 export const loadScenario = () =>
   API ? getJson<Scenario>(`${API}/scenarios/anchor-drag-estlink-2`) : mock<Scenario>('scenario.json');
 

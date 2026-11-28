@@ -260,6 +260,16 @@ export interface MissionEvent {
   altM?: number;
 }
 
+/** A satellite picture laid along a mission's route. Written by frontend/scripts/build-route-imagery.py. */
+export interface RouteImagery {
+  url: string; // under frontend/public
+  coordinates: [[number, number], [number, number], [number, number], [number, number]]; // NW, NE, SE, SW corners, [lon, lat]
+  date: string; // YYYY-MM-DD
+  scene: string;
+  source: string;
+  halfWidthM: number;
+}
+
 export interface MissionFinding {
   id: string;
   t: number; // when the camera saw it

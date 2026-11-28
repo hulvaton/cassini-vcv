@@ -1,0 +1,27 @@
+{
+ "kymi-yllikkala-demo": {
+  "url": "imagery/kymi-yllikkala-demo.png",
+  "coordinates": [
+   [
+    27.99605454322655,
+    60.896037479482466
+   ],
+   [
+    28.388417456773446,
+    60.896037479482466
+   ],
+   [
+    28.388417456773446,
+    60.84693279927366
+   ],
+   [
+    27.99605454322655,
+    60.84693279927366
+   ]
+  ],
+  "date": "2026-06-22",
+  "scene": "S2B_35VNH_20260622_0_L2A",
+  "source": "Copernicus Sentinel-2 L2A, true colour, 10 m (Earth Search on AWS)",
+  "halfWidthM": 450.0
+ }
+}

@@ -1,5 +1,5 @@
-// The Fly view's panels: the patrol log (left), the drone (right) and the replay bar (bottom).
-// The mission is simulated; every panel says so.
+// The Fly view's panels: the patrol log (left, the main panel), the box that travels with the drone on the map,
+// the map's key, and the replay bar (bottom). The mission is simulated; every panel says so.
 
 import { useEffect, useRef, useState } from 'react';
 import type { LinkState, Mission, MissionEvent, PositionSource } from '../types';
@@ -10,6 +10,7 @@ import { PauseIcon, PlayIcon, RestartIcon } from './Icons';
 
 const P = copy.patrol;
 const LEVEL_WORD: Record<Level, string> = copy.levels;
+const lineName = (m: Mission) => m.line.name.replace(' - ', '–');
 
 function sentText(f: FindingState): string {
   const via = P.link[f.via].toLowerCase();
@@ -24,139 +25,130 @@ interface FeedProps {
   state: MissionState;
   selectedId: string | null;
   onSelect: (e: MissionEvent) => void;
+  onSelectFinding: (id: string) => void;
 }
 
-export function PatrolFeed({ mission, state, selectedId, onSelect }: FeedProps) {
-  const items = [...state.events].reverse();
+type FlightEvent = Exclude<MissionEvent['kind'], 'finding' | 'finding_sent'>;
+
+/** What the patrol found, as cards, then the flight itself as one line per event. The newest event is spelled out. */
+export function PatrolFeed({ mission, state, selectedId, onSelect, onSelectFinding }: FeedProps) {
+  const found = [...state.findings].reverse();
+  const flight = state.events.filter((e) => e.kind !== 'finding').reverse();
   return (
-    <aside className="feed" aria-label={P.feed.title}>
+    <aside className="feed log" aria-label={P.feed.title}>
       <div className="panel-head">
         <h2>{P.feed.title}</h2>
-        <span className="count">{state.events.length}</span>
+        <span className="count">{clock(state.t)}</span>
       </div>
-      <div className="feed__summary">
+      <div className="log__summary">
         <p className="lead">
           <strong>{state.sample.km.toFixed(1)}</strong> {P.feed.summaryOf(mission.stretch.lengthKm.toFixed(1))}
         </p>
-        <p>{P.feed.line(mission.line.name.replace(' - ', '–'), mission.line.voltageKv)} · {mission.altitudeM} m · {mission.speedKmh} km/h</p>
+        <p className="log__meta">
+          {P.feed.line(lineName(mission), mission.line.voltageKv)} · {state.sample.altM} m · {mission.speedKmh} km/h
+        </p>
         <p className="stamp">{P.nav.simulated}</p>
       </div>
-      {items.length === 0 ? (
-        <div className="feed__empty"><p>{P.feed.waiting}</p></div>
-      ) : (
-        <ol className="notices">
-          {items.map((e) => {
-            const level = eventLevel(e, mission.findings);
-            const no = state.events.indexOf(e) + 1;
-            const f = e.findingId ? state.findings.find((x) => x.id === e.findingId) : undefined;
-            const ev = e.kind !== 'finding' ? P.events[e.kind as Exclude<MissionEvent['kind'], 'finding' | 'finding_sent'>] : null;
-            const subject = f ? f.title : ev!.subject;
-            const text = f
-              ? P.findingText(f.km.toFixed(1), metres(f.sigmaM * 2.45), f.distanceM)
-              : typeof ev!.text === 'function' ? ev!.text(mission.line.name.replace(' - ', '–'), mission.altitudeM) : ev!.text;
-            const action = f ? P.findingAction[f.kind] : ev!.action;
-            return (
-              <li key={`${e.kind}-${e.t}-${e.findingId ?? ''}`}>
-                <button
-                  type="button"
-                  className={`notice notice--${level}${selectedId && selectedId === e.findingId ? ' is-selected' : ''}`}
-                  onClick={() => onSelect(e)}
-                >
-                  <span className="notice__head">
-                    <span className="notice__no">{copy.feed.number} {seqNo(no)}</span>
-                    <span className="notice__level">{LEVEL_WORD[level]}</span>
-                    <span className="notice__time">{clock(e.t)}</span>
-                  </span>
-                  <span className="notice__subject">{subject}</span>
-                  <span className="notice__text">{text}</span>
-                  {f && <span className={`notice__sent${f.sent ? '' : ' notice__sent--queued'}`}>{sentText(f)}</span>}
-                  {action && <span className="notice__action"><b>{copy.feed.action}</b> {action}</span>}
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+
+      <section className="log__section" aria-label={P.feed.found}>
+        <h3 className="log__h">{P.feed.found}<span className="count">{found.length}</span></h3>
+        {found.length === 0 ? (
+          <p className="log__none">{state.t === 0 ? P.feed.waiting : P.feed.foundNone}</p>
+        ) : (
+          <ol className="cards">
+            {found.map((f, i) => {
+              const open = i === 0 || selectedId === f.id; // the newest (or the selected) finding is spelled out
+              return (
+                <li key={f.id}>
+                  <button type="button" className={`notice notice--card notice--${f.level}${selectedId === f.id ? ' is-selected' : ''}`} onClick={() => onSelectFinding(f.id)}>
+                    <span className="notice__head">
+                      <span className="notice__no">{copy.feed.number} {seqNo(f.seq)}</span>
+                      <span className="notice__level">{LEVEL_WORD[f.level]}</span>
+                      <span className="notice__time">{clock(f.t)}</span>
+                    </span>
+                    <span className="notice__subject">{f.title}</span>
+                    {open && <span className="notice__text">{P.findingText(f.km.toFixed(1), metres(f.sigmaM * 2.45), f.distanceM)}</span>}
+                    <span className={`notice__sent${f.sent ? '' : ' notice__sent--queued'}`}>{sentText(f)}</span>
+                    {open && <span className="notice__action"><b>{copy.feed.action}</b> {P.findingAction[f.kind]}</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </section>
+
+      {flight.length > 0 && (
+        <section className="log__section" aria-label={P.feed.flight}>
+          <h3 className="log__h">{P.feed.flight}<span className="count">{flight.length}</span></h3>
+          <ol className="evrows">
+            {flight.map((e, i) => {
+              const ev = P.events[e.kind as FlightEvent];
+              const level = eventLevel(e, mission.findings);
+              const text = typeof ev.text === 'function' ? ev.text(lineName(mission), mission.altitudeM) : ev.text;
+              return (
+                <li key={`${e.kind}-${e.t}`}>
+                  <button type="button" className={`evrow${level === 'warning' ? ' evrow--warning' : ''}${i === 0 ? ' evrow--latest' : ''}`} onClick={() => onSelect(e)}>
+                    <span className="evrow__t">{clock(e.t)}</span>
+                    <span className="evrow__s">{ev.subject}</span>
+                    {i === 0 && <span className="evrow__text">{text}</span>}
+                    {i === 0 && ev.action && <span className="evrow__text"><b>{copy.feed.action}</b> {ev.action}</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
       )}
     </aside>
   );
 }
 
-// ---------------------------------------------------------------- the drone
-interface NavProps {
-  mission: Mission;
-  state: MissionState;
-  selectedId: string | null;
-  onSelectFinding: (id: string) => void;
+// ---------------------------------------------------------------- the drone, on the map
+export type Trust = 'trusted' | 'degraded' | 'lost';
+
+/** Trusted: Galileo, authenticated. Backup: ALAN or the inertial sensors hold the position. Lost: they can't any more. */
+export function trustOf(state: MissionState): Trust {
+  const s = state.sample;
+  if (!GNSS_LOST.includes(s.source) && s.osnma === 'ok') return 'trusted';
+  return state.r95 <= 100 ? 'degraded' : 'lost';
 }
 
-export function NavPanel({ mission, state, selectedId, onSelectFinding }: NavProps) {
+/** Seconds since ALAN's last accepted fix, or null if it has none yet. */
+function sinceAlanFix(mission: Mission, t: number): number | null {
+  for (let n = Math.min(Math.floor(t), mission.samples.length - 1); n >= 0; n--) {
+    if (mission.samples[n].alan === 'fix') return Math.round(t - mission.samples[n].t);
+  }
+  return null;
+}
+
+export function DroneCallout({ mission, state }: { mission: Mission; state: MissionState }) {
   const s = state.sample;
-  const denied = GNSS_LOST.includes(s.source);
-  const alan = state.lastAlan;
+  const trust = trustOf(state);
+  const since = sinceAlanFix(mission, state.t);
+  const nav = GNSS_LOST.includes(s.source) ? (since == null ? P.callout.alanNone : P.callout.alanFix(P.nav.ago(since))) : P.osnma[s.osnma];
+  const link = s.link === 'none' && state.queued ? `${P.link.none}, ${P.nav.queued(state.queued).toLowerCase()}` : P.link[s.link];
   return (
-    <aside className="side" aria-label={P.nav.title}>
-      <div className="panel-head">
-        <h2>{P.nav.title}</h2>
-        <span className="count">{clock(state.t)}</span>
-      </div>
-      <p className="stamp">{P.nav.simulated}</p>
+    <div className={`callout callout--${trust}`} role="status" aria-label={P.callout.label}>
+      <p className="callout__top">
+        <span className="callout__trust">{P.trust[trust]}</span>
+        <span className="callout__r">±{metres(state.r95)} m</span>
+      </p>
+      <p className="callout__source">{P.source[s.source]}</p>
+      <p className="callout__sub">{nav} · {link}</p>
+    </div>
+  );
+}
 
-      <section className={`posblock${denied ? ' posblock--denied' : ''}`} aria-live="polite">
-        <h3>{P.nav.position}</h3>
-        <p className="posblock__source">{P.source[s.source]}</p>
-        <p className="posblock__note">{P.sourceNote[s.source]}</p>
-        <p className="posblock__r95">
-          <span className="posblock__num">±{metres(state.r95)}</span>
-          <span className="posblock__unit">m</span>
-          <span className="posblock__label">{P.nav.r95}</span>
-        </p>
-      </section>
-
-      <section>
-        <dl className="particulars">
-          <dt>{P.nav.osnma}</dt><dd className={s.osnma === 'ok' ? '' : 'is-warn'}>{P.osnma[s.osnma]}</dd>
-          <dt>{P.nav.alanLast}</dt>
-          <dd>{alan ? `${P.alan[alan.result]}, ${P.nav.ago(alan.ageS)}` : P.alan.never}</dd>
-          <dt>{P.nav.link}</dt>
-          <dd className={s.link === 'none' ? 'is-warn' : ''}>{P.link[s.link]}{state.queued ? `. ${P.nav.queued(state.queued)}` : ''}</dd>
-          <dt>{P.nav.altitude}</dt><dd>{s.altM} m</dd>
-          <dt>{P.nav.speed}</dt><dd>{mission.speedKmh} km/h</dd>
-          <dt>{P.nav.flown}</dt><dd>{s.km.toFixed(1)} / {mission.stretch.lengthKm.toFixed(1)} km</dd>
-          <dt>{P.nav.truth}</dt><dd>{metres(s.errorM)} m</dd>
-        </dl>
-      </section>
-
-      <section>
-        <h3>{P.nav.findings}</h3>
-        {state.findings.length === 0 ? (
-          <p className="fineprint">{P.nav.findingsNone}</p>
-        ) : (
-          <ul className="findrows">
-            {state.findings.map((f) => (
-              <li key={f.id}>
-                <button type="button" className={`findrow${selectedId === f.id ? ' is-selected' : ''}`} onClick={() => onSelectFinding(f.id)}>
-                  <span className={`findrow__mark findrow__mark--${f.level}`} aria-hidden="true" />
-                  <span className="findrow__no">{copy.feed.number} {seqNo(f.seq)}</span>
-                  <span className="findrow__title">{f.title}</span>
-                  <span className="findrow__state">{f.sent ? `${P.link[f.via]} · ${clock(f.sentAt)}` : P.sent.queued}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section>
-        <h3>{P.nav.legend}</h3>
-        <ul className="maplegend">
-          <li><span className="maplegend__flown" aria-hidden="true" />{P.nav.legendFlown}</li>
-          <li><span className="maplegend__circle" aria-hidden="true" />{P.nav.legendCircle}</li>
-          <li><span className="maplegend__truth" aria-hidden="true" />{P.nav.legendTruth}</li>
-          <li><span className="maplegend__jammed" aria-hidden="true" />{P.nav.legendJammed}</li>
-        </ul>
-        <p className="fineprint">{P.nav.why}</p>
-      </section>
-    </aside>
+/** The map's key, top left: what the picture is and what the marks mean. */
+export function FlyKey({ imageryDate, inspectNo, showJammed }: { imageryDate: string | null; inspectNo: string | null; showJammed: boolean }) {
+  return (
+    <ul className="flykey">
+      {imageryDate && <li><span className="flykey__sat" aria-hidden="true" />{P.legend.imagery(imageryDate)}</li>}
+      <li><span className="flykey__circle" aria-hidden="true" />{P.legend.circle}</li>
+      {showJammed && <li><span className="flykey__jammed" aria-hidden="true" />{P.legend.jammed}</li>}
+      {inspectNo && <li><span className="flykey__inspect" aria-hidden="true" />{P.legend.inspect(inspectNo)}</li>}
+    </ul>
   );
 }
 

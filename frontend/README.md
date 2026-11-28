@@ -37,7 +37,13 @@ node scripts/build-land-mock.mjs --lines <overpass-lines.json> --context <overpa
 
 The Overpass queries are at the top of the script. The context for the mission area (towns and roads around Lappeenranta) came from a second query over 60.55–61.15 N, 26.95–28.6 E.
 
-Patrol code: `src/PatrolApp.tsx`, `src/components/Patrol.tsx`, `src/lib/mission.ts`, the mission layers in `src/components/ChartView.tsx`.
+- `public/imagery/<missionId>.png` and `public/mock/route-imagery.json`: the Sentinel-2 picture laid along the route in the Fly view (**Real**: one Copernicus Sentinel-2 L2A scene, 22 Jun 2026, read from Earth Search on AWS, no account). Rebuild with any Python that has rasterio, pyproj, shapely, pillow and pystac-client:
+
+```bash
+python scripts/build-route-imagery.py --scene S2B_35VNH_20260622_0_L2A
+```
+
+Patrol code: `src/PatrolApp.tsx`, `src/components/Patrol.tsx` (patrol log, the drone's box on the map, the map key, the replay bar), `src/lib/mission.ts`, the mission layers in `src/components/ChartView.tsx`.
 
 ---
 
