@@ -1,0 +1,233 @@
+<!doctype html><html><head><meta charset="utf-8"><title>VCV pitch deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&display=swap" rel="stylesheet">
+<style>:root {
+  --navy: #0B1220;
+  --navy-2: #111A2E;
+  --strategic: #1E3A8A;
+  --nav: #4F7BFF;
+  --radar: #A7B3C6;
+  --green: #556B2F;
+  --white: #F8FAFC;
+}
+
+body { font-family: 'Sora', Arial, sans-serif; }
+
+section {
+  padding: 128px;
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'Sora', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+section.alt { background: var(--navy); }
+
+/* tracked label with a thin rule, as in the moodboard */
+.eyebrow-row { display: flex; flex-direction: row; align-items: center; gap: 32px; margin-bottom: 32px; }
+.eyebrow { font-size: 24px; font-weight: 400; letter-spacing: 8px; color: var(--radar); margin: 0; white-space: nowrap; }
+.rule { flex: 1; border: none; border-top: 2px solid var(--strategic); margin: 0; }
+
+h1 { font-size: 80px; font-weight: 600; line-height: 1.1; margin: 0; letter-spacing: 4px; color: var(--white); }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -1px; color: var(--white); }
+h3 { font-size: 32px; font-weight: 600; line-height: 1.25; margin: 0; color: var(--white); }
+.small { font-size: 24px; line-height: 1.45; color: var(--radar); margin: 0; }
+.accent { color: var(--nav); }
+
+/* tags naming the data each step uses */
+.tag { font-size: 24px; font-weight: 600; padding: 8px 20px; border-radius: 6px; background: var(--navy); color: var(--nav); margin: 0; align-self: flex-start; }
+
+/* big numbers */
+.stats { display: flex; flex-direction: row; gap: 48px; }
+.stat { flex: 1; display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--nav); padding-top: 24px; }
+.stat .num { font-size: 64px; font-weight: 600; line-height: 1.1; margin: 0; color: var(--white); }
+.stat .label { font-size: 24px; line-height: 1.45; color: var(--radar); margin: 0; }
+
+/* statement band */
+.band { background: var(--strategic); padding: 32px 40px; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
+.band .big { font-size: 40px; font-weight: 600; line-height: 1.25; margin: 0; color: var(--white); }
+.band .sub { font-size: 24px; color: var(--radar); margin: 0; letter-spacing: 4px; }
+
+/* step cards: ours in strategic blue, the operator's in operational green */
+.steps { display: flex; flex-direction: row; gap: 24px; }
+.step { flex: 1; background: var(--strategic); border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.step .n { font-size: 24px; letter-spacing: 4px; color: var(--radar); margin: 0; }
+.step .desc { font-size: 24px; line-height: 1.45; color: var(--white); margin: 0; }
+.step.you { background: var(--green); }
+
+/* placeholders for images still to come */
+.placeholder { border: 2px dashed var(--radar); border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 24px 40px; }
+.placeholder .ph { font-size: 24px; color: var(--radar); margin: 0; text-align: center; line-height: 1.45; }
+
+/* use-case tiles */
+.tile { background: var(--navy-2); border-left: 4px solid var(--nav); padding: 20px 32px; display: flex; flex-direction: column; gap: 6px; }
+.tile .desc { font-size: 24px; line-height: 1.4; color: var(--radar); margin: 0; }
+.tile.future { border-left-color: var(--green); }
+
+/* cover */
+.challenge { font-size: 28px; line-height: 1.45; color: var(--radar); margin: 0; text-align: center; }
+.bar { width: 120px; height: 4px; background: var(--nav); }
+
+/* arrival motion: the plain rule is the finished look */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+html,body{margin:0;background:#0B1220}
+section{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+x-shape{display:block;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
+.rise{animation:none}
+@page{size:1920px 1080px;margin:0}
+</style></head><body>
+<section id="cover" data-transition="fade" style="justify-content:center; align-items:center;">
+
+<div style="position:absolute; left:0; top:0; width:1920px; height:1080px; background:rgba(11,18,32,0.55);"></div>
+<div style="position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse, rgba(11,18,32,0) 35%, rgba(11,18,32,0.95) 100%);"></div>
+<div style="position:absolute; left:128px; top:430px; width:1664px; display:flex; flex-direction:column; align-items:center; gap:40px;">
+<p class="eyebrow rise" style="--i:0; text-align:center;">CASSINI HACKATHON FINLAND 2026</p>
+<h1 class="rise" style="--i:1;text-align:center;font-size:96px;text-shadow:0 4px 40px rgba(11,18,32,0.95), 0 2px 12px rgba(11,18,32,0.9);">ALAN</h1>
+<div class="bar rise" style="--i:2;"></div>
+<div class="rise" style="--i:3; display:flex; flex-direction:column; gap:16px; align-items:center;">
+<p class="challenge" style="color:#F8FAFC; text-shadow:0 2px 16px rgba(11,18,32,0.95);">Challenge #2 · Space-enabled crisis response and civil resilience</p>
+<p class="challenge" style="color:#F8FAFC; text-shadow:0 2px 16px rgba(11,18,32,0.95);">Local challenge #4 · Resilient Finland</p>
+</div>
+</div>
+
+</section>
+<section id="problem" class="alt" data-transition="fade" style="justify-content:space-between;">
+<div class="eyebrow-row"><p class="eyebrow">THE PROBLEM</p><hr class="rule"></div>
+<div class="stats">
+<div class="stat rise" style="--i:0; border-top:none; padding-top:0;"><p class="num" style="font-size:96px;">11M km</p><div style="height:2px; background:#4F7BFF; margin:16px 0 8px 0;"></div><p class="label">of power lines in the EU</p></div>
+<div class="stat rise" style="--i:1; border-top:none; padding-top:0;"><p class="num" style="font-size:96px;">€584bn</p><div style="height:2px; background:#4F7BFF; margin:16px 0 8px 0;"></div><p class="label">to be invested in Europe’s grid by 2030</p></div>
+<div class="stat rise" style="--i:2; border-top:none; padding-top:0;"><p class="num" style="font-size:96px;">€800M</p><div style="height:2px; background:#4F7BFF; margin:16px 0 8px 0;"></div><p class="label">the cost of one day of blackout, Spain and Portugal, April 2025</p></div>
+</div>
+<div>
+<p class="eyebrow" style="margin-bottom:32px;">TODAY’S PRACTICE, AND WHY IT FALLS SHORT</p>
+<div style="display:flex; flex-direction:row; gap:48px;">
+<div class="rise" style="--i:3; flex:1; display:flex; flex-direction:column; gap:12px;">
+<svg aria-label="Footprints icon" width="64" height="64" viewBox="0 0 64 64"><g fill="none" stroke="#4F7BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 38c-3-8-2-20 4-22s9 8 7 18z"/><path d="M15 44c0 4 2 7 5 7s5-3 4-8z"/><path d="M50 26c3-8 2-20-4-22s-9 8-7 18z"/><path d="M49 32c0 4-2 7-5 7s-5-3-4-8z"/></g></svg>
+<h3>On foot</h3><p class="small">Slow and manual method with small coverage</p></div>
+<div class="rise" style="--i:4; flex:1; display:flex; flex-direction:column; gap:12px;">
+<svg aria-label="Helicopter icon" width="64" height="64" viewBox="0 0 64 64"><g fill="none" stroke="#4F7BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="14" x2="48" y2="14"/><line x1="28" y1="14" x2="28" y2="22"/><path d="M14 30c0-5 6-8 14-8h6c6 0 10 5 10 10s-4 8-10 8H24c-6 0-10-4-10-10z"/><line x1="44" y1="30" x2="58" y2="28"/><line x1="58" y1="22" x2="58" y2="32"/><line x1="22" y1="40" x2="20" y2="48"/><line x1="36" y1="40" x2="38" y2="48"/><line x1="12" y1="48" x2="44" y2="48"/></g></svg>
+<h3>Helicopters</h3><p class="small">Costly and weather-bound.&nbsp;</p></div>
+<div class="rise" style="--i:5; flex:1; display:flex; flex-direction:column; gap:12px;">
+<svg aria-label="Satellite icon" width="64" height="64" viewBox="0 0 64 64"><g fill="none" stroke="#4F7BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="24" width="12" height="16" rx="2"/><rect x="4" y="26" width="16" height="12"/><rect x="44" y="26" width="16" height="12"/><line x1="20" y1="32" x2="26" y2="32"/><line x1="38" y1="32" x2="44" y2="32"/><line x1="12" y1="26" x2="12" y2="38"/><line x1="52" y1="26" x2="52" y2="38"/><line x1="32" y1="40" x2="32" y2="48"/><path d="M24 54c4-4 12-4 16 0"/></g></svg>
+<h3>Satellites</h3><p class="small">Product-input ratio is too costly – &gt;€100/km&nbsp;</p></div>
+</div>
+</div>
+
+</section>
+<section id="product" data-transition="fade" style="justify-content:space-between;">
+<div>
+<div class="eyebrow-row"><p class="eyebrow">THE SOLUTION</p><hr class="rule"></div>
+<h2>Space-enabled onsite awareness.</h2>
+<p class="small" style="font-size:32px; margin-top:24px; max-width:1400px;">EU satellite data tells us where to look. A drone goes there. The operator gets findings, not footage.</p>
+</div>
+<div class="stats">
+<div class="stat rise" style="--i:0;"><p class="num">On demand</p><p class="label">Fly where the risk is, when it matters, not on a fixed walking cycle</p></div>
+<div class="stat rise" style="--i:1;"><p class="num">Within days</p><p class="label">A change is seen in days, not after years</p></div>
+<div class="stat rise" style="--i:2;"><p class="num">To the metre</p><p class="label">Galileo positions every finding, so a crew walks straight to it</p></div>
+</div>
+
+</section>
+<section id="solution" data-transition="fade" style="justify-content:space-between;">
+<div>
+<div class="eyebrow-row"><p style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; font-family:Sora, Arial, sans-serif; font-size:24px; font-weight:400; line-height:1.2; letter-spacing:8px; white-space:nowrap; margin:0" class="eyebrow">THE PROCESS</p><hr class="rule"></div>
+<h2>We don’t send pictures. We send findings.</h2>
+</div>
+<div class="steps" style="gap:0;">
+<div class="step rise" style="--i:0;"><p class="n">01</p><h3>Plan</h3><p class="tag">Copernicus Sentinel</p><p class="desc">identify points of interest with sufficient accuracy</p></div>
+<div style="width:72px; display:flex; align-items:center; justify-content:center;"><x-shape kind="arrow-right" style="width:44px; height:28px; background:#4F7BFF;"></x-shape></div>
+<div class="step rise" style="--i:1;"><p class="n">02</p><h3>Fly</h3><p class="tag">Galileo HAS</p><p class="desc">The drone flies the stretch, positioned to decimetres, no base station</p></div>
+<div style="width:72px; display:flex; align-items:center; justify-content:center;"><x-shape kind="arrow-right" style="width:44px; height:28px; background:#4F7BFF;"></x-shape></div>
+<div class="step rise" style="--i:2;"><p class="n">03</p><h3>Report</h3><p class="tag">AI change detection</p><p class="desc">Detects, recognises and processes data on-board</p></div>
+<div style="width:72px; display:flex; align-items:center; justify-content:center;"><x-shape kind="arrow-right" style="width:44px; height:28px; background:#4F7BFF;"></x-shape></div>
+<div class="step you rise" style="--i:3;"><p class="n">04</p><h3>You decide</h3><p class="tag">The operator</p><p class="desc">An expert confirms each finding and sends a crew only where needed</p></div>
+</div>
+<div style="display:flex; flex-direction:row;">
+<div class="placeholder" style="flex:1; height:220px; padding:24px 32px;"><p class="ph">[Sentinel map of the line]</p></div>
+<div style="width:72px;"></div>
+<div class="placeholder" style="flex:1; height:220px; padding:24px 32px;"><p class="ph">[Drone in flight]</p></div>
+<div style="width:72px;"></div>
+<div class="placeholder" style="flex:1; height:220px; padding:24px 32px;"><p class="ph">[Detected change]</p></div>
+<div style="width:72px;"></div>
+<div class="placeholder" style="flex:1; height:220px; padding:24px 32px;"><p class="ph">[Finding on the map]</p></div>
+</div>
+
+</section>
+<section id="usecases" class="alt" data-transition="fade">
+<div class="eyebrow-row"><p class="eyebrow">USE CASES</p><hr class="rule"></div>
+<h2>Any emergency. Any anomaly.</h2>
+<div style="display:flex; flex-direction:row; gap:48px; margin-top:48px; flex:1;">
+<div style="width:720px; display:flex; flex-direction:column; gap:16px;">
+<div class="tile rise" style="--i:0;"><h3>Critical infrastructure</h3><p class="desc">Power lines, pipelines, rail</p></div>
+<div class="tile rise" style="--i:1;"><h3>Rescue services</h3><p class="desc">Burning buildings, landslides, missing persons</p></div>
+<div class="tile rise" style="--i:2;"><h3>Storm response</h3><p class="desc">Which line to fly first after a storm</p></div>
+<div class="tile future rise" style="--i:3;"><h3>Future: border monitoring</h3><p class="desc">The same corridors, a different owner</p></div>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:24px;">
+<p class="eyebrow">THIS WEEKEND: FINGRID’S CHALLENGE</p>
+<div class="placeholder" style="flex:1;"><p class="ph">[Still from today’s flight over the 110 kV line near Otaniemi, with a changed object marked as a positioned finding]</p></div>
+</div>
+</div>
+
+</section>
+<section id="business" data-transition="fade">
+<div class="eyebrow-row"><p class="eyebrow">THE BUSINESS</p><hr class="rule"></div>
+<h2>Findings for €30 a km a year.</h2>
+<div style="display:flex; flex-direction:row; gap:96px; margin-top:48px; flex:1;">
+<div style="width:700px; display:flex; flex-direction:column; gap:32px;">
+<div class="stat rise" style="--i:0;"><p class="num">€3.3bn a year</p><p class="label">Europe’s market for line inspection and maintenance, plus pipelines</p></div>
+<div class="stat rise" style="--i:1;"><p class="num">€0.40 a km</p><p class="label">what it costs us to fly</p></div>
+<div class="stat rise" style="--i:2;"><p class="num">Half of Fingrid</p><p class="label">covers our running costs of about €0.2–0.26M a year, team of 3–4 included</p></div>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px;">
+<h3>Recurring revenue, € million</h3>
+<div class="rise" style="--i:3; position:relative; width:760px; height:420px;">
+<svg aria-label="Bar chart of recurring revenue: 2027 €0.04M, 2028 €0.19M, 2029 €1.2M break-even, 2030 €1.9M, 2031 €3.5M" width="760" height="420" viewBox="0 0 760 420" style="position:absolute; left:0; top:0;">
+<rect x="20" y="326" width="100" height="4" fill="#1E3A8A"/>
+<rect x="172" y="314" width="100" height="16" fill="#1E3A8A"/>
+<rect x="324" y="225" width="100" height="105" fill="#4F7BFF"/>
+<rect x="476" y="165" width="100" height="165" fill="#4F7BFF"/>
+<rect x="628" y="30" width="100" height="300" fill="#4F7BFF"/>
+<line x1="0" y1="330" x2="760" y2="330" stroke="#A7B3C6" stroke-width="2"/>
+</svg>
+<p style="position:absolute; left:20px; top:272px; width:100px; text-align:center; font-size:24px; font-weight:600; margin:0;">0.04</p>
+<p style="position:absolute; left:172px; top:260px; width:100px; text-align:center; font-size:24px; font-weight:600; margin:0;">0.19</p>
+<p style="position:absolute; left:324px; top:171px; width:100px; text-align:center; font-size:24px; font-weight:600; margin:0;">1.2</p>
+<p style="position:absolute; left:476px; top:111px; width:100px; text-align:center; font-size:24px; font-weight:600; margin:0;">1.9</p>
+<p style="position:absolute; left:628px; top:0px; width:100px; text-align:center; font-size:24px; font-weight:600; margin:0;">3.5</p>
+<p style="position:absolute; left:10px; top:346px; width:120px; text-align:center; font-size:24px; color:#A7B3C6; margin:0;">2027</p>
+<p style="position:absolute; left:162px; top:346px; width:120px; text-align:center; font-size:24px; color:#A7B3C6; margin:0;">2028</p>
+<p style="position:absolute; left:294px; top:346px; width:160px; text-align:center; font-size:24px; color:#4F7BFF; font-weight:600; margin:0;">2029 break-even</p>
+<p style="position:absolute; left:466px; top:346px; width:120px; text-align:center; font-size:24px; color:#A7B3C6; margin:0;">2030</p>
+<p style="position:absolute; left:618px; top:346px; width:120px; text-align:center; font-size:24px; color:#A7B3C6; margin:0;">2031</p>
+</div>
+<p class="small">Draft model · profitable from 2029, losses peak at about €0.23M</p>
+</div>
+</div>
+
+</section>
+<section id="team" class="alt">
+<div class="eyebrow-row"><p class="eyebrow">THE TEAM</p><hr class="rule"></div>
+<h2>The team behind the product.</h2>
+<div style="flex:1; display:flex; flex-direction:row; justify-content:center; align-items:center; gap:128px;">
+<div class="rise" style="--i:0; display:flex; flex-direction:column; align-items:center; gap:24px;">
+<div style="width:380px; height:380px; border-radius:190px; border:2px dashed #A7B3C6; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><p class="small">[Photo]</p></div>
+<h3 style="text-align:center;">Matias</h3>
+<p class="small" style="text-align:center;">Product lead · ex-supercell, forbes 30-under-30</p>
+</div>
+<div class="rise" style="--i:1; display:flex; flex-direction:column; align-items:center; gap:24px;">
+<div style="width:380px;height:380px;border:2px dashed #A7B3C6;border-radius:8px;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p class="small" style="text-align:center">[Image: Portrait of Lauri]</p></div>
+<h3 style="text-align:center;">Lauri</h3>
+<p class="small" style="text-align:center;">Tech lead · AI product engineering manager at Valuatum, AI engineer at Athlos</p>
+</div>
+<div class="rise" style="--i:2; display:flex; flex-direction:column; align-items:center; gap:24px;">
+<div style="width:380px;height:380px;border:2px dashed #A7B3C6;border-radius:8px;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p class="small" style="text-align:center">[Image: Portrait of Miska]</p></div>
+<h3 style="text-align:center;">Miska</h3>
+<p class="small" style="text-align:center;">Business lead · FDF's defence RDI, ex-NATO</p>
+</div>
+</div>
+
+</section>
+
+</body></html>
