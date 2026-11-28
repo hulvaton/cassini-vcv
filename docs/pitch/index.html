@@ -1,0 +1,316 @@
+<!doctype html><html><head><meta charset=utf-8><title>VCV pitch deck (WIP)</title><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"><style>*{margin:0}@page{size:1920px 1080px;margin:0}html{background:#555}body>section{width:1920px;height:1080px;overflow:hidden;position:relative;isolation:isolate;break-after:page;margin:0 auto 24px}section[hidden]{display:none!important}aside{display:none}.fade-up{animation:none!important}#team>img,#team>div:first-of-type,#video>img{z-index:-1}@media print{html{background:none}body>section{margin:0}}</style><style>:root {
+  --dark: #10201B;
+  --dark-2: #182C25;
+  --light: #F2F0E9;
+  --paper: #FBFAF6;
+  --head: #13211C;
+  --body: #47534E;
+  --on-dark: #BCCAC3;
+  --on-dark-head: #F2F0E9;
+  --accent: #B93E0C;
+  --accent-dark: #F0884A;
+  --rule: #D9D5CA;
+  --real-bg: #DCEBE2;
+  --real-fg: #1C5E3F;
+  --sim-bg: #F6E3CC;
+  --sim-fg: #7A4300;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; }
+
+section {
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: var(--light);
+  color: var(--body);
+  display: flex;
+  flex-direction: column;
+  counter-increment: page;
+}
+section.dark { background: var(--dark); color: var(--on-dark); }
+section.accent { background: var(--accent); color: #FBE9DD; }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: var(--head); margin: 0; }
+section.dark h1, section.dark h2, section.dark h3 { color: var(--on-dark-head); }
+section.accent h1, section.accent h2 { color: #FFF6EF; }
+
+h1 { font-size: 120px; font-weight: 600; line-height: 1.02; letter-spacing: -2px; }
+h2 { font-size: 72px; font-weight: 600; line-height: 1.08; letter-spacing: -1px; }
+h3 { font-size: 44px; font-weight: 600; line-height: 1.1; }
+p { margin: 0; font-size: 32px; line-height: 1.4; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+section.dark .eyebrow { color: var(--accent-dark); }
+
+.lede { font-size: 32px; line-height: 1.4; max-width: 1300px; margin-top: 32px; }
+.small { font-size: 24px; line-height: 1.4; }
+
+.head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.head-row .eyebrow { margin-bottom: 0; }
+.status { font-size: 24px; font-weight: 600; padding: 6px 18px; border-radius: 999px; background: var(--real-bg); color: var(--real-fg); }
+.status.sim { background: var(--sim-bg); color: var(--sim-fg); }
+
+.spacer { flex: 1; }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 56px; }
+.cards.two { grid-template-columns: 1fr 1fr; }
+.card { background: var(--paper); border-top: 6px solid var(--accent); padding: 36px 40px 40px; display: flex; flex-direction: column; gap: 16px; }
+section.dark .card { background: var(--dark-2); border-top-color: var(--accent-dark); }
+.card .text { font-size: 28px; line-height: 1.4; }
+.card .tag { font-size: 24px; font-weight: 600; color: var(--accent); }
+section.dark .card .tag { color: var(--accent-dark); }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; margin-top: 64px; }
+.stats.three { grid-template-columns: 1fr 1fr 1fr; }
+.stats.two { grid-template-columns: 1fr 1fr; }
+.stat { border-top: 2px solid var(--rule); padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+section.dark .stat { border-top-color: #34493F; }
+.stat .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 96px; font-weight: 600; line-height: 1; color: var(--accent); }
+section.dark .stat .num { color: var(--accent-dark); }
+.stat .label { font-size: 28px; line-height: 1.35; }
+
+.card .big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 600; line-height: 1; color: var(--accent); }
+.event { display: flex; flex-direction: column; gap: 6px; border-left: 4px solid var(--accent-dark); padding-left: 24px; }
+.event .when { font-size: 24px; font-weight: 600; letter-spacing: 1px; color: var(--accent-dark); }
+.event .text { font-size: 28px; line-height: 1.4; color: var(--on-dark); }
+.watch { margin: 0; padding-left: 32px; font-size: 28px; line-height: 1.4; color: var(--on-dark); }
+.watch li { margin-bottom: 12px; }
+.note { font-size: 24px; line-height: 1.4; margin-top: 40px; padding-left: 20px; border-left: 4px solid var(--accent); }
+section.dark .note { border-left-color: var(--accent-dark); }
+
+.split { display: flex; gap: 64px; align-items: flex-start; margin-top: 48px; }
+.split .col { display: flex; flex-direction: column; gap: 24px; }
+
+.pic { display: flex; flex-direction: column; gap: 12px; }
+.pic img { display: block; object-fit: cover; border: 1px solid var(--rule); }
+.pic .cap { font-size: 24px; line-height: 1.35; }
+.pic .cap b { color: var(--head); }
+.pic .cap .miss { color: var(--accent); font-weight: 600; }
+
+.steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 56px; }
+.step { display: flex; flex-direction: column; gap: 12px; }
+.step .n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 600; color: var(--accent); }
+.step .text { font-size: 28px; line-height: 1.4; }
+section.dark .step .n { color: var(--accent-dark); }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1200px; font-size: 24px; color: #7C8782; }
+section.dark .foot { color: #7F948A; }
+section::after { content: counter(page); position: absolute; right: 128px; bottom: 64px; font-size: 24px; color: #7C8782; }
+section.cover::after, section.accent::after { content: ""; }
+
+.cover-title { margin-top: 40px; max-width: 1500px; }
+.cover-sub { font-size: 44px; line-height: 1.3; margin-top: 48px; max-width: 1400px; color: var(--on-dark); }
+.cover-meta { font-size: 28px; color: #7F948A; }
+.people { display: flex; justify-content: space-between; align-items: flex-end; }
+.person { width: 520px; display: flex; flex-direction: column; gap: 6px; }
+.person.mid { align-items: center; text-align: center; }
+.person.end { align-items: flex-end; text-align: right; }
+.person .role { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-dark); }
+.person .orgs { font-size: 26px; line-height: 1.35; color: #E6ECE8; }
+.person { width: 520px; }
+.person.end { width: 600px; }
+.logos { display: flex; gap: 12px; margin-top: 14px; }
+.chip { display: flex; align-items: center; gap: 10px; height: 76px; box-sizing: border-box; padding: 0 18px; background: #F2F0E9; border-radius: 10px; }
+.chip .chip-t { font-size: 24px; font-weight: 600; color: #13211C; white-space: nowrap; }
+section.dark .team-credit { color: #D5DDD9; width: 1500px; }
+
+.fade-up { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 140ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+</style></head><body><section id="cover" class="dark cover" data-transition="fade">
+<p class="eyebrow">Team VCV · 12th CASSINI Hackathon · Espoo</p>
+<h1 class="cover-title fade-up">Get closer to the truth. Literally.</h1>
+<p class="cover-sub fade-up" style="--i:1">Copernicus finds where the ground changed near a power line. A drone flies there and takes a close look.</p>
+<div class="spacer"></div>
+<p class="cover-meta">Draft deck · 28 Nov 2026</p>
+<aside>Open with the line on the slide. Then one sentence: we use space data to decide where a drone should look, and the drone to see what the satellite can’t.</aside>
+</section>
+<section id="problem">
+<p class="eyebrow">The problem</p>
+<h2>Keeping the grid safe is slow, costly and done on foot.</h2>
+<p class="lede">Power lines run for thousands of kilometres through forest. The check people trust is a line worker walking there and looking.</p>
+<div class="stats two">
+<div class="stat fade-up"><p class="num">[__ km]</p><p class="label">of line one grid operator has to keep watch over</p></div>
+<div class="stat fade-up" style="--i:1"><p class="num">~10 km</p><p class="label">walked to look at a single spot (grid operator’s mentors, 28 Nov)</p></div>
+</div>
+<p class="foot">VCV · CASSINI Hackathon 2026</p>
+<aside>Fill the km figure from a public source before the pitch. The 10 km walk is what the challenge partner’s mentors told us on Friday.</aside>
+</section>
+<section id="stakes">
+<p class="eyebrow">The stakes</p>
+<h2>When the grid fails, everyone pays.</h2>
+<div class="cards">
+<div class="card fade-up"><p class="tag">Storm Hannes · Finland · Dec 2025</p><p class="big">185,000</p><p class="text">households without power. One network company counted 20,000 trees fallen on its lines alone.</p></div>
+<div class="card fade-up" style="--i:1"><p class="tag">Iberian blackout · Apr 2025</p><p class="big">58 million</p><p class="text">people without power for about 10 hours. Losses estimated at up to €1.6 billion.</p></div>
+<div class="card fade-up" style="--i:2"><p class="tag">Finland</p><p class="big">70 %</p><p class="text">of the land is forest. Almost every kilometre of line runs through trees.</p></div>
+</div>
+<p class="foot" style="width:1500px">Sources: Elenia and Finnish Energy (Hannes) · Euronews, CEOE estimate (Iberia) · NHESS 2025 (forest cover)</p>
+<aside>Civilian framing: storms and trees are the everyday threat to lines in Finland. Hannes (27–28 Dec 2025) was the worst outage since the 2011 Tapani storm; Elenia alone had 20,000 trees on its overhead lines. The Iberian blackout had a different cause (the grid itself, not trees): use it only to show what a failure costs, never to say a drone would have prevented it. Economic estimates for Iberia range from €1 billion to €1.6 billion.</aside>
+</section>
+<section id="today">
+<p class="eyebrow">How it’s done today</p>
+<h2>Three ways to look, each with a catch.</h2>
+<div class="cards">
+<div class="card fade-up"><p class="tag">On foot</p><h3>Trusted, but slow</h3><p class="text">One worker covers [__ km] a day, much of it walking to get there.</p></div>
+<div class="card fade-up" style="--i:1"><p class="tag">Helicopter</p><h3>Fast, but costly</h3><p class="text">[€__] per km, with a crew, and grounded by weather.</p></div>
+<div class="card fade-up" style="--i:2"><p class="tag">Satellite</p><h3>Wide, but coarse</h3><p class="text">Sees every km of line, but not clearly enough to act on.</p></div>
+</div>
+<p class="foot">VCV · CASSINI Hackathon 2026</p>
+<aside>Fill the foot and helicopter figures from public sources only. The challenge partner’s own figures stay out of the deck because EUSPA may publish it.</aside>
+</section>
+<section id="coarse">
+<p class="eyebrow">The limit of space data</p>
+<div class="split" style="margin-top:0">
+<div class="col" style="width:600px">
+<h2>Free satellite data is too coarse to see a change reliably.</h2>
+<p class="lede" style="margin-top:8px">It shows that something happened near the line. It can’t show what.</p>
+</div>
+<div class="pic fade-up">
+<img src="source/assets/sentinel2-change.jpg" alt="Two Sentinel-2 pictures of the same forest beside a power line, July 2025 and July 2026, with a strip of cleared ground outlined in yellow" style="width:1000px;height:496px;object-fit:contain">
+<p class="cap"><b>Copernicus Sentinel-2, 10 m pixels.</b> July 2025 against July 2026; the pink line is the power line, yellow is what changed.</p>
+</div>
+</div>
+<p class="foot">VCV · CASSINI Hackathon 2026</p>
+<aside>A real finding from our scan. At 10 m a pixel is bigger than a car: we know the forest is gone, not why or what is there now.</aside>
+</section>
+<section id="closer" class="accent" style="justify-content:center">
+<h1 class="fade-up" style="max-width:1500px">But a coarse signal still tells you where to look.</h1>
+<h2 class="fade-up" style="--i:2;margin-top:48px">So we go closer. Literally.</h2>
+<aside>The turn of the pitch. Pause after the first line.</aside>
+</section>
+<section id="video" class="dark" style="padding:0">
+<img alt="Lauri’s video: Plan, Fly, Report" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+<aside>Lauri’s video replaces the Plan, Fly and Report slides (they are hidden, not deleted). Drop the clip on this frame with the Image or video button: .mp4 or .webm, 20 MB at most. Keep two lines visible in the video: the satellite verdicts came from an AI model and no person has checked them; the flight is simulated.</aside>
+</section>
+<section id="plan" hidden>
+<div class="head-row"><p class="eyebrow">1 · Plan</p><p class="status">Real space data</p></div>
+<h2>Copernicus picks where to fly.</h2>
+<p class="lede">We compare this summer with last summer along every line, flag where forest or ground changed, and rank the places worth a visit.</p>
+<div class="stats">
+<div class="stat fade-up"><p class="num">705 km</p><p class="label">of line scanned with Sentinel-2</p></div>
+<div class="stat fade-up" style="--i:1"><p class="num">157</p><p class="label">places that changed within 100 m of a line</p></div>
+<div class="stat fade-up" style="--i:2"><p class="num">71</p><p class="label">also confirmed by Sentinel-1 radar</p></div>
+<div class="stat fade-up" style="--i:3"><p class="num">40</p><p class="label">ranked for a drone visit</p></div>
+</div>
+<p class="note">The pictures were judged by an AI model. No person has checked them yet.</p>
+<p class="foot">VCV · CASSINI Hackathon 2026</p>
+<aside>Real results from Lauri’s scan, summer 2025 against summer 2026. A felling declaration filed beforehand covers 101 of the 157. Keep the AI-model line visible: it stays until a person has checked the findings.</aside>
+</section>
+<section id="fly" class="dark" hidden>
+<div class="head-row"><p class="eyebrow">2 · Fly</p><p class="status">Real Copernicus data · simulated flight</p></div>
+<h2>The drone flies itself there, with no GNSS needed.</h2>
+<p class="lede">The route and Copernicus maps go onto the drone. It finds its way by matching what its camera sees to those maps, so a jammed or missing satellite signal doesn’t stop it.</p>
+<div class="stats">
+<div class="stat fade-up"><p class="num">21 km</p><p class="label">flown with no satellite positioning at all</p></div>
+<div class="stat fade-up" style="--i:1"><p class="num">19 km</p><p class="label">of the 21 within 50 m of the true position</p></div>
+<div class="stat fade-up" style="--i:2"><p class="num">0</p><p class="label">confidently wrong position fixes</p></div>
+<div class="stat fade-up" style="--i:3"><p class="num">5.7 km</p><p class="label">off course by the end, without camera matching</p></div>
+</div>
+<p class="note">Built on ALAN, our visual navigation in development before the hackathon: [__ real test flights]. This weekend: Copernicus maps only, along a real Finnish power line at 400 m.</p>
+<p class="foot">VCV · CASSINI Hackathon 2026</p>
+<aside>Source: ALAN experiment E52, 28 Nov. ALAN’s own matcher and navigation filter flew a simulated 21 km route along a real power line using only ESA WorldCover (10 m) and a Sentinel-2 winter scene; the camera view was rendered from Sentinel-2. Without camera matching, the inertial-only estimate drifted 5.7 km. Honest limits if asked: it works from about 400 m up; at 120 m the 10 m maps are too coarse and it found no fix, but it never accepted a wrong one. So the drone climbs to fix its position. Flying above 120 m needs airspace permission. Fill the pre-weekend real-flight figure only from ALAN’s own results.</aside>
+</section>
+<section id="report" hidden>
+<div class="head-row"><p class="eyebrow">3 · Report</p><p class="status">Real · test flight, 28 Nov</p></div>
+<h2>Low and close, against the last pass.</h2>
+<div style="display:flex;gap:64px;margin-top:40px;align-items:flex-start">
+<div class="pic fade-up">
+<img src="source/assets/test-flight-red-cloth.jpg" alt="Last pass and this pass side by side: a red cloth has appeared at the forest edge" style="width:1100px;height:546px">
+<p class="cap"><b>Red cloth: found</b> in 20 frames. Last pass left, this pass right.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="pic fade-up" style="--i:1">
+<img src="source/assets/test-flight-person.jpg" alt="Last pass and this pass: a person now stands in the corridor" style="width:480px;height:238px">
+<p class="cap"><b>Person standing: found</b> in 19 frames</p>
+</div>
+<div class="pic fade-up" style="--i:2">
+<img src="source/assets/test-flight-backpack.jpg" alt="Last pass and this pass: a black backpack now lies in the corridor" style="width:480px;height:238px">
+<p class="cap"><span class="miss">Backpack: missed.</span> Too small and dark at 100 m.</p>
+</div>
+</div>
+</div>
+<p class="foot">Two passes at 100 m over a 110 kV line in Espoo · 7 false alarms (frost)</p>
+<aside>Today’s flight: we placed three things along the line and flew the same route twice. Each frame of the second pass is matched to the first and differences are flagged. Saying the backpack was missed makes the rest believable. Whether to call this an ML model: Lauri decides (L15).</aside>
+</section>
+<section id="unlocks" class="dark">
+<p class="eyebrow">Beyond power lines</p>
+<h2>Every long corridor has the same blind spots. Railways are next.</h2>
+<div class="split" style="margin-top:56px">
+<div class="col fade-up" style="width:860px">
+<h3>Spain, January 2026</h3>
+<div class="event"><p class="when">18 Jan · Adamuz</p><p class="text">A high-speed crash killed 46. Investigators’ leading suspect: a rail that broke the day before and went unnoticed.</p></div>
+<div class="event"><p class="when">20 Jan · Gelida, near Barcelona</p><p class="text">Storm rain brought a wall down onto the line. The driver died and Catalonia’s commuter trains stopped.</p></div>
+</div>
+<div class="card fade-up" style="--i:1;width:740px;box-sizing:border-box">
+<p class="tag">What we’d watch along a track</p>
+<ul class="watch">
+<li>Slopes and embankments that are moving: Copernicus ground-motion data</li>
+<li>Walls, cuttings and drains after a storm</li>
+<li>Trees and building work near the track</li>
+<li>The rails themselves, in close-up flights (still to test)</li>
+</ul>
+</div>
+</div>
+<p class="foot" style="width:1500px">Sources: Euronews, Spanish Civil Guard report (Apr 2026, preliminary) · Catalan News, CIAF</p>
+<aside>The point: power lines are where we start, but the same Plan, Fly, Report loop fits any long corridor, and rail is the clearest next market. Adamuz: the broken-rail finding is preliminary; the official investigation (CIAF) is still open. Don’t claim our drone would have caught that weld: close-up rail inspection is still to test. What we can say today: Copernicus already publishes ground-motion data for all of Europe, and a drone checks what moved.</aside>
+</section>
+<section id="cost">
+<p class="eyebrow">The cost</p>
+<h2>A fraction of what it costs to look today.</h2>
+<div class="stats three">
+<div class="stat fade-up"><p class="num">€3.55</p><p class="label">our cost per km flown, at full capacity, with the core team flying</p></div>
+<div class="stat fade-up" style="--i:1"><p class="num">50,000 km</p><p class="label">flown a year by one fleet of 10 drones</p></div>
+<div class="stat fade-up" style="--i:2"><p class="num">€5</p><p class="label">per flight minute, and one fleet pays for itself</p></div>
+</div>
+<p class="lede" style="margin-top:56px">Against <b>[€__ per km]</b> on foot and <b>[€__ per km]</b> by helicopter.</p>
+<p class="note">Our own Draft estimates: €149,000 fixed a year, €1.90 variable per minute. At 60 km/h one minute is one km flown; one km of line takes 1 to 3 km of flight, depending on the route.</p>
+<p class="foot">VCV · CASSINI Hackathon 2026</p>
+<aside>From docs/costs.md (Draft). Hired operators instead of the core team: €4.88 per km flown. Fill the foot and helicopter figures from public sources before the pitch.</aside>
+</section>
+<section id="next">
+<p class="eyebrow">Next</p>
+<h2>More data in the plan, more sensors on the drone.</h2>
+<div class="cards two" style="margin-top:48px">
+<div class="card fade-up"><h3>Galileo HAS and OSNMA</h3><p class="text">Precise repeat passes with no base station, and a signal the drone can trust.</p></div>
+<div class="card fade-up" style="--i:1"><h3>Thermal camera</h3><p class="text">Hot joints and failing parts, seen before they fail.</p></div>
+<div class="card fade-up" style="--i:2"><h3>More data sources</h3><p class="text">Radar every few days, weather warnings, declared work near lines.</p></div>
+<div class="card fade-up" style="--i:3"><h3>Drones that wait by the line</h3><p class="text">Docks, so a flight starts without anyone driving out.</p></div>
+</div>
+<p class="foot">VCV · CASSINI Hackathon 2026</p>
+<aside>OPTIONAL: cut this slide first if the pitch runs long. Galileo is future work: we didn’t have time to include it for real this weekend. If asked: today’s two passes were a median 5 m apart sideways on ordinary GNSS, and the comparison works best within 3 to 4 m. That’s what HAS would fix.</aside>
+</section>
+<section id="team" class="dark">
+<img src="source/assets/team.jpg" alt="The three team members at a party, illustrated in a neon evening style, raising drinks: Lauri on the left, Miska in the middle, Matias on the right" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg, rgba(16,32,27,0.94) 0%, rgba(16,32,27,0.55) 24%, rgba(16,32,27,0) 40%, rgba(16,32,27,0) 56%, rgba(16,32,27,0.95) 82%)"></div>
+<p class="eyebrow">The team</p>
+<h2>Vice City Vibers</h2>
+<div class="spacer"></div>
+<div class="people">
+<div class="person">
+<p class="role">Tech</p><h3>Lauri</h3>
+<div class="logos">
+<div class="chip"><img src="source/assets/logo-valuatum.png" alt="Valuatum" style="width:184px;height:52px;object-fit:contain"></div>
+<div class="chip"><img src="source/assets/logo-athlos.png" alt="Athlos" style="width:100px;height:56px;object-fit:contain"></div>
+<div class="chip"><img src="source/assets/logo-aalto.png" alt="Aalto University" style="width:59px;height:48px;object-fit:contain"></div>
+</div>
+</div>
+<div class="person mid">
+<p class="role">Business</p><h3>Miska</h3>
+<div class="logos">
+<div class="chip"><img src="source/assets/logo-finnish-defence-forces.png" alt="Finnish Defence Forces" style="width:41px;height:48px;object-fit:contain"></div>
+<div class="chip"><img src="source/assets/logo-nato.png" alt="NATO" style="width:96px;height:48px;object-fit:contain"></div>
+<div class="chip"><img src="source/assets/logo-university-of-helsinki.png" alt="University of Helsinki" style="width:49px;height:48px;object-fit:contain"></div>
+</div>
+</div>
+<div class="person end">
+<p class="role">Product</p><h3>Matias</h3>
+<div class="logos">
+<div class="chip"><img src="source/assets/logo-supercell.png" alt="Supercell" style="width:59px;height:48px;object-fit:contain"></div>
+<div class="chip"><img src="source/assets/logo-forbes-30-under-30.png" alt="Forbes 30 Under 30" style="width:57px;height:56px;object-fit:contain"></div>
+<div class="chip"><img src="source/assets/logo-aalto.png" alt="Aalto University" style="width:59px;height:48px;object-fit:contain"></div>
+</div>
+</div>
+</div>
+<p class="foot team-credit">Data: Copernicus Sentinel-1 and Sentinel-2 (ESA), OpenStreetMap contributors. Drone footage: the team, 28 Nov 2026.</p>
+<aside>Lauri: Valuatum, Athlos, Aalto University. Miska: Finnish Defence Forces, NATO, University of Helsinki. Matias: Supercell, Forbes 30 Under 30, Aalto University. Matias: the drone, its navigation and the console. Lauri: the satellite scan and the change detection. Miska: customers, costs and the pitch. Close with the line from the cover if there is time: get closer to the truth, literally.</aside>
+</section>
+</body></html>

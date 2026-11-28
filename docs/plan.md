@@ -108,7 +108,7 @@ Each person keeps their own list below current. **Before starting something new,
 | H9 | ALAN on today's photos against WorldCover | | `dropped`: ALAN is the backup, and the demo may simulate it |
 | H10 | The pitch's tech explanation and the demo script, with M | 19:00 | `todo` |
 | H11 | The test site in the console: Sentinel-2 strip (27 Jun 2026) along 2.9 km of the 110 kV line, and a simulated patrol over it (Galileo HAS throughout, three placeholder findings, the close-look point). Open with `?view=fly&mission=espoo-110kv-test-site`. After the flight: replace the placeholders with L's real findings and positions | | `done`. Findings are *Real* since Sat afternoon: the towel, the person and the backpack from pass B at 100 m, each with a before/after close-up and a position placed from OSM tower 954776199 (no GPS in the footage; ±15 % on distances from an assumed lens). The flight itself stays *Simulated* |
-| H12 | Pitch deck draft from H's narrative, for M to take over (M4): civilian framing, visual navigation, Galileo as future work, today's flight, costs from `docs/costs.md` | 20:30 | `doing` |
+| H12 | Pitch deck draft from H's narrative, for M to take over (M4): civilian framing, visual navigation, Galileo as future work, today's flight, costs from `docs/costs.md` | 20:30 | `doing`: WIP snapshot in `docs/pitch/` (20:50) for the team to use as reference; slide 7 waits for L's video |
 
 ### L
 
