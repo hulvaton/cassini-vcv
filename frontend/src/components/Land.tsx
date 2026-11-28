@@ -1,12 +1,15 @@
 // The Plan view: "where to fly first" along power lines.
-// Line routes are real (OpenStreetMap). Findings are samples until a radar pipeline exists.
+// Line routes are real (OpenStreetMap). Findings come from analysis/to_console.py (real Sentinel results),
+// or are samples when land.mock is set.
 
 import type { LandData, LandFinding, LandPriority } from '../types';
 import { copy } from '../copy';
-import { position, seqNo, utc } from '../lib/format';
+import { position, seqNo } from '../lib/format';
 import { CloseIcon } from './Icons';
 
-const day = (ms: number) => utc(ms).split(' ').slice(0, 2).join(' ');
+// Findings span two years, so every date carries its year: "18 Nov 2025".
+const day = (ms: number) => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const dayOf = (iso: string) => day(Date.parse(iso));
 const tone: Record<LandPriority, string> = { first: 'warning', round: 'watch', noted: 'watch' };
 
 interface FeedProps {
@@ -30,7 +33,7 @@ export function WalkFeed({ land, selectedId, onSelect }: FeedProps) {
           <strong>{firstKm.toFixed(1)}</strong> {copy.land.summaryUnit}
         </p>
         <p>{copy.land.summaryBody(first.length, land.watchedKm)}</p>
-        {land.mock && <p className="stamp">{land.note}</p>}
+        <p className={land.mock ? 'stamp' : 'fineprint'}>{land.note}</p>
       </div>
 
       <ol className="notices">
@@ -102,14 +105,33 @@ export function FindingPanel({ finding: f, onClose, onFly }: { finding: LandFind
         )}
       </section>
 
+      {f.evidence && (
+        <section className="evidence">
+          <h3>{copy.land.evidence}</h3>
+          <img src={f.evidence.image} alt="" />
+          <p className="fineprint">{copy.land.evidenceOptical(dayOf(f.evidence.before), dayOf(f.evidence.after))}</p>
+          {f.evidence.radar && (
+            <>
+              <img src={f.evidence.radar} alt="" />
+              <p className="fineprint">
+                {copy.land.evidenceRadar}
+                {f.evidence.radarFrom && f.evidence.radarTo
+                  ? copy.land.evidenceRadarStep(dayOf(f.evidence.radarFrom), dayOf(f.evidence.radarTo))
+                  : copy.land.evidenceRadarNone}
+              </p>
+            </>
+          )}
+        </section>
+      )}
+
       <section>
         <h3>{copy.land.details}</h3>
         <dl className="particulars">
           <dt>{copy.land.line}</dt><dd>{f.lineName}</dd>
           <dt>{copy.land.distance}</dt><dd>{f.distanceM} m</dd>
           <dt>{copy.land.area}</dt><dd>{f.areaHa != null ? `${f.areaHa} ha` : copy.vessel.unknown}</dd>
-          <dt>{copy.land.firstSeenLong}</dt><dd>{utc(f.firstSeen)}</dd>
-          <dt>{copy.land.lastPass}</dt><dd>{utc(f.lastPass)}</dd>
+          <dt>{copy.land.firstSeenLong}</dt><dd>{day(f.firstSeen)}</dd>
+          <dt>{copy.land.lastPass}</dt><dd>{day(f.lastPass)}</dd>
           <dt>{copy.land.declared}</dt><dd>{f.declaredWork ?? copy.land.declaredNone}</dd>
           <dt>{copy.vessel.position}</dt><dd>{position(f.lat, f.lon)}</dd>
           <dt>{copy.land.stretch}</dt><dd>{f.stretchKm.toFixed(1)} km</dd>

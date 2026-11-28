@@ -101,11 +101,11 @@ Each person keeps their own list below current. **Before starting something new,
 | H4 | Merge the `alan-vcv` overnight branch | | `todo`, H decides |
 | H5 | Inspect footage → a set of close-ups; a 3D model (e.g. OpenDroneMap) if time | 19:00 | `todo`, optional |
 | H6 | Plan → route → drone: show L's flight plan (L7) in the console | | `todo`, after L7; UI changes wait for H's go |
-| H7 | Fly view revision (H's brief, Sat 10:00): the patrol log is the main panel (findings as cards, events as one-line rows); the drone panel becomes a small callout by the drone (trusted / degraded / lost, source, ±m); Sentinel-2 imagery along the route on the plain map; the map tilted about 45°, facing north; fewer map layers; a 3D marker for the next inspection; the timeline kept. ALAN's ideas, not its code or look | 13:30 first version | `done`: first version on the branch `fly-view-revision` (on top of `analysis/corridor-scan`), not merged |
+| H7 | Fly view revision (H's brief, Sat 10:00): the patrol log is the main panel (findings as cards, events as one-line rows); the drone panel becomes a small callout by the drone (trusted / degraded / lost, source, ±m); Sentinel-2 imagery along the route on the plain map; the map tilted about 45°, facing north; fewer map layers; a 3D marker for the next inspection; the timeline kept. ALAN's ideas, not its code or look | 13:30 first version | `done`, merged into `main` on Sat afternoon together with `analysis/corridor-scan` |
 | H8 | The simulated patrol keeps the Kymi–Yllikkälä stretch for now: Plan No. 026 there is marked for a close look. Revisit after the mentors | | Draft |
 | H9 | ALAN on today's photos against WorldCover | | `dropped`: ALAN is the backup, and the demo may simulate it |
 | H10 | The pitch's tech explanation and the demo script, with M | 19:00 | `todo` |
-| H11 | The test site in the console: Sentinel-2 strip (27 Jun 2026) along 2.9 km of the 110 kV line, and a simulated patrol over it (Galileo HAS throughout, three placeholder findings, the close-look point). Open with `?view=fly&mission=espoo-110kv-test-site`. After the flight: replace the placeholders with L's real findings and positions | | `done` (branches `fly-view-revision` here, `test-site-mission` in alan-vcv); positions `todo` after H1 and L6 |
+| H11 | The test site in the console: Sentinel-2 strip (27 Jun 2026) along 2.9 km of the 110 kV line, and a simulated patrol over it (Galileo HAS throughout, three placeholder findings, the close-look point). Open with `?view=fly&mission=espoo-110kv-test-site`. After the flight: replace the placeholders with L's real findings and positions | | `done`. Findings are *Real* since Sat afternoon: the towel, the person and the backpack from pass B at 100 m, each with a before/after close-up and a position placed from OSM tower 954776199 (no GPS in the footage; ±15 % on distances from an assumed lens). The flight itself stays *Simulated* |
 
 ### L
 
@@ -116,10 +116,10 @@ Each person keeps their own list below current. **Before starting something new,
 | L3 | Write his next steps here, including the planned backend changes | before starting them | `todo` |
 | L4 | `drone.py` ready for real footage: positions from the photos' GPS, distance to the line | 13:00 | `todo` |
 | L5 | The drone-finding format with H (H2) | 12:00 | `todo` |
-| L6 | `drone.py` on today's Patrol footage → findings | 19:00 | `todo`, waits on H1 |
+| L6 | `drone.py` on today's Patrol footage → findings | 19:00 | `doing` (H ran it, *Draft*): unchanged, it flags only treetops and misses the items. An experiment on top of it finds the towel and the person; the backpack is missed at 100 m. Footage, results and notes for L: H's Mac, `VCV-footage/work/NOTES.md` (not in git: it shows a person). L decides what goes into `drone.py` |
 | L7 | Flight planner: from a finding or a known fault to a drone mission (sweep at 120 m, low pass beside each inspection point), as a QGroundControl plan. *Not flown or simulated.* | | `done` (`analysis/flightplan.py`, branch `analysis/corridor-scan`) |
 | L8 | First draft of `docs/space-data.md` and the APIs list | | `done` (same branch); M to review |
-| L9 | His `AGENTS.md` (ownership, generated files, data contract, git rules) and H's (planning rules) both exist: merge them into one when his branch merges | with L1 | `todo` |
+| L9 | His `AGENTS.md` (ownership, generated files, data contract, git rules) and H's (planning rules) both exist: merge them into one when his branch merges | with L1 | `done` by H in the merge: H's rules first, L's sections word for word under "What an agent can break without noticing". L to check |
 
 ### M
 

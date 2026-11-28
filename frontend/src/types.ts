@@ -188,6 +188,17 @@ export interface LandFinding {
   mock: boolean;
   /** Set when a planned (or simulated) drone mission covers this stretch. */
   missionId?: string;
+  /** clear = strong signal over a patch big enough to judge by eye; possible = thinning, or small. */
+  confidence?: 'clear' | 'possible';
+  /** Real findings carry their pictures. Written by analysis/to_console.py. */
+  evidence?: {
+    image: string; // last summer | this summer, true colour, change outlined
+    before: string; // dates of the two pictures, YYYY-MM-DD
+    after: string;
+    radar: string | null; // the patch's radar brightness over time
+    radarFrom: string | null; // radar dates the change between these two passes
+    radarTo: string | null;
+  };
 }
 export interface LandLineGroup {
   id: string;
@@ -249,6 +260,16 @@ export interface MissionEvent {
   altM?: number;
 }
 
+/** A satellite picture laid along a mission's route. Written by frontend/scripts/build-route-imagery.py. */
+export interface RouteImagery {
+  url: string; // under frontend/public
+  coordinates: [[number, number], [number, number], [number, number], [number, number]]; // NW, NE, SE, SW corners, [lon, lat]
+  date: string; // YYYY-MM-DD
+  scene: string;
+  source: string;
+  halfWidthM: number;
+}
+
 export interface MissionFinding {
   id: string;
   t: number; // when the camera saw it
@@ -256,12 +277,23 @@ export interface MissionFinding {
   lon: number;
   lat: number;
   sigmaM: number; // the drone's position uncertainty at that moment
-  kind: 'felling' | 'tracks' | 'excavator';
+  kind: 'felling' | 'tracks' | 'excavator' | 'object' | 'person';
   title: string;
   distanceM: number; // from the line
   sentAt: number; // when the operator received it
   via: LinkState;
   photo: 'thumbnail' | 'after landing';
+  /** Set when the finding is real: seen in the team's drone footage, not scripted. lon/lat and distanceM are then its own. */
+  footage?: {
+    image: string; // before | after close-up, under frontend/public
+    date: string; // YYYY-MM-DD of the flight
+    clip: string; // which pass and moment, e.g. "Pass B, 100 m, 1:46"
+    foundBy: 'comparison' | 'eye'; // the pass-to-pass comparison flagged it, or a person spotted it in the footage
+    sizeM: [number, number] | null;
+    side: string; // which side of the line, in compass words
+    lineRangeM: [number, number]; // distance to the line if the picture's scale is 15 % off either way
+    tower: { id: string; distanceM: number } | null; // nearest tower, OpenStreetMap node id
+  };
 }
 
 export interface Mission {
@@ -280,4 +312,6 @@ export interface Mission {
   samples: MissionSample[];
   events: MissionEvent[];
   findings: MissionFinding[];
+  /** Where the drone takes a close look (the Inspect use case), when the mission plans one. */
+  inspect?: { lon: number; lat: number; label: string };
 }

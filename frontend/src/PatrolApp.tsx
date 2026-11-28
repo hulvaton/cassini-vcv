@@ -2,17 +2,22 @@
 // The earlier sea console is still in App.tsx, at ?sea.
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { LandData, Mission, MissionEvent, Selection } from './types';
-import { loadLand, loadMission } from './api';
-import { utc } from './lib/format';
+import type { LandData, Mission, MissionEvent, RouteImagery, Selection } from './types';
+import { loadLand, loadMission, loadRouteImagery } from './api';
+import { seqNo, utc } from './lib/format';
 import { missionAt } from './lib/mission';
 import { copy } from './copy';
 import { ChartView, type Focus, type LandLayer, type MissionLayer } from './components/ChartView';
 import { FindingPanel, LinesPanel, WalkFeed } from './components/Land';
-import { NavPanel, PatrolBar, PatrolFeed } from './components/Patrol';
+import { DroneCallout, FlyKey, PatrolBar, PatrolFeed } from './components/Patrol';
 
 type View = 'plan' | 'fly';
 const P = copy.patrol;
+/** The Fly view's camera: tilted, looking north. Zoomed so 10 m satellite pixels still look sharp. */
+const FLY_PITCH = 45;
+const FLY_ZOOM = 14;
+const NO_ROADS = { type: 'FeatureCollection' as const, features: [] };
+const dayMonthYear = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const boundsOf = (coords: [number, number][], pad = 0.04): [[number, number], [number, number]] => {
   const lons = coords.map((c) => c[0]);
@@ -23,6 +28,7 @@ const boundsOf = (coords: [number, number][], pad = 0.04): [[number, number], [n
 export default function PatrolApp() {
   const [land, setLand] = useState<LandData | null>(null);
   const [mission, setMission] = useState<Mission | null>(null);
+  const [imagery, setImagery] = useState<Record<string, RouteImagery>>({});
   const [failed, setFailed] = useState(false);
   const [view, setView] = useState<View>(() => (new URLSearchParams(window.location.search).get('view') === 'fly' ? 'fly' : 'plan'));
   const [selected, setSelected] = useState<Selection>(null);
@@ -37,7 +43,9 @@ export default function PatrolApp() {
 
   useEffect(() => {
     loadLand().then(setLand).catch(() => setFailed(true));
-    loadMission().then(setMission).catch(() => undefined);
+    // ?mission=<id> opens another mission file (mission-<id>.json), e.g. the team's test site
+    loadMission(new URLSearchParams(window.location.search).get('mission')).then(setMission).catch(() => undefined);
+    loadRouteImagery().then(setImagery).catch(() => undefined); // without it the route sits on the plain map
   }, []);
 
   // first camera move once the data is in
@@ -73,28 +81,37 @@ export default function PatrolApp() {
   const selectedFindingId = selectedFinding?.id ?? null;
   const landLayer = useMemo<LandLayer | null>(() => {
     if (!land) return null;
+    const plan = view === 'plan';
     return {
       lines: land.lines,
-      roads: land.roads,
-      places: land.places,
-      findings: view === 'plan' ? land.findings : [],
-      stretches: view === 'plan' ? land.findings.filter((f) => f.priority === 'first' || f.id === selectedFindingId).map((f) => f.stretch) : [],
+      roads: plan ? land.roads : NO_ROADS, // the Fly view keeps only the lines: the route's picture carries the rest
+      places: plan ? land.places : [],
+      findings: plan ? land.findings : [],
+      stretches: plan ? land.findings.filter((f) => f.priority === 'first' || f.id === selectedFindingId).map((f) => f.stretch) : [],
     };
   }, [land, view, selectedFindingId]);
 
   // ---- fly ----
   const selectedMissionFinding = view === 'fly' && selected?.kind === 'finding' ? (state?.findings.find((f) => f.id === selected.id) ?? null) : null;
+  const routeImagery = mission ? (imagery[mission.missionId] ?? null) : null;
+  // the Plan finding on this mission's stretch is where the operator asked for a close look
+  const planFinding = mission ? (land?.findings.find((f) => f.missionId === mission.missionId) ?? null) : null;
+  const inspect = useMemo(
+    () => mission?.inspect ?? (planFinding ? { lon: planFinding.lon, lat: planFinding.lat, label: P.inspectLabel(seqNo(planFinding.seq)) } : null),
+    [mission, planFinding],
+  );
   const missionLayer = useMemo<MissionLayer | null>(() => {
     if (view !== 'fly' || !mission || !state) return null;
     return {
-      stretch: mission.stretch.coords,
+      route: mission.stretch.coords,
       flown: state.flown,
       drone: { lon: state.lon, lat: state.lat, heading: state.heading, r95: state.r95 },
-      truth: state.truth,
       jammed: state.jammed,
       findings: state.findings.map((f) => ({ id: f.id, seq: f.seq, lon: f.lon, lat: f.lat, level: f.level })),
+      imagery: routeImagery,
+      inspect,
     };
-  }, [view, mission, state]);
+  }, [view, mission, state, routeImagery, inspect]);
 
   // ---- actions ----
   const changeView = (next: View) => {
@@ -119,14 +136,14 @@ export default function PatrolApp() {
     if (e.findingId) setSelected({ kind: 'finding', id: e.findingId });
     const s = mission.samples[Math.min(e.t, mission.samples.length - 1)];
     setFollow(false);
-    setFocus({ nonce: nonce(), center: [s.lon, s.lat], zoom: 14 });
+    setFocus({ nonce: nonce(), center: [s.lon, s.lat], zoom: FLY_ZOOM });
   };
   const selectMissionFinding = (id: string) => {
     setSelected({ kind: 'finding', id });
     const f = mission?.findings.find((x) => x.id === id);
     if (f) {
       setFollow(false);
-      setFocus({ nonce: nonce(), center: [f.lon, f.lat], zoom: 15 });
+      setFocus({ nonce: nonce(), center: [f.lon, f.lat], zoom: FLY_ZOOM + 0.8 });
     }
   };
   const togglePlay = useCallback(() => {
@@ -134,7 +151,7 @@ export default function PatrolApp() {
     if (!playing && (follow || t === 0)) {
       const s = mission.samples[Math.min(Math.floor(t >= mission.durationS ? 0 : t), mission.samples.length - 1)];
       setFollow(true);
-      setFocus({ nonce: nonce(), center: [s.lon, s.lat], zoom: 15 });
+      setFocus({ nonce: nonce(), center: [s.lon, s.lat], zoom: FLY_ZOOM });
     }
     setT((prev) => (prev >= mission.durationS ? 0 : prev));
     setPlaying((p) => !p);
@@ -156,8 +173,8 @@ export default function PatrolApp() {
   // ---- status line ----
   const statusLines =
     view === 'plan'
-      ? land ? [P.status.plan(utc(land.lastPass)), P.status.planRoutes] : [P.status.loading]
-      : mission ? [P.status.fly, P.status.flyNav] : [P.status.loading];
+      ? land ? [land.mock ? P.status.plan(utc(land.lastPass)) : P.status.planReal(new Date(land.lastPass).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })), P.status.planRoutes] : [P.status.loading]
+      : mission ? [mission.findings.some((f) => f.footage) ? P.status.flyRealFindings : P.status.fly, P.status.flyNav] : [P.status.loading];
 
   const selectedPoint: [number, number] | null = selectedFinding
     ? [selectedFinding.lon, selectedFinding.lat]
@@ -197,7 +214,7 @@ export default function PatrolApp() {
       {view === 'plan' ? (
         land ? <WalkFeed land={land} selectedId={selectedFindingId} onSelect={selectPlanFinding} /> : <aside className="feed" />
       ) : mission && state ? (
-        <PatrolFeed mission={mission} state={state} selectedId={selectedMissionFinding?.id ?? null} onSelect={selectEvent} />
+        <PatrolFeed mission={mission} state={state} selectedId={selectedMissionFinding?.id ?? null} onSelect={selectEvent} onSelectFinding={selectMissionFinding} />
       ) : (
         <aside className="feed" />
       )}
@@ -210,7 +227,18 @@ export default function PatrolApp() {
           corridors={null}
           land={landLayer}
           mission={missionLayer}
-          follow={view === 'fly' && follow && playing}
+          follow={view === 'fly' && follow && (playing || t > 0)} // a seek while paused also brings the drone into view
+          pitch={view === 'fly' ? FLY_PITCH : 0}
+          droneCallout={view === 'fly' && mission && state ? <DroneCallout mission={mission} state={state} /> : null}
+          overlay={
+            view === 'fly' && mission ? (
+              <FlyKey
+                imageryDate={routeImagery ? dayMonthYear(routeImagery.date) : null}
+                inspectText={mission.inspect ? P.legend.inspectHere : planFinding ? P.legend.inspect(seqNo(planFinding.seq)) : null}
+                showJammed={(state?.deniedS ?? 0) > 0}
+              />
+            ) : null
+          }
           attribution={copy.patrolAttribution}
           metric
           vessels={[]}
@@ -226,17 +254,12 @@ export default function PatrolApp() {
         />
       )}
 
-      {view === 'plan' ? (
-        selectedFinding ? (
+      {view === 'plan' &&
+        (selectedFinding ? (
           <FindingPanel finding={selectedFinding} onClose={() => setSelected(null)} onFly={mission && selectedFinding.missionId === mission.missionId ? fly : undefined} />
         ) : (
           <LinesPanel land={land} />
-        )
-      ) : mission && state ? (
-        <NavPanel mission={mission} state={state} selectedId={selectedMissionFinding?.id ?? null} onSelectFinding={selectMissionFinding} />
-      ) : (
-        <aside className="side" />
-      )}
+        ))}
 
       {view === 'fly' && mission && state && (
         <PatrolBar
