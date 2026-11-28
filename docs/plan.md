@@ -1,6 +1,6 @@
 # Team plan
 
-**Status: DRAFT, updated Sat 28 Nov 2026, 11:00.** Shared with the team. Nothing here is agreed until it says *Agreed*. We are building the pitch and the product at the same time, so expect this file to change during the day.
+**Status: DRAFT, updated Sat 28 Nov 2026, 19:50.** Shared with the team. Nothing here is agreed until it says *Agreed*. We are building the pitch and the product at the same time, so expect this file to change during the day.
 
 People: **H** = Hulvaton, product lead, together with H's Claude session. **L** = Lauri, tech lead. **M** = Miska, business lead.
 
@@ -26,6 +26,8 @@ Grid operators check their lines in forests and remote areas largely on foot: so
 | **Plan**: where to go | Copernicus Sentinel-2 and Sentinel-1 find where forest or ground changed near a line | **Real** (Lauri's scan, 705 km; the findings were read by an AI model, not yet by a person) |
 | **Fly**: knowing where the drone is | **Galileo HAS** gives a precise position anywhere, with no ground station and no mobile coverage needed. **OSNMA** proves the signal is genuine. When Galileo is jammed or spoofed, **ALAN** keeps the drone located by matching its camera to a Copernicus map | **Simulated** |
 | **Report**: what's there | The drone's photos, compared with the last pass, or close-ups of one spot | **Real** on the test site (L, 16:50): `drone.py` finds the towel and the person at 100 m, misses the backpack; 7 false alarms on flat ground. Shown in the Fly view's finding cards (H). One site, Draft |
+
+**Decided (H, Sat 28 Nov, evening): the pitch drops Galileo.** There is no time to include it for real. In the pitch the drone reaches the site by visual navigation, ALAN matching its camera to Copernicus maps (*Simulated*). Galileo HAS and OSNMA are named only as a future improvement. The text below on HAS stays as the reasoning for that step.
 
 **Galileo HAS and ALAN together are the capability.** HAS is the everyday position; ALAN is the backup that keeps the drone working when Galileo is jammed. ALAN doesn't need to work perfectly on Sunday, and the demo can rely on satellite positioning most of the time.
 
@@ -68,7 +70,7 @@ The goal is to show that **space data makes this work possible**, not that every
 
 1. Plan with real Copernicus findings, checked by a person. *Real; not person-checked yet.*
 2. A route made from a finding and put on the drone. *Not built.*
-3. Fly: Galileo HAS and OSNMA in normal flight; jamming; ALAN keeps the drone located. *Simulated, labelled as such.*
+3. Fly: Galileo HAS and OSNMA in normal flight; jamming; ALAN keeps the drone located. *Simulated, labelled as such.* **Open (H):** the pitch now drops Galileo (section 2), but the Fly view still shows HAS as the position source.
 4. Report: real changes found in today's real footage, and an Inspect close-up (3D model if time). *Waiting on footage.*
 5. Every space-data claim written down honestly in `docs/space-data.md`. *Not started.*
 
@@ -97,7 +99,7 @@ Each person keeps their own list below current. **Before starting something new,
 |---|---|---|---|
 | H1 | Fly: footage and notes in the shared folder (section 8) | 13:00 | `done`: six clips and the comparison results, public release [`footage-2026-11-28`](https://github.com/hulvaton/cassini-vcv/releases/tag/footage-2026-11-28) (no GPS in the footage) |
 | H2 | Agree the drone-finding format with L: photo, size, position, its uncertainty → `docs/api-contract.md` | 12:00 | `todo` |
-| H3 | Can we show real Galileo HAS data? A HAS-capable receiver, a public recording, or EUSPA's published performance. 30 minutes, then decide | 13:30 | `todo` |
+| H3 | Can we show real Galileo HAS data? A HAS-capable receiver, a public recording, or EUSPA's published performance. 30 minutes, then decide | 13:30 | `dropped`: Galileo is out of the pitch (section 2) |
 | H4 | Merge the `alan-vcv` overnight branch | | `todo`, H decides |
 | H5 | Inspect footage → a set of close-ups; a 3D model (e.g. OpenDroneMap) if time | 19:00 | `todo`, optional |
 | H6 | Plan → route → drone: show L's flight plan (L7) in the console | | `todo`, after L7; UI changes wait for H's go |
@@ -106,6 +108,7 @@ Each person keeps their own list below current. **Before starting something new,
 | H9 | ALAN on today's photos against WorldCover | | `dropped`: ALAN is the backup, and the demo may simulate it |
 | H10 | The pitch's tech explanation and the demo script, with M | 19:00 | `todo` |
 | H11 | The test site in the console: Sentinel-2 strip (27 Jun 2026) along 2.9 km of the 110 kV line, and a simulated patrol over it (Galileo HAS throughout, three placeholder findings, the close-look point). Open with `?view=fly&mission=espoo-110kv-test-site`. After the flight: replace the placeholders with L's real findings and positions | | `done`. Findings are *Real* since Sat afternoon: the towel, the person and the backpack from pass B at 100 m, each with a before/after close-up and a position placed from OSM tower 954776199 (no GPS in the footage; ±15 % on distances from an assumed lens). The flight itself stays *Simulated* |
+| H12 | Pitch deck draft from H's narrative, for M to take over (M4): civilian framing, visual navigation, Galileo as future work, today's flight, costs from `docs/costs.md` | 20:30 | `doing` |
 
 ### L
 
@@ -125,6 +128,7 @@ Each person keeps their own list below current. **Before starting something new,
 | L12 | Proposal (*Open*): a footage finding's `sigmaM` is its own position uncertainty, not the simulated drone's 0.1 m (`docs/api-contract.md`, Open 1) | | `done`: H decided yes (28 Nov); the mission script writes half the `lineRangeM` span |
 | L13 | The 60 m pair of passes: is the backpack found there? | 19:00 | `done` 17:00 (*Real, Draft*): towel found, and one dark object 0.5 x 0.4 m seen in 10 frames, the person or the backpack (**H: which?**). 32 objects on flat ground against 9 at 100 m. The AI model names the towel at 60 m ("likely a tarp or blanket"), not at 100 m. `analysis/results/drone/test-site-60m/` |
 | L14 | How far apart may two passes be: one real pass against itself at known offsets (`analysis/offset_test.py`) | | `done` 17:15 (*experiment, Draft*): no false alarms up to 3.4 m, many from 7 to 14 m; a tight tolerance only within 1.4 m. The repeat-pass bullet in section 2 is rewritten from it |
+| L15 | Is the drone comparison called an ML model in the pitch? Today it matches frames and compares colours, with no trained model; only the satellite picture verdicts came from an AI model. H asks L to decide | 20:30 | `todo` |
 
 ### M
 
@@ -183,7 +187,7 @@ Pylon counting, a second satellite map, a radar-only scan, a new console look.
 |---|---|---|
 | 1 | How to explain the tech in the pitch | M + H |
 | 2 | Which use case leads the pitch | M, after the mentors |
-| 3 | Real HAS data, or EUSPA's published performance (H3) | H |
+| 3 | Real HAS data, or EUSPA's published performance (H3) | H: `dropped`, Galileo is out of the pitch |
 | 4 | Which stretch the simulated patrol flies (Draft: Kymi–Yllikkälä, see H8) | H |
 | 5 | Felling declarations in the pitch | M |
 | 6 | Who owns which files: Lauri's table in `AGENTS.md` (Draft) | all |
