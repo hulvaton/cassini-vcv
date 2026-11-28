@@ -122,7 +122,7 @@ Each person keeps their own list below current. **Before starting something new,
 | L9 | His `AGENTS.md` (ownership, generated files, data contract, git rules) and H's (planning rules) both exist: merge them into one when his branch merges | with L1 | `done` by H in the merge; checked by L 16:15, nothing lost |
 | L10 | H's three fixes from the real footage into `drone.py`, so the script itself finds the towel and the person. L decides after reading H's notes | 19:00 | `todo`, waits on the frames and notes (as L4) |
 | L11 | `drone.py` writes findings in the `MissionFinding.footage` shape, so the test-site findings come from a script, not by hand | after L10 | `todo` |
-| L12 | Proposal (*Open*): a footage finding's `sigmaM` is its own position uncertainty, not the simulated drone's 0.1 m (`docs/api-contract.md`, Open 1) | | H decides |
+| L12 | Proposal (*Open*): a footage finding's `sigmaM` is its own position uncertainty, not the simulated drone's 0.1 m (`docs/api-contract.md`, Open 1) | | `done`: H decided yes (28 Nov); the mission script writes half the `lineRangeM` span |
 
 ### M
 
