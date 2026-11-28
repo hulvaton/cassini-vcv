@@ -19,6 +19,27 @@ function sentText(f: FindingState, link: LinkState): string {
   return f.via === 'satellite' ? P.sent.satellite(clock(f.sentAt)) : P.sent.mobile(clock(f.sentAt));
 }
 
+/** A real finding: the before | after close-up, where it is against the line and tower, and where it came from. */
+function FootageDetail({ f }: { f: FindingState }) {
+  const x = f.footage!;
+  const day = new Date(`${x.date}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  return (
+    <>
+      <span className="notice__pic">
+        <img src={x.image} alt={P.footage.alt(f.title)} loading="lazy" />
+        <span className="notice__piccap" aria-hidden="true"><span>{P.footage.before}</span><span>{P.footage.after}</span></span>
+      </span>
+      <span className="notice__text">
+        {P.footage.where(f.distanceM, x.side, x.lineRangeM[0], x.lineRangeM[1], x.tower)}
+        {x.sizeM && ` ${P.footage.size(x.sizeM[0], x.sizeM[1])}`}
+      </span>
+      <span className="notice__src">
+        {P.footage.source(day, x.clip)} {x.foundBy === 'eye' ? P.footage.byEye : P.footage.method}
+      </span>
+    </>
+  );
+}
+
 // ---------------------------------------------------------------- patrol log
 interface FeedProps {
   mission: Mission;
@@ -67,7 +88,9 @@ export function PatrolFeed({ mission, state, selectedId, onSelect, onSelectFindi
                       <span className="notice__time">{clock(f.t)}</span>
                     </span>
                     <span className="notice__subject">{f.title}</span>
-                    {open && <span className="notice__text">{P.findingText(f.km.toFixed(1), metres(f.sigmaM * 2.45), f.distanceM)}</span>}
+                    {open && (f.footage
+                      ? <FootageDetail f={f} />
+                      : <span className="notice__text">{P.findingText(f.km.toFixed(1), metres(f.sigmaM * 2.45), f.distanceM)}</span>)}
                     <span className={`notice__sent${f.sent || state.sample.link !== 'none' ? '' : ' notice__sent--queued'}`}>{sentText(f, state.sample.link)}</span>
                     {open && <span className="notice__action"><b>{copy.feed.action}</b> {P.findingAction[f.kind]}</span>}
                   </button>

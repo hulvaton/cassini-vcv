@@ -283,6 +283,17 @@ export interface MissionFinding {
   sentAt: number; // when the operator received it
   via: LinkState;
   photo: 'thumbnail' | 'after landing';
+  /** Set when the finding is real: seen in the team's drone footage, not scripted. lon/lat and distanceM are then its own. */
+  footage?: {
+    image: string; // before | after close-up, under frontend/public
+    date: string; // YYYY-MM-DD of the flight
+    clip: string; // which pass and moment, e.g. "Pass B, 100 m, 1:46"
+    foundBy: 'comparison' | 'eye'; // the pass-to-pass comparison flagged it, or a person spotted it in the footage
+    sizeM: [number, number] | null;
+    side: string; // which side of the line, in compass words
+    lineRangeM: [number, number]; // distance to the line if the picture's scale is 15 % off either way
+    tower: { id: string; distanceM: number } | null; // nearest tower, OpenStreetMap node id
+  };
 }
 
 export interface Mission {

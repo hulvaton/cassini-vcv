@@ -168,6 +168,7 @@ export const copy = {
       planReal: (when: string) => `Real Copernicus results: Sentinel-2 and Sentinel-1. Latest radar pass ${when}.`,
       planRoutes: 'Line routes, roads and towns are real, from OpenStreetMap.',
       fly: 'Simulated patrol. The line route and its satellite picture are real; jamming, link gaps and findings are scripted.',
+      flyRealFindings: 'Simulated patrol over the team’s test site. The line route, its satellite picture and the findings are real; the findings come from the team’s drone footage of 28 Nov.',
       flyNav: "Position and its uncertainty come from ALAN's navigation filter.",
       loading: 'Loading data',
     },
@@ -249,6 +250,17 @@ export const copy = {
     },
     findingText: (km: string, r95: string, distance: number) =>
       `Seen at km ${km}, ${distance === 0 ? 'right under the line' : `${distance} m from the line`}. Position known to ±${r95} m.`,
+    footage: {
+      alt: (title: string) => `${title}: the same spot on the last pass and on this one`,
+      before: 'Last pass',
+      after: 'This pass',
+      where: (distance: number, side: string, lo: number, hi: number, tower: { id: string; distanceM: number } | null) =>
+        `${distance} m ${side} of the line (${lo}–${hi} m)${tower ? `, ${tower.distanceM} m from tower ${tower.id}` : ''}.`,
+      source: (date: string, clip: string) => `Real: the team's drone footage, ${date}, ${clip}.`,
+      method: 'No GPS in the footage: the position is placed from the tower in the same picture.',
+      byEye: 'Spotted by eye in the footage. The automatic comparison missed it.',
+      size: (w: number, h: number) => `About ${w} × ${h} m.`,
+    },
     flags: {
       spoofing_suspected: 'Spoofing',
       jamming_start: 'Jammed',
@@ -270,7 +282,7 @@ export const copy = {
     },
   },
 
-  patrolAttribution: 'Land: Natural Earth. Power lines, roads, towns: OpenStreetMap contributors (ODbL). Findings and route picture: Copernicus Sentinel-1 and -2 data 2025–2026; ESA WorldCover 2021 (CC BY 4.0); felling declarations, Finnish Forest Centre (CC BY 4.0).',
+  patrolAttribution: 'Land: Natural Earth. Power lines, towers, roads, towns: OpenStreetMap contributors (ODbL). Test-site findings: the team’s drone footage, 28 Nov 2026. Plan findings and route picture: Copernicus Sentinel-1 and -2 data 2025–2026; ESA WorldCover 2021 (CC BY 4.0); felling declarations, Finnish Forest Centre (CC BY 4.0).',
   attribution: 'Land: Natural Earth. AIS: Fintraffic Digitraffic, CC BY 4.0. Pipeline: EMODnet. Power lines, roads, towns: OpenStreetMap contributors. Cable routes approximate.',
   loadError: 'Could not load the data. Check that the mock files exist (npm run mock:build) or that the backend is running.',
 };
