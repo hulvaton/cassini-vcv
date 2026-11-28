@@ -2,9 +2,9 @@
 
 Nov 28, 2026 · @Miska
 
-Galileo HAS and camera navigation on Copernicus maps let a drone inspect power lines in forests and remote areas, instead of someone walking 10 km. We sell grid operators the software that plans, flies and reports those missions on drones they already own. Free Sentinel data picks where to look, and machine learning turns the footage into located findings.
+Copernicus Sentinel pinpoints the focus areas along a power line and maps the route there, and an autonomous drone flies it to inspect lines in forests and remote areas, instead of someone walking 10 km. We sell grid operators the software that plans, flies and reports those missions, and we bring the drones at the start. Machine learning turns the footage into findings on a map.
 
-**Pitch line (plan of 28 Nov, draft):** Galileo HAS plus ALAN on Copernicus maps let a drone inspect grid lines in forests and remote areas, instead of someone walking 10 km. Plan, Fly, Report.
+**Pitch line (updated 28 Nov):** Sentinel pinpoints the focus areas and maps the route, the autonomous drone flies it, and AI flags what changed. Plan, Fly, Report.
 
 **Two use cases:** **Patrol** flies a long stretch higher up and finds what changed since the last pass. **Inspect** loiters slowly at 50 m around a known problem for a close look.
 
@@ -25,9 +25,9 @@ Fingrid's official brief (27 Nov 2026), "Change detection on transmission line c
 | Change detection across the entire grid, normally once or twice a year | Full drone Patrol sweep 1–2 times a year (see the full-network scenario) | Matches |
 | More often, or on request, in selected areas during periods of increased risk | Sentinel ranks risk areas; Inspect missions on demand | Matches |
 | Reliably detect changes larger than 2 × 2 × 1 m (L × W × H); 0.5 × 0.5 × 0.5 m in the optimal case | Drone imagery at a few cm per pixel, plus 3D from overlapping photos. Free Sentinel (10 m pixels) cannot see a 2 m object, which is why the drone does the detecting | Plausible, to prove in the pilot |
-| Dimensional accuracy within 1 m in length, width and height | Height needs 3D: photogrammetry from the drone's overlapping images, positioned with Galileo HAS (decimetre level) without ground markers | Design; demo shows a size estimate if time allows |
+| Dimensional accuracy within 1 m in length, width and height | Height needs 3D: photogrammetry from the drone's overlapping images, positioned with the drone's own positioning and fixed points such as towers | Design; demo shows a size estimate if time allows |
 | Detect at least 95% of changes | Industry tools report 95%+ on component recognition; we measure ours in the pilot. Flying the whole corridor, not samples, keeps misses down | Target, not yet proven |
-| Only changes, not every structure in the right of way | The first sweep records a baseline of what is already there; later sweeps report only what is new, moved or gone. Galileo HAS makes passes line up | Core design; needs a baseline |
+| Only changes, not every structure in the right of way | The first sweep records a baseline of what is already there; later sweeps fly the same Sentinel-planned route and report only what is new, moved or gone | Core design; needs a baseline |
 | Seasonal changes, within and between seasons | Compare like with like (same season where possible) and detect by shape and height, not colour | Design |
 | Detection in cloudy weather | Drones fly under the clouds; Sentinel-1 radar sees through them for ranking | Matches |
 | Commercial solutions exist but cost too much at scale | About €0.8M a year all in for the whole network, against €1.45M for the satellite pilot | Matches |
@@ -37,7 +37,7 @@ Fingrid's official brief (27 Nov 2026), "Change detection on transmission line c
 
 **Corridor and network figures to cite:** the right of way is 26–42 m wide depending on the line, with a 10 m border zone on each side, so the area to watch is about 46–62 m wide. Fingrid has 14,600 km of lines, 320 km of submarine cable and over 46,000 towers at 110–400 kV (another slide rounds to 15,000 km). Our cost model uses 14,500 km; the difference is under 1%.
 
-**Wider context:** this is the local sub-challenge "Resilient Finland – Space-enabled Critical Infrastructure and Command in a Hybrid Crisis", set with the Ministry of the Interior, Fingrid, the National Emergency Supply Agency (NESA) and Erillisverkot under the CASSINI "Cybersecurity for space-based strategic enablers" challenge. It names trusted positioning and situational awareness during disruptions, which Galileo OSNMA (authenticated signals) supports, as one line in the pitch. Fingrid runs an ISO/IEC 27001-certified security system with supplier security requirements, so we must pass supplier review; that sits in the security line of our cost to serve.
+**Wider context:** this is the local sub-challenge "Resilient Finland – Space-enabled Critical Infrastructure and Command in a Hybrid Crisis", set with the Ministry of the Interior, Fingrid, the National Emergency Supply Agency (NESA) and Erillisverkot under the CASSINI "Cybersecurity for space-based strategic enablers" challenge. It names situational awareness during disruptions, which is what our Copernicus-based corridor monitoring gives. Fingrid runs an ISO/IEC 27001-certified security system with supplier security requirements, so we must pass supplier review.
 
 **What the brief changed in this doc:** reporting only changes against a baseline is now a core requirement, the detection list uses Fingrid's four object types, size, accuracy and 95% targets are in the tech requirements, and the pitch uses 14,600 km.
 
@@ -70,9 +70,8 @@ Fingrid walks 14,600 km of line on a 1 to 3 year cycle, so a new threat next to 
 
 1. **Hybrid threats.** Estlink 2 was damaged on 25 Dec 2024. Fingrid names deliberate human damage as its biggest worry.
 2. **Law.** Under the EU [Critical Entities Resilience Directive](https://www.dlapiper.com/en/insights/publications/2026/07/cer-directive-enters-a-new-phase-as-critical-entity), member states had to designate critical entities by 17 July 2026. Designated operators have 10 months to put risk assessments and resilience measures in place, so budgets are being set now for mid-2027.
-3. **Precise EU positioning is live.** Galileo HAS has run since January 2023 and OSNMA since July 2025, both free. Decimetre, authenticated positions make BVLOS flights and repeat comparisons trustworthy.
-4. **Inspection ML works.** Vendors report over 95% accuracy recognising 40+ line components ([Sharper Shape, 2024](https://dronelife.com/2024/10/09/sharper-shape-introduces-ai-powered-asset-insights-for-utility-inspections/)); Hepta finds 11 more defects per km than manual methods ([Elektrilevi case](https://heptainsights.com/case-study/elektrilevi)).
-5. **BVLOS is now real.** Elia flew 85 km of line BVLOS in one week ([Avy, Dec 2025](https://avy.eu/use-cases/remote-monitoring/elia)); Statnett runs remote docked drones ([FlytBase, 2025](https://www.flytbase.com/blog/statnett-deploys-first-remote-drone-inspection-with-flytbase)).
+3. **Inspection ML works.** Vendors report over 95% accuracy recognising 40+ line components ([Sharper Shape, 2024](https://dronelife.com/2024/10/09/sharper-shape-introduces-ai-powered-asset-insights-for-utility-inspections/)); Hepta finds 11 more defects per km than manual methods ([Elektrilevi case](https://heptainsights.com/case-study/elektrilevi)).
+4. **BVLOS is now real.** Elia flew 85 km of line BVLOS in one week ([Avy, Dec 2025](https://avy.eu/use-cases/remote-monitoring/elia)); Statnett runs remote docked drones ([FlytBase, 2025](https://www.flytbase.com/blog/statnett-deploys-first-remote-drone-inspection-with-flytbase)).
 
 ### Finland's grid: the evidence
 
@@ -130,7 +129,7 @@ Fingrid's real need is to know what happens on its lines between inspections, an
 
 - Sentinel only ranks where to fly; it never raises a finding on its own.
 - The drone ML detects shapes, such as a new building, a crane or a parked machine under a line, rather than colour changes.
-- Repeat flights line up thanks to Galileo HAS, so a finding is compared with the same spot last time.
+- Repeat flights follow the same Sentinel-planned route, so a finding is compared with the same spot last time.
 - An expert confirms every finding with its close-up before a contractor is sent; confirmed and rejected findings both train the model.
 
 ## Value proposition and why EU space data
@@ -140,8 +139,8 @@ We sell Fingrid a sharper answer to one question: which kilometres need attentio
 | Step | What the customer gets | EU space component | Why it matters |
 | --- | --- | --- | --- |
 | Plan | A ranked "fly first" list of risk areas (felling, new tracks or clearings, vegetation growing faster after good summers) and ready-made drone routes. Sentinel ranks; it does not need to see the object itself | Copernicus Sentinel-1 radar (dark, cloud) and Sentinel-2 optical | Free, covers all 14,500 km every few days. Paid high-res imagery is what Fingrid called "too expensive" |
-| Fly | An autonomous Patrol or Inspect mission on the customer's own drone, positioned precisely along a forest corridor | Galileo HAS (decimetre) and OSNMA (authenticated); ALAN matches the camera view to Copernicus maps as a second, independent position | Repeat passes line up image to image, so changes stand out. Two position sources make BVLOS flights over remote forest trustworthy |
-| Report | Findings on a map, coloured by risk, each with a close-up photo to verify it: "new structure 14 m from tower 212". An expert reviews and decides whether to send a contractor. Not 24/7 monitoring, but enough clarity on what changed | Galileo position on every finding | Crews go straight to the spot. People get findings, not hours of footage |
+| Fly | An autonomous Patrol or Inspect mission on the customer's own drone, positioned precisely along a forest corridor | Copernicus Sentinel maps the route to each focus area; the drone flies it autonomously | The same route every time, so changes stand out, and flights over remote forest are planned before take-off |
+| Report | Findings on a map, coloured by risk, each with a close-up photo to verify it: "new structure 14 m from tower 212". An expert reviews and decides whether to send a contractor. Not 24/7 monitoring, but enough clarity on what changed | Position and size on every finding | Crews go straight to the spot. People get findings, not hours of footage |
 
 **Two use cases, one product:**
 
@@ -168,12 +167,12 @@ Requirements from Fingrid's challenge brief and the mentor, in priority order. T
 | --- | --- | --- | --- |
 | 1 | **Detect Fingrid's four object types in the corridor** (right of way plus border zones, about 46–62 m): buildings and structures, crossing lines and roads, excavation, stored goods. Detect by shape and height, not colour | Brief: objects of interest. Mentor: seasonal colour change gives false alarms | Must: one real detection on today's footage |
 | 2 | **Report only changes:** compare with a baseline of what was there before; known structures are not findings | Brief: "only changes shall be detected, not all structures and activities" in the right of way | Must: show baseline vs new object, even if the baseline is labelled sample |
-| 3 | **A finding, not an image:** type, Galileo position, size (L × W × H), distance to the nearest tower or line, date and a close-up | Mentor: "the finding, not the image". Brief: 1 m dimensional accuracy | Must; size can be a labelled estimate |
+| 3 | **A finding, not an image:** type, position, size (L × W × H), distance to the nearest tower or line, date and a close-up | Mentor: "the finding, not the image". Brief: 1 m dimensional accuracy | Must; size can be a labelled estimate |
 | 4 | **A map of the line coloured by risk**, findings as pins, a ranked list for the expert | Brief: timely, actionable information. Mentor: clarity on changes, no 24/7 alarm | Must: show the shapefile stretches as monitored areas |
 | 5 | **Accuracy targets:** changes over 2 × 2 × 1 m reliably (0.5 m cube in the best case), size error 1 m or less, at least 95% of changes found | Brief: change detection objectives | State as targets; the pilot measures them |
 | 6 | **Expert review:** confirm or reject, hand to a contractor; every decision is saved as a training label | Mentor: contractors do all field work | Should: confirm/reject buttons |
 | 7 | **Plan missions:** whole grid 1–2 times a year; Sentinel-1/-2 ranks risk areas for extra or on-request flights, cloud or not | Brief: intervals, on request, cloudy weather | Simulated, labelled |
-| 8 | **Repeat passes line up** (Galileo HAS) so baselines match and size is measured in 3D | Brief: dimensional accuracy, only changes | Design only |
+| 8 | **Repeat passes follow the same Sentinel-planned route** so baselines match and size is measured in 3D | Brief: dimensional accuracy, only changes | Design only |
 | 9 | **Runs on the customer's drones**; no hardware of our own | Mentor: hardware is trivial | Say it, no build |
 | 10 | **Cheap and secure to run:** free Sentinel, no paid high-resolution imagery; meets Fingrid supplier security (ISO/IEC 27001) | Brief: affordable at scale; Fingrid information security | Say it, no build |
 
@@ -183,7 +182,7 @@ Out of scope for the pitch: vegetation, a long list of detectable objects, GNSS 
 
 ## Business model and pricing
 
-We sell software, priced per kilometre of line per year, and we stay software-first: our platform picks the stretches, plans and positions the missions on Galileo, and turns the imagery into findings. It runs on drones the customer already owns, or that a contractor flies. Fingrid and many other grid operators already have their own drones, so we sell the brain, not the airframe. Later we add fixed-wing drones, which cover far longer stretches per flight at higher speed.
+We sell software, priced per kilometre of line per year, and we stay software-first: our platform picks the stretches, maps the route to each focus area with Sentinel, and turns the imagery into findings. It runs on drones the customer already owns, or that a contractor flies. Fingrid and many other grid operators already have their own drones, so we sell the brain, not the airframe. Later we add fixed-wing drones, which cover far longer stretches per flight at higher speed.
 
 **Update 28 Nov (team decision):** at the start we supply and fly the drones ourselves, at about €1,000 per drone per year, so the customer's €30/km is all in, flights included. The pitch stays on the software; hardware is a means to start, not the product.
 
@@ -194,14 +193,14 @@ We sell software, priced per kilometre of line per year, and we stay software-fi
 | Line watch, transmission | TSOs | **€30 per line-km per year, all in** | Sentinel risk ranking of every km, route plans for Patrols (a full sweep 1–2 times a year, more often in risk areas), ML findings on a risk-coloured map with a verification close-up, on-demand missions up to a yearly cap. Fingrid's mentor put the acceptable level at around €20–30 |
 | Extra on-demand missions | TSOs | €10 per km flown beyond the cap | For busy seasons or a specific worry |
 | Line watch, distribution | DSOs | €5 per km per year plus €10 per km flown | Vegetation and storm focus; many km, lower value per km (not yet checked with a DSO) |
-| Detection-only licence | Utilities and drone operators with their own imagery | €5–10 per km of line analysed | Our ML and Galileo-tagged findings on footage they already collect |
+| Detection-only licence | Utilities and drone operators with their own imagery | €5–10 per km of line analysed | Our ML findings on footage they already collect |
 | Crisis mode (later) | TSOs, DSOs, authorities | Per event | After a storm or outage, rank where to fly first and fly when helicopters can't |
 
 **What Fingrid would pay at full rollout:** 14,500 km × €30 = **about €0.44M a year**. Fingrid sees it as an added cost, not a replacement, so the case is value for risk: it is under 10% of its €4.7M outage cost in 2024, and less than a third of the €1.5M satellite service it rejected.
 
 **Unit economics (rough, to sharpen tonight):**
 
-- Sentinel data and Galileo HAS are free, so our biggest inputs cost nothing. Cost to serve is about €14.50 per km a year with Fingrid alone and about €3 at scale (see Cost analysis).
+- Sentinel data is free, so our biggest input costs nothing. Our cost to serve is in the financial model: about €20k a year per 10-drone fleet before staff.
 - The customer flies its own drones (Fingrid pilots drone-in-a-box next year), so we carry no airframe, pilot or flight cost.
 - Gross margin at €30/km: about 90–95% before staff costs (team calculation, 28 Nov: €20k a year per 10-drone fleet). After staff at about €60k per person, EBITDA margin is about 65% from 2029 (see the financial model).
 
@@ -254,7 +253,6 @@ For a transmission operator, VCV adds about €34–44 per km a year on top of t
 | --- | --- | --- | --- |
 | Satellite data | Sentinel-1 and -2 are free ([Copernicus Data Space](https://dataspace.copernicus.eu/about)); commercial-scale processing runs on paid cloud | €0 | €0 |
 | Satellite processing and storage | \~0.2 km² of corridor per km, a new scene every few days | \~€0.50 | \~€0.30 |
-| Galileo HAS and OSNMA | Free of charge ([EUSPA](https://www.euspa.europa.eu/eu-space-programme/galileo/faqs/galileo-free)); E6 receiver or internet corrections on the customer's drone | €0 | €0 |
 | ML on drone imagery | 10–20% of km flown, \~50–100 images per km, \~€0.01 per image on cloud GPUs | \~€0.15 | \~€0.15 |
 | Hosting and software operations | \~€50k a year, mostly fixed | \~€3.40 | \~€0.40 |
 | Model training and labelling | \~€100k a year, mostly fixed | \~€6.90 | \~€0.60 |
@@ -289,10 +287,10 @@ Against €30/km, gross margin is about 50% with Fingrid alone and about 90% at 
 | [Hepta](https://heptainsights.com/case-study/elektrilevi) | Drone service plus defect AI | Not published; claims \~2x cheaper than alternatives | Elektrilevi: cycle cut from 7 to 2.5 years, 11 more defects per km | They fly everything on a cycle; we say which km to fly this week, on the customer's drones |
 | Airpelago (flies [Elenia](https://www.sttinfo.fi/tiedote/72196623/sahkoverkon-tarkastuslennot-drooneilla-jatkuvat-elokuun-loppuun-asti?lang=fi)) | Automated drone imaging and laser service | Not published | Photo and 3D model of the network, flown twice | Survey on a schedule; no satellite trigger, no change alerts between flights |
 | [sees.ai](https://www.nationalgrid.com/powering-future-national-grid-rolls-out-centralised-autonomous-drone-inspections-across-its-network) (National Grid) | Remote BVLOS drone operations from a control room | Not published | Close inspection of towers and conductors | Operations platform; does not decide where to look |
-| [LiveEO](https://business.esa.int/news/german-liveeo-secures-significant-investment-0) | Satellite risk monitoring, €19M raised | Not published | Vegetation and third-party risk maps | Stops at a map; we confirm on the spot with a drone and a Galileo position |
+| [LiveEO](https://business.esa.int/news/german-liveeo-secures-significant-investment-0) | Satellite risk monitoring, €19M raised | Not published | Vegetation and third-party risk maps | Stops at a map; we confirm on the spot with a drone and a located finding |
 | [Overstory](https://impactalpha.com/overstory-secures-43-million-to-predict-and-prevent-utility-sparked-fires/) | Satellite vegetation AI, $43M Series B | Not published | Vegetation and wildfire-fuel maps (PG&E) | Wildfire-led, US-focused; no drone loop |
 
-None of the five publishes prices, so the comparison is on what is delivered. Our cost advantage is structural: free Sentinel and Galileo data instead of paid imagery or own aircraft.
+None of the five publishes prices, so the comparison is on what is delivered. Our cost advantage is structural: free Sentinel data instead of paid imagery, and low-cost drones instead of aircraft.
 
 ## Scenario: the whole Fingrid network at least once a year
 
@@ -525,17 +523,17 @@ Positions are our reading of each category's offer, based on the table below; us
 **What actually sets VCV apart (and what doesn't):**
 
 1. **The loop, not the parts.** Satellite tasking, drone flights and defect AI all exist separately. We are the only offer that turns a free Sentinel flag into a Patrol or Inspect mission and returns a finding with a crew-ready position.
-2. **Galileo HAS as the enabler.** Decimetre positioning from the satellites themselves, with no RTK base station or mobile coverage, in remote forest. It makes repeat passes line up for change detection and puts findings where a crew can walk straight to them. Most drone inspection today uses standard GNSS or a local RTK base (our assumption, to check).
+2. **Sentinel as the planner.** Free Copernicus Sentinel-1 radar and Sentinel-2 optical data pinpoint the focus areas along the line and map the route there for an autonomous drone. Satellite-only services stop at a map, and drone services fly fixed schedules without knowing where change happened. We join the two.
 3. **Software on drones customers already own.** Elenia, Fingrid and other operators already buy drone flights. We add no airframe to certify and no fleet to run.
 4. **Information, not data.** We are not a satellite data reseller. Fingrid's mentor: nobody pays for raw images or global map data pushed through a model, and an 80% answer at €20 beats a 100% answer at €100. We sell checked findings on the customer's own line, at a price the satellite-only service could not reach.
 5. **Not unique, be honest:** defect detection AI is becoming standard (Sharper Shape claims 95%+). We compete on where to look and how precisely, not on the model alone.
 
 **Why a cheaper copy can't win:** Fingrid's mentor warned that a satellite service needs no local presence, so a rival from Australia could sell here as easily as we could sell there. The same product with the same concept becomes a price war, and the customer picks the cheapest. Selling satellite change maps is exactly that commodity. What we defend instead:
 
-- **Located drone findings, not maps.** Each finding carries a Galileo HAS position and a close-up from a flight over the customer's own line. A remote satellite seller cannot produce this.
+- **Located drone findings, not maps.** Each finding carries a position, size and close-up from a flight over the customer's own line. A remote satellite seller cannot produce this.
 - **The feedback loop and Nordic data.** Every finding an expert confirms or rejects trains both the model and the Sentinel ranking. The first operator working with Fingrid owns the labelled Nordic forest-corridor data.
 - **The operating concept.** Missions fit Fingrid's contractor workflow and its drone-in-a-box pilot: who flies, who reviews, who gets sent. Switching means retraining people, not swapping a data feed.
-- **EU sovereignty and security.** Galileo with OSNMA authentication, Copernicus data and EU hosting suit critical infrastructure under the CER rules, where line data is sensitive. That TSOs prefer EU-controlled services is our assumption, to check.
+- **EU sovereignty and security.** Copernicus data and EU hosting suit critical infrastructure under the CER rules, where line data is sensitive. That TSOs prefer EU-controlled services is our assumption, to check.
 
 **Keep the scope tight:** the mentor's advice is to pitch what the technology does, not a list of everything it could detect. Once detection works, "milk pipes or milk cans" is the same technology. On stage we show one customer and one job: new structures and activity near Fingrid's lines.
 
@@ -551,8 +549,8 @@ The pilot is the next step, so it carries the accent. Each gate is what we must 
 
 - **Direct to TSOs** for the subscription. Few buyers, big contracts, long cycles: we use Fingrid as the reference everyone else checks.
 - **Drone operators** (Heliwest, Hepta-type firms) fly for customers who don't run their own drones, and license our detection models for their fleets. They already hold BVLOS experience and tender relationships.
-- **Funding the pilot without dilution:** CASSINI Business Accelerator, ESA Business Applications (Kick-start), EUSPA calls, Business Finland. The Galileo and Copernicus core makes us eligible for all of them.
-- **Credibility partners:** FGI/National Land Survey (HASlib for Galileo HAS), Traficom for the BVLOS risk assessment.
+- **Funding the pilot without dilution:** CASSINI Business Accelerator, ESA Business Applications (Kick-start), EUSPA calls, Business Finland. The Copernicus core makes us eligible for all of them.
+- **Credibility partners:** FGI and the National Land Survey for mapping data, Traficom for the BVLOS risk assessment.
 
 ## Risks, assumptions and open questions
 
@@ -561,7 +559,7 @@ The biggest risk is a jury question we can't answer, not a technical one: price,
 | Risk or jury question | Our answer | Status |
 | --- | --- | --- |
 | "Fingrid already tried satellites and dropped it." | They tested satellites as the inspector. We use free Sentinel only to rank where to look, and the drone's ML does the inspecting | Strong, sourced |
-| "Sharper Shape and Hepta already do drones and AI." | They fly fixed cycles over everything. We fly where change happened and tag each finding with a Galileo HAS position | Strong |
+| "Sharper Shape and Hepta already do drones and AI." | They fly fixed cycles over everything. We fly where Sentinel shows change, on a route it has already mapped | Strong |
 | "How accurate is your ML?" | Not trained on real Fingrid data yet. Industry tools report 95%+ on component recognition; the pilot's job is to measure ours | Honest limit, say it first |
 | "What in the demo is real?" | Real: line routes, Copernicus data, today's flight footage, the navigation filter. Simulated or sample, labelled: Sentinel findings, the link. Check what is real against the plan before the pitch | Say it in the pitch |
 | False alarms waste crew time | Satellite flags are only a ranking; a crew goes out only after the drone confirms. Track false alarms per week in the pilot | Medium |
@@ -571,7 +569,7 @@ The biggest risk is a jury question we can't answer, not a technical one: price,
 | "Isn't this just reselling satellite data?" | No. Free Sentinel only picks where to fly. What we sell is a checked finding on their own line, at a price the satellite-only service could not reach | Strong, mentor's own words |
 | "Satellite change detection is full of false alarms." | Yes, seasons fool it (grass turning brown). So satellite only ranks areas; the drone ML looks for shapes such as new structures or machines, and an expert confirms each finding | Strong |
 | "Will drones be banned over power lines?" | Fingrid's mentor knows of no plans, and a ban could not be enforced over hundreds of thousands of km. Fingrid and its contractors fly today | Mentor-checked |
-| "A cheaper rival can sell this from anywhere." | Satellite maps can be sold from anywhere. Located drone findings, Fingrid's confirmed labels and a concept built around its contractors cannot. Galileo and Copernicus keep it EU-controlled for critical infrastructure | Key answer, practise it |
+| "A cheaper rival can sell this from anywhere." | Satellite maps can be sold from anywhere. Located drone findings, Fingrid's confirmed labels and a concept built around its contractors cannot. Copernicus data and EU hosting keep it EU-controlled for critical infrastructure | Key answer, practise it |
 | "Your system will flag every shed in the corridor." | No. The first sweep sets a baseline and we report only what is new, moved or gone, as Fingrid's brief requires | Core design |
 | "Can you hit 2 × 2 × 1 m, 1 m accuracy and 95%?" | Not with satellites at an affordable price. With drone imagery at a few cm per pixel and 3D, yes in principle; the pilot measures it against Fingrid's targets | Honest: target, not proven |
 | "The brief asks for satellite imagery. Why drones?" | The brief says solutions could combine satellite imagery, automated analysis and AI to find changes that need further inspection. Sentinel does that triage for free; the drone is the further inspection and gives the 2 m accuracy satellites can't at this price | Strong, practise it |
@@ -600,7 +598,7 @@ Five slides, one idea each, with the demo as the centre. Seconds add up to 180.
 | # | Slide | What it says | Seconds |
 | --- | --- | --- | --- |
 | 1 | Problem | "Fingrid must know what is on its 14,600 km of line at all times, but walks each km only every 2 to 3 years. A structure built under a line the day after an inspection stays unseen until the next walk." | 25 |
-| 2 | Solution | "Galileo HAS and ALAN on Copernicus maps let a drone inspect lines in forests and remote areas, instead of someone walking 10 km." One picture: Plan (Sentinel ranks risk areas), Fly (Patrol or Inspect on the operator's own drone), Report (findings on a risk-coloured map, each with a close-up). Sold as software, not hardware | 30 |
+| 2 | Solution | "Sentinel pinpoints the focus areas and maps the route, the autonomous drone flies it, and AI flags what changed." One picture: Plan (Sentinel ranks risk areas and maps the route), Fly (Patrol or Inspect, autonomous), Report (findings on a risk-coloured map, each with a close-up). Sold as software, not hardware | 30 |
 | 3 | Demo | Plan view (ranked stretches), then Fly view with today's real footage: two Patrol passes, the moved object flagged as a finding on the map with its position and close-up, then the Inspect orbit around it. This is the "proof it could work" the jury wants | 60 |
 | 4 | Business | €30 per km a year, all in: about €0.44M for Fingrid, in the range their mentor named and under a third of the satellite service they rejected. Sold as more knowledge and less risk, not as savings. Start with a €30–50k pilot; then Baltic TSOs and Nordic distribution companies, inside a €2bn-a-year European inspection market | 40 |
 | 5 | Why us, the ask | Free EU satellites make it affordable where Fingrid's satellite-only pilot was not. Ask: a pilot stretch with Fingrid | 25 |

@@ -1,6 +1,8 @@
 # VCV pitch deck: content and speaker notes
 
-Exported 28 Nov 2026 from the team's Slides deck (https://claude.ai/artifact/Bu8G2vcSHPxH9EsB2smsS6). Status: *Draft*. The live deck is the source; this is a snapshot. Max 3 minutes, no live video. Images are left out (cover photo licence unchecked; team portraits).
+Snapshot taken 28 Nov 2026, about 19:40 Helsinki time, from the team's Slides deck (https://claude.ai/artifact/Bu8G2vcSHPxH9EsB2smsS6). Status: *Draft*. The live deck is the source. Max 3 minutes, no live video.
+
+Images: the drone on slide 3 is in [drone-illustration.png](drone-illustration.png) (AI-generated illustration supplied by Miska, background removed). The cover photo (licence unchecked) and team portraits are left out.
 
 > Section: Who we are and what we use: EU space data for the grid.
 
@@ -8,6 +10,7 @@ Exported 28 Nov 2026 from the team's Slides deck (https://claude.ai/artifact/Bu8
 
 ### On the slide
 
+- [Image: A fixed-wing drone flying over smoke from a wildfire]
 - CASSINI HACKATHON FINLAND 2026
 - ALAN
 - Challenge #2 · Space-enabled crisis response and civil resilience
@@ -32,11 +35,11 @@ Cover. Product name: ALAN. Shown while we walk up; no script needed. Photo: Quan
 - the cost of one day of blackout, Spain and Portugal, April 2025
 - TODAY’S PRACTICE, AND WHY IT FALLS SHORT
 - On foot
-- Slow and manual method with small coverage
+- Slow, manual, and covers little ground
 - Helicopters
-- Costly and weather-bound.
+- Costly and weather-bound
 - Satellites
-- Product-input ratio is too costly – >€100/km
+- Too costly for what they show: over €100 per km
 
 ### Speaker notes
 
@@ -54,20 +57,29 @@ No sourced figure exists for the total value of Europe’s grid assets; €584bn
 ### On the slide
 
 - THE SOLUTION
-- Space-enabled onsite awareness.
-- EU satellite data tells us where to look. A drone goes there. The operator gets findings, not footage.
-- On demand
-- Fly where the risk is, when it matters, not on a fixed walking cycle
-- Within days
-- A change is seen in days, not after years
-- To the metre
-- Galileo positions every finding, so a crew walks straight to it
+- Space-enabled on-site awareness.
+- [Image: VTOL fixed-wing drone with a cut-away fuselage showing the AI computer, and a camera gimbal under the nose]
+- ANALYSIS
+- On-board AI analysis
+- Compares each pass with the last and pins every change to a position
+- DATA IN
+- Copernicus Sentinel
+- Pinpoints the focus areas and maps the route there
+- SENSOR
+- EO/IR camera gimbal
+- Zoom and thermal camera on a 3-axis gimbal films the corridor
+- FLIGHT
+- Autonomous drone
+- Takes off vertically and flies the mapped route on its own
 
 ### Speaker notes
 
 About 20 seconds.
-“So we built the in-between: space-enabled onsite awareness. Europe’s own satellite data tells us where to look, a drone goes there, and the operator gets findings, not footage. On demand, within days, to the metre.”
-Then move to how it works.
+“This is ALAN. Copernicus Sentinel pinpoints where to look and maps the route there. The drone flies that route on its own, the camera films the corridor, and our AI compares it with the last pass and pins each change to an exact spot. Space data in, positioned findings out.”
+
+Drone image: AI-generated, supplied by Miska (28 Nov 19:01), background removed; label it as an illustration if asked. Benchmark for dimensions: JOUAV CW-15 (3.54 m span, 2.06 m long, 61 km/h cruise, 3 kg payload, EO/IR/LiDAR gimbals), DeltaQuad Evo (2.69 m, 60 km/h), Quantum Systems Trinity Pro (2.39 m, 5.75 kg).
+On-board AI is the target design: today the detection runs on the ground after the flight.
+Status: Sentinel scan Real (705 km); camera footage Real (test site); Galileo dropped from the pitch (Miska, 28 Nov 18:37); autonomous route flight Simulated in the console; AI change detection Real on the test site, runs on the ground after the flight, not on board.
 
 ## Slide 4: solution
 
@@ -78,15 +90,15 @@ Then move to how it works.
 - 01
 - Plan
 - Copernicus Sentinel
-- identify points of interest with sufficient accuracy
+- Pinpoints focus areas and maps the route there
 - 02
 - Fly
-- Galileo HAS
-- The drone flies the stretch, positioned to decimetres, no base station
+- Autonomous drone
+- Flies the mapped route to the site on its own
 - 03
 - Report
-- AI change detection
-- Detects, recognises and processes data on-board
+- AI detection
+- Flags only what’s new since the last flight
 - 04
 - You decide
 - The operator
@@ -99,7 +111,7 @@ Then move to how it works.
 ### Speaker notes
 
 About 40 seconds.
-“So we built the in-between. Plan: Copernicus Sentinel shows where the ground near a line has changed, so we know where to look. Fly: a drone flies that stretch, positioned by Galileo to within decimetres, even in a forest with no mobile coverage. Report: our AI change detection compares it with the last flight and flags only what’s new: a structure, a dig site, stored goods under the wires. The operator gets a map of findings, each with a close-up, and decides where to send a crew. We don’t send pictures. We send findings.”
+“So we built the in-between. Plan: Copernicus Sentinel pinpoints where the ground near a line has changed and maps the route there. Fly: an autonomous drone flies that route on its own. Report: our AI change detection compares it with the last flight and flags only what’s new: a structure, a dig site, stored goods under the wires. The operator gets a map of findings, each with a close-up, and decides where to send a crew. We don’t send pictures. We send findings.”
 
 Status: Sentinel scan is real (705 km), Fly is simulated in the console, Report tested on synthetic objects; pictures of the real process come after tonight’s demo.
 
@@ -136,33 +148,50 @@ Footage still: Real once today’s flight is processed. Border monitoring kept a
 ### On the slide
 
 - THE BUSINESS
-- Findings for €30 a km a year.
+- Covering 100 km of line
+- COST
+- TIME
+- Satellite image
+- €2,800
+- 1–3 weeks
+- waiting for a clear sky
+- Helicopter
+- €2,300
+- 1.5 hours
+- 60–80 km/h, flight only
+- On foot
+- €1,500
+- 3 working days
+- 2 people at 4 km/h
+- ALAN
+- €355
+- 1 h 40 min
+- one drone, or 10 min with ten
+- Draft · published prices and wages; speeds are our estimates
+- 1 km a minute
+- The drone flies at 60 km/h. A crew on foot covers about 4 km an hour.
+- 50,000 km a year
+- from one fleet of 10 drones, 25 minutes a day each, 200 flight days a year
 - €3.3bn a year
 - Europe’s market for line inspection and maintenance, plus pipelines
-- €0.40 a km
-- what it costs us to fly
-- Half of Fingrid
-- covers our running costs of about €0.2–0.26M a year, team of 3–4 included
-- Recurring revenue, € million
-- 0.04
-- 0.19
-- 1.2
-- 1.9
-- 3.5
-- 2027
-- 2028
-- 2029 break-even
-- 2030
-- 2031
-- Draft model · profitable from 2029, losses peak at about €0.23M
 
 ### Speaker notes
 
 About 35 seconds.
-“Fingrid pays 30 euros per kilometre of line per year. It costs us 40 cents a kilometre to fly. Our running costs, team included, are about a quarter of a million a year, so half of Fingrid’s grid already covers them. And Fingrid is only the first case: inspection and maintenance of lines and pipelines in Europe is a 3.3-billion-euro market every year. We break even in 2029.”
+“Take 100 kilometres of line. A satellite image of it costs about 2,800 euros, and you wait weeks for a clear sky. A helicopter flies it in an hour and a half, for about 2,300 euros of flight time alone. A crew on foot needs three working days and about 1,500 euros. We fly it in under two hours for 355 euros, or in ten minutes with ten drones. One fleet flies 50,000 kilometres a year, in a market worth 3.3 billion euros a year in Europe.”
 
-Price €30/km/yr agreed with the Fingrid mentor. €0.40/km = 10 drones + software, about €20k a year, excluding staff. Staff estimate €60k a person. Growth chart from the updated model (28 Nov): revenue 40/194/1,230/1,915/3,505 k€; EBITDA −160/−66/+810/+1,215/+2,395 k€; team 3/4/6/10/15 at €60k. We cover the hardware at the start; don’t dwell on it.
-Note: “Half of Fingrid”: 14,600 km × €30 = €0.44M; €0.2–0.26M ≈ 7,000–9,000 km.
+100 km comparison: helicopter 100 km ÷ 70 km/h ≈ 1.4 h × about €1,600 an hour ≈ €2,300, flight time only (no transit to the line, no mobilisation, no data processing); satellite 100 km² (a 1 km wide strip) × €28, cloud wait is typical for new tasking in Finland, not quoted; on foot 100 ÷ 4 km/h = 25 h ≈ 3 eight-hour days × 2 people × €30; ALAN 100 min × €3.55. Excludes transit and travel for all.
+
+Numbers (all Draft; USD at €0.87):
+- ALAN: €3.55 per flight minute = €213 an hour, 1 minute = 1 km at 60 km/h (docs/costs.md, H, 28 Nov 17:50: one fleet of 10 drones at full use, fixed €149k with 3 people at €30k, core team flies; €4.88 with hired operators). Per km of line this holds one way with a pickup; out and back doubles it.
+- 50,000 km a year = 10 drones × 25 min a day × 200 flight days (docs/costs.md), over three times Fingrid’s 14,600 km.
+- Helicopter cost per hour: €700–1,300 per flight hour for line work in Finland (Energiateollisuus / Reneco report "Lentorobotit sähköverkon tarkastuksissa", 2014; Fingrid was among those interviewed); about €900–1,600 in today's money (our inflation estimate). The same report puts Finnish utilities' helicopter spending at about €5–8M a year. Cross-check: Airbus H125 about $2,600 (≈ €2,250) per hour all-in at 200 hours a year (CRAFT estimate, US, 2026).
+- Helicopter speed: 60–80 km/h for periodic imaging in Finland (same 2014 report); Terna (Italy, 2024) flies infrared inspections at about 60 km/h and LiDAR at 80–90 km/h, and one helicopter covers about 240 km a day; HAI patrol guide (US): 20–70 knots (37–130 km/h), 20 knots or less for detailed patrol.
+- All-in per km (vendor claim, Canada 2026, unsourced): helicopter patrol $120–200/km including mobilisation and crew, i.e. about €10,000–17,000 for 100 km. If asked, our €2,300 is the low end: flight time only.
+- No published Fingrid helicopter price found. Fingrid dropped helicopter patrols in 2005 (Fingrid mentor, 28 Nov).
+- Satellite: Maxar/Vantor 30 cm new tasking $32.50/km² (archive $25.50); Airbus Pléiades Neo 30 cm $32.50 new; 50 cm from $12.50 (LandInfo price list, May 2024). Minimum order 25–100 km². One image, no analysis; Fingrid’s satellite pilot came to about €100/km a year.
+- On foot: power line technician in Finland, €3,879 a month (Statistics Finland via Duunitori, 2024); with about 25% employer costs over 160 hours ≈ €30 an hour. Two people at 4 km/h (Miska’s estimate for a close look) ≈ €15/km, labour only (no vehicle or travel).
+- Price to Fingrid: €30 per km of line a year (agreed with the Fingrid mentor).
 
 > Section: The team and the close.
 
@@ -172,13 +201,15 @@ Note: “Half of Fingrid”: 14,600 km × €30 = €0.44M; €0.2–0.26M ≈ 7
 
 - THE TEAM
 - The team behind the product.
-- [Photo]
+- [Image: Portrait of Matias]
 - Matias
-- Product lead · ex-supercell, forbes 30-under-30
+- Product lead · ex-Supercell, Forbes 30 Under 30
+- [Image: Portrait of Lauri]
 - Lauri
-- Tech lead · AI product engineering manager at Valuatum, AI engineer at Athlos
+- Tech lead · AI engineering lead at Valuatum · AI engineer at Athlos
+- [Image: Portrait of Miska]
 - Miska
-- Business lead · FDF's defence RDI, ex-NATO
+- Business lead · Finnish Defence Forces RDI, ex-NATO
 
 ### Speaker notes
 
