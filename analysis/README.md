@@ -135,6 +135,15 @@ Two passes at 100 m over an 800 m stretch of a 110 kV line in frosty forest, 13 
   - Sizes rest on a guessed ground resolution (0.039 m per pixel, from an assumed 73 degree lens): good to about 15 %.
   - No positions: the footage has no GPS. The console's three positions were placed by hand from a tower in the picture (`docs/api-contract.md`).
 
+### The 60 m pair, same settings (Real, Draft)
+
+Same site, passes at 13:40 and 13:54 at 60 m. Which is A and which is B is inferred from the times and the towel. Result: `results/drone/test-site-60m/`.
+
+- 2,486 raw changes in 215 of 228 frames, 155 objects, **32 on flat ground**. More false alarms than at 100 m (32 against 9): many sit where one pass's picture is blurred by motion, the rest are frost.
+- **Towel found** (9 frames). **One dark object found**, 0.5 x 0.4 m, 10 frames: the person or the backpack, H to say which. So one of those two is missed here as well.
+- **Naming works better with more pixels:** the model called the towel "a colorful red-pink patterned object, likely a tarp or blanket" (at 100 m: "identity unclear"). The dark object stayed "a small dark blob". An AI model's reading.
+- The picture centres were a median 6.4 m apart, at most 12.4 m.
+
 ### Self-test, all SYNTHETIC (`--selftest`)
 
 Frames of one public top-down drone clip stand in for two passes flown a little apart; seven flat-coloured objects (car, tarp, pallet, ladder, person-sized, green tarp, grey crate) are pasted into "pass B". 10 frame pairs per row, single frames compared, so without the tall check and without joining into objects. Re-run 28 Nov with the comparison as it is now.

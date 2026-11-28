@@ -123,7 +123,7 @@ Each person keeps their own list below current. **Before starting something new,
 | L10 | H's fixes from the real footage into `drone.py`, so the script itself finds the towel and the person | 19:00 | `done` 16:50: route-following match, 2560 px, nearby-colour test, tall check, as in H's `drone_x.py`; plus joining changes into objects across frames (new). Same boxes as H's run on the frame checked |
 | L11 | `drone.py` writes findings in the `MissionFinding.footage` shape, so the test-site findings come from a script, not by hand | after L10 | `todo` |
 | L12 | Proposal (*Open*): a footage finding's `sigmaM` is its own position uncertainty, not the simulated drone's 0.1 m (`docs/api-contract.md`, Open 1) | | `done`: H decided yes (28 Nov); the mission script writes half the `lineRangeM` span |
-| L13 | The 60 m pair of passes: is the backpack found there? | 19:00 | `doing` |
+| L13 | The 60 m pair of passes: is the backpack found there? | 19:00 | `done` 17:00 (*Real, Draft*): towel found, and one dark object 0.5 x 0.4 m seen in 10 frames, the person or the backpack (**H: which?**). 32 objects on flat ground against 9 at 100 m. The AI model names the towel at 60 m ("likely a tarp or blanket"), not at 100 m. `analysis/results/drone/test-site-60m/` |
 
 ### M
 

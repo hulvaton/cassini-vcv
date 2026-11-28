@@ -1,0 +1,4916 @@
+{
+ "status": "Real: the team's test flight of 28 Nov 2026, the 60 m pair (13:40 against 13:54). Draft, one site. Which pass is A and which is B is inferred from the times and the towel.",
+ "gsd": 0.023,
+ "gsdNote": "estimated from an assumed 73 degree lens",
+ "params": {
+  "matchW": 1280,
+  "workW": 2560,
+  "shiftPx": 40,
+  "minAreaPx": 60,
+  "tallGap": 2,
+  "flatShare": 0.3,
+  "minSeen": 3
+ },
+ "summary": {
+  "framesB": 228,
+  "framesMatched": 215,
+  "changes": 2486,
+  "objectsSeen3Plus": 155,
+  "objectsOnFlatGround": 32,
+  "passesApartAcrossMedianM": 6.4,
+  "passesApartAcrossMaxM": 12.4
+ },
+ "answerKey": {
+  "o102": "red towel",
+  "o93": "a dark object 0.5 x 0.4 m: the person or the backpack, H to say"
+ },
+ "describedBy": "eu.anthropic.claude-opus-5-5",
+ "describedNote": "`seen` is an AI model's reading of the cut-out, not checked by a person",
+ "objects": [
+  {
+   "id": "o1",
+   "framesSeen": 15,
+   "first": "s0000.jpg",
+   "last": "s0015.jpg",
+   "tallShare": 0.9,
+   "flat": false,
+   "sizeM": [
+    1.9,
+    1.6
+   ],
+   "strength": 38.6,
+   "best": "s0004-5",
+   "cutout": "s0004-5.jpg"
+  },
+  {
+   "id": "o2",
+   "framesSeen": 10,
+   "first": "s0000.jpg",
+   "last": "s0009.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.2,
+    1.2
+   ],
+   "strength": 43.7,
+   "best": "s0001-5",
+   "cutout": "s0001-5.jpg"
+  },
+  {
+   "id": "o3",
+   "framesSeen": 3,
+   "first": "s0000.jpg",
+   "last": "s0002.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.6
+   ],
+   "strength": 21.6,
+   "best": "s0001-6",
+   "cutout": "s0001-6.jpg"
+  },
+  {
+   "id": "o4",
+   "framesSeen": 5,
+   "first": "s0000.jpg",
+   "last": "s0005.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.5
+   ],
+   "strength": 22.7,
+   "best": "s0002-9",
+   "cutout": "s0002-9.jpg"
+  },
+  {
+   "id": "o5",
+   "framesSeen": 5,
+   "first": "s0000.jpg",
+   "last": "s0004.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    2.2,
+    1.6
+   ],
+   "strength": 38.7,
+   "best": "s0000-26",
+   "cutout": "s0000-26.jpg"
+  },
+  {
+   "id": "o6",
+   "framesSeen": 6,
+   "first": "s0002.jpg",
+   "last": "s0008.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.5,
+    0.9
+   ],
+   "strength": 34.6,
+   "best": "s0003-2",
+   "cutout": "s0003-2.jpg"
+  },
+  {
+   "id": "o7",
+   "framesSeen": 4,
+   "first": "s0005.jpg",
+   "last": "s0008.jpg",
+   "tallShare": 0.18,
+   "flat": true,
+   "sizeM": [
+    0.4,
+    0.4
+   ],
+   "strength": 16.9,
+   "best": "s0006-1",
+   "cutout": "s0006-1.jpg",
+   "seen": {
+    "kind": "vegetation change",
+    "note": "Dense pale branch mass on left is largely gone; right shows sparser branches over darker ground, suggesting thinning or clearing."
+   }
+  },
+  {
+   "id": "o8",
+   "framesSeen": 3,
+   "first": "s0005.jpg",
+   "last": "s0008.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.2,
+    0.5
+   ],
+   "strength": 29.2,
+   "best": "s0005-14",
+   "cutout": "s0005-14.jpg"
+  },
+  {
+   "id": "o9",
+   "framesSeen": 13,
+   "first": "s0007.jpg",
+   "last": "s0020.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.9,
+    0.9
+   ],
+   "strength": 37.7,
+   "best": "s0017-18",
+   "cutout": "s0017-18.jpg"
+  },
+  {
+   "id": "o10",
+   "framesSeen": 3,
+   "first": "s0007.jpg",
+   "last": "s0009.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.0,
+    1.5
+   ],
+   "strength": 27.7,
+   "best": "s0009-1",
+   "cutout": "s0009-1.jpg"
+  },
+  {
+   "id": "o11",
+   "framesSeen": 8,
+   "first": "s0009.jpg",
+   "last": "s0016.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.9,
+    1.1
+   ],
+   "strength": 26.7,
+   "best": "s0010-13",
+   "cutout": "s0010-13.jpg"
+  },
+  {
+   "id": "o12",
+   "framesSeen": 5,
+   "first": "s0010.jpg",
+   "last": "s0015.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.2,
+    0.7
+   ],
+   "strength": 21.6,
+   "best": "s0015-4",
+   "cutout": "s0015-4.jpg"
+  },
+  {
+   "id": "o13",
+   "framesSeen": 6,
+   "first": "s0010.jpg",
+   "last": "s0016.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.8
+   ],
+   "strength": 21.7,
+   "best": "s0016-3",
+   "cutout": "s0016-3.jpg"
+  },
+  {
+   "id": "o14",
+   "framesSeen": 5,
+   "first": "s0010.jpg",
+   "last": "s0015.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.5
+   ],
+   "strength": 19.7,
+   "best": "s0013-4",
+   "cutout": "s0013-4.jpg"
+  },
+  {
+   "id": "o15",
+   "framesSeen": 3,
+   "first": "s0010.jpg",
+   "last": "s0012.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.1,
+    0.8
+   ],
+   "strength": 24.4,
+   "best": "s0011-4",
+   "cutout": "s0011-4.jpg"
+  },
+  {
+   "id": "o16",
+   "framesSeen": 6,
+   "first": "s0010.jpg",
+   "last": "s0015.jpg",
+   "tallShare": 0.92,
+   "flat": false,
+   "sizeM": [
+    0.9,
+    0.8
+   ],
+   "strength": 30.3,
+   "best": "s0010-9",
+   "cutout": "s0010-9.jpg"
+  },
+  {
+   "id": "o17",
+   "framesSeen": 3,
+   "first": "s0012.jpg",
+   "last": "s0014.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.6
+   ],
+   "strength": 34.3,
+   "best": "s0013-1",
+   "cutout": "s0013-1.jpg"
+  },
+  {
+   "id": "o18",
+   "framesSeen": 5,
+   "first": "s0012.jpg",
+   "last": "s0016.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.9,
+    0.9
+   ],
+   "strength": 23.0,
+   "best": "s0015-16",
+   "cutout": "s0015-16.jpg"
+  },
+  {
+   "id": "o19",
+   "framesSeen": 5,
+   "first": "s0013.jpg",
+   "last": "s0017.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.6
+   ],
+   "strength": 20.8,
+   "best": "s0013-10",
+   "cutout": "s0013-10.jpg"
+  },
+  {
+   "id": "o20",
+   "framesSeen": 3,
+   "first": "s0013.jpg",
+   "last": "s0015.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.8
+   ],
+   "strength": 24.7,
+   "best": "s0013-18",
+   "cutout": "s0013-18.jpg"
+  },
+  {
+   "id": "o21",
+   "framesSeen": 3,
+   "first": "s0013.jpg",
+   "last": "s0015.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.6
+   ],
+   "strength": 21.5,
+   "best": "s0014-24",
+   "cutout": "s0014-24.jpg"
+  },
+  {
+   "id": "o22",
+   "framesSeen": 4,
+   "first": "s0015.jpg",
+   "last": "s0018.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.2,
+    0.8
+   ],
+   "strength": 28.3,
+   "best": "s0016-1",
+   "cutout": "s0016-1.jpg"
+  },
+  {
+   "id": "o23",
+   "framesSeen": 4,
+   "first": "s0016.jpg",
+   "last": "s0019.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.1,
+    0.7
+   ],
+   "strength": 26.1,
+   "best": "s0019-11",
+   "cutout": "s0019-11.jpg"
+  },
+  {
+   "id": "o24",
+   "framesSeen": 3,
+   "first": "s0016.jpg",
+   "last": "s0018.jpg",
+   "tallShare": 0.95,
+   "flat": false,
+   "sizeM": [
+    1.8,
+    2.4
+   ],
+   "strength": 30.5,
+   "best": "s0018-12",
+   "cutout": "s0018-12.jpg"
+  },
+  {
+   "id": "o25",
+   "framesSeen": 3,
+   "first": "s0018.jpg",
+   "last": "s0020.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.4,
+    0.7
+   ],
+   "strength": 23.4,
+   "best": "s0020-12",
+   "cutout": "s0020-12.jpg"
+  },
+  {
+   "id": "o26",
+   "framesSeen": 12,
+   "first": "s0019.jpg",
+   "last": "s0030.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.9
+   ],
+   "strength": 41.7,
+   "best": "s0021-2",
+   "cutout": "s0021-2.jpg"
+  },
+  {
+   "id": "o27",
+   "framesSeen": 3,
+   "first": "s0021.jpg",
+   "last": "s0023.jpg",
+   "tallShare": 0.18,
+   "flat": true,
+   "sizeM": [
+    0.3,
+    0.5
+   ],
+   "strength": 18.2,
+   "best": "s0023-10",
+   "cutout": "s0023-10.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Both crops show similar dark textured ground with pale streaks; no distinct new object is identifiable."
+   }
+  },
+  {
+   "id": "o28",
+   "framesSeen": 5,
+   "first": "s0022.jpg",
+   "last": "s0026.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.9
+   ],
+   "strength": 24.8,
+   "best": "s0024-3",
+   "cutout": "s0024-3.jpg"
+  },
+  {
+   "id": "o29",
+   "framesSeen": 3,
+   "first": "s0024.jpg",
+   "last": "s0026.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.3,
+    0.6
+   ],
+   "strength": 19.7,
+   "best": "s0026-17",
+   "cutout": "s0026-17.jpg"
+  },
+  {
+   "id": "o30",
+   "framesSeen": 3,
+   "first": "s0025.jpg",
+   "last": "s0027.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.4,
+    0.3
+   ],
+   "strength": 17.1,
+   "best": "s0025-1",
+   "cutout": "s0025-1.jpg"
+  },
+  {
+   "id": "o31",
+   "framesSeen": 12,
+   "first": "s0031.jpg",
+   "last": "s0042.jpg",
+   "tallShare": 0.08,
+   "flat": true,
+   "sizeM": [
+    0.8,
+    0.9
+   ],
+   "strength": 37.7,
+   "best": "s0037-24",
+   "cutout": "s0037-24.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows bright white patches, possibly snow or frost, but blur and resolution prevent confident identification."
+   }
+  },
+  {
+   "id": "o32",
+   "framesSeen": 5,
+   "first": "s0033.jpg",
+   "last": "s0037.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.8,
+    0.3
+   ],
+   "strength": 27.2,
+   "best": "s0034-5",
+   "cutout": "s0034-5.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows brighter, mottled light patches over vegetation; too blurry to tell whether it is lighting, debris or vegetation change."
+   }
+  },
+  {
+   "id": "o33",
+   "framesSeen": 3,
+   "first": "s0034.jpg",
+   "last": "s0037.jpg",
+   "tallShare": 0.29,
+   "flat": true,
+   "sizeM": [
+    0.7,
+    0.6
+   ],
+   "strength": 36.7,
+   "best": "s0034-1",
+   "cutout": "s0034-1.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows bright pale patches on dark ground, possibly snow, debris or sunlight; too blurry to identify."
+   }
+  },
+  {
+   "id": "o34",
+   "framesSeen": 4,
+   "first": "s0034.jpg",
+   "last": "s0037.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.4,
+    0.4
+   ],
+   "strength": 29.1,
+   "best": "s0034-6",
+   "cutout": "s0034-6.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows brighter white speckles on browner ground, possibly snow or debris; too blurry to identify."
+   }
+  },
+  {
+   "id": "o35",
+   "framesSeen": 4,
+   "first": "s0035.jpg",
+   "last": "s0038.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    1.0
+   ],
+   "strength": 35.8,
+   "best": "s0035-1",
+   "cutout": "s0035-1.jpg"
+  },
+  {
+   "id": "o36",
+   "framesSeen": 11,
+   "first": "s0035.jpg",
+   "last": "s0045.jpg",
+   "tallShare": 0.22,
+   "flat": true,
+   "sizeM": [
+    0.5,
+    0.6
+   ],
+   "strength": 28.9,
+   "best": "s0044-13",
+   "cutout": "s0044-13.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Both crops show similar blurry vegetation and a brown strip; right is sharper, no clear new object visible."
+   }
+  },
+  {
+   "id": "o37",
+   "framesSeen": 16,
+   "first": "s0036.jpg",
+   "last": "s0051.jpg",
+   "tallShare": 0.97,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.6
+   ],
+   "strength": 35.0,
+   "best": "s0047-14",
+   "cutout": "s0047-14.jpg"
+  },
+  {
+   "id": "o38",
+   "framesSeen": 4,
+   "first": "s0036.jpg",
+   "last": "s0039.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.8,
+    1.3
+   ],
+   "strength": 34.3,
+   "best": "s0038-17",
+   "cutout": "s0038-17.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows more white speckles and a thin diagonal line, but blur prevents identifying any object."
+   }
+  },
+  {
+   "id": "o39",
+   "framesSeen": 14,
+   "first": "s0039.jpg",
+   "last": "s0052.jpg",
+   "tallShare": 0.63,
+   "flat": false,
+   "sizeM": [
+    1.1,
+    0.9
+   ],
+   "strength": 27.5,
+   "best": "s0040-4",
+   "cutout": "s0040-4.jpg"
+  },
+  {
+   "id": "o40",
+   "framesSeen": 3,
+   "first": "s0039.jpg",
+   "last": "s0041.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.5,
+    0.8
+   ],
+   "strength": 27.8,
+   "best": "s0041-9",
+   "cutout": "s0041-9.jpg"
+  },
+  {
+   "id": "o41",
+   "framesSeen": 4,
+   "first": "s0039.jpg",
+   "last": "s0042.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.3,
+    0.3
+   ],
+   "strength": 32.9,
+   "best": "s0039-16",
+   "cutout": "s0039-16.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Both crops are blurry with mottled light patches; no distinct new object is identifiable beyond texture and lighting differences."
+   }
+  },
+  {
+   "id": "o42",
+   "framesSeen": 14,
+   "first": "s0040.jpg",
+   "last": "s0053.jpg",
+   "tallShare": 0.99,
+   "flat": false,
+   "sizeM": [
+    1.6,
+    1.8
+   ],
+   "strength": 28.8,
+   "best": "s0040-1",
+   "cutout": "s0040-1.jpg"
+  },
+  {
+   "id": "o43",
+   "framesSeen": 6,
+   "first": "s0040.jpg",
+   "last": "s0045.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.6,
+    0.5
+   ],
+   "strength": 26.3,
+   "best": "s0040-19",
+   "cutout": "s0040-19.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows scattered pale patches on dark ground; too blurry to identify what they are."
+   }
+  },
+  {
+   "id": "o44",
+   "framesSeen": 3,
+   "first": "s0041.jpg",
+   "last": "s0043.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.7
+   ],
+   "strength": 23.2,
+   "best": "s0043-5",
+   "cutout": "s0043-5.jpg"
+  },
+  {
+   "id": "o45",
+   "framesSeen": 12,
+   "first": "s0043.jpg",
+   "last": "s0054.jpg",
+   "tallShare": 0.86,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    1.1
+   ],
+   "strength": 26.4,
+   "best": "s0054-8",
+   "cutout": "s0054-8.jpg"
+  },
+  {
+   "id": "o46",
+   "framesSeen": 3,
+   "first": "s0043.jpg",
+   "last": "s0045.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.6,
+    0.8
+   ],
+   "strength": 17.3,
+   "best": "s0044-10",
+   "cutout": "s0044-10.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Both crops show tree canopy; the left is motion-blurred, so no specific new object can be identified."
+   }
+  },
+  {
+   "id": "o47",
+   "framesSeen": 3,
+   "first": "s0043.jpg",
+   "last": "s0045.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.7,
+    1.1
+   ],
+   "strength": 29.0,
+   "best": "s0044-16",
+   "cutout": "s0044-16.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Left crop is too blurred to compare; right shows mottled vegetation and dark ground with no identifiable new object."
+   }
+  },
+  {
+   "id": "o48",
+   "framesSeen": 16,
+   "first": "s0044.jpg",
+   "last": "s0059.jpg",
+   "tallShare": 0.98,
+   "flat": false,
+   "sizeM": [
+    1.7,
+    1.6
+   ],
+   "strength": 47.7,
+   "best": "s0044-1",
+   "cutout": "s0044-1.jpg"
+  },
+  {
+   "id": "o49",
+   "framesSeen": 10,
+   "first": "s0044.jpg",
+   "last": "s0053.jpg",
+   "tallShare": 0.97,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.7
+   ],
+   "strength": 19.3,
+   "best": "s0048-5",
+   "cutout": "s0048-5.jpg"
+  },
+  {
+   "id": "o50",
+   "framesSeen": 3,
+   "first": "s0044.jpg",
+   "last": "s0046.jpg",
+   "tallShare": 0.22,
+   "flat": true,
+   "sizeM": [
+    0.5,
+    0.4
+   ],
+   "strength": 25.5,
+   "best": "s0045-14",
+   "cutout": "s0045-14.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows more pale patches among dark vegetation, but resolution is too low to identify them."
+   }
+  },
+  {
+   "id": "o51",
+   "framesSeen": 10,
+   "first": "s0045.jpg",
+   "last": "s0054.jpg",
+   "tallShare": 0.28,
+   "flat": true,
+   "sizeM": [
+    0.6,
+    0.9
+   ],
+   "strength": 21.1,
+   "best": "s0048-11",
+   "cutout": "s0048-11.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Both crops show only vegetation texture; the left is motion-blurred, so no distinct new object is identifiable."
+   }
+  },
+  {
+   "id": "o52",
+   "framesSeen": 6,
+   "first": "s0046.jpg",
+   "last": "s0052.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.7,
+    0.3
+   ],
+   "strength": 25.4,
+   "best": "s0052-9",
+   "cutout": "s0052-9.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows darker curving bands through vegetation-like texture; too blurry to tell whether shadow, track, or vegetation."
+   }
+  },
+  {
+   "id": "o53",
+   "framesSeen": 6,
+   "first": "s0046.jpg",
+   "last": "s0051.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.3,
+    0.4
+   ],
+   "strength": 34.4,
+   "best": "s0047-11",
+   "cutout": "s0047-11.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop is sharper, showing a brown strip and pale patches; left is too blurred to confirm real change."
+   }
+  },
+  {
+   "id": "o54",
+   "framesSeen": 6,
+   "first": "s0047.jpg",
+   "last": "s0052.jpg",
+   "tallShare": 0.5,
+   "flat": false,
+   "sizeM": [
+    0.4,
+    0.4
+   ],
+   "strength": 25.7,
+   "best": "s0051-7",
+   "cutout": "s0051-7.jpg"
+  },
+  {
+   "id": "o55",
+   "framesSeen": 3,
+   "first": "s0047.jpg",
+   "last": "s0049.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.6,
+    0.3
+   ],
+   "strength": 28.3,
+   "best": "s0049-6",
+   "cutout": "s0049-6.jpg",
+   "seen": {
+    "kind": "stored material",
+    "note": "A tangled pile of long thin poles, rods or branches now covers the ground; left image is blurrier."
+   }
+  },
+  {
+   "id": "o56",
+   "framesSeen": 4,
+   "first": "s0051.jpg",
+   "last": "s0054.jpg",
+   "tallShare": 0.98,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.9
+   ],
+   "strength": 24.6,
+   "best": "s0051-1",
+   "cutout": "s0051-1.jpg"
+  },
+  {
+   "id": "o57",
+   "framesSeen": 3,
+   "first": "s0055.jpg",
+   "last": "s0058.jpg",
+   "tallShare": 0.76,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.6
+   ],
+   "strength": 25.0,
+   "best": "s0056-4",
+   "cutout": "s0056-4.jpg"
+  },
+  {
+   "id": "o58",
+   "framesSeen": 3,
+   "first": "s0057.jpg",
+   "last": "s0059.jpg",
+   "tallShare": 0.9,
+   "flat": false,
+   "sizeM": [
+    0.9,
+    0.8
+   ],
+   "strength": 30.7,
+   "best": "s0058-7",
+   "cutout": "s0058-7.jpg"
+  },
+  {
+   "id": "o59",
+   "framesSeen": 4,
+   "first": "s0058.jpg",
+   "last": "s0061.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.8
+   ],
+   "strength": 32.4,
+   "best": "s0060-6",
+   "cutout": "s0060-6.jpg"
+  },
+  {
+   "id": "o60",
+   "framesSeen": 4,
+   "first": "s0059.jpg",
+   "last": "s0063.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.4,
+    1.7
+   ],
+   "strength": 32.2,
+   "best": "s0063-6",
+   "cutout": "s0063-6.jpg"
+  },
+  {
+   "id": "o61",
+   "framesSeen": 5,
+   "first": "s0059.jpg",
+   "last": "s0063.jpg",
+   "tallShare": 0.89,
+   "flat": false,
+   "sizeM": [
+    0.5,
+    0.6
+   ],
+   "strength": 27.6,
+   "best": "s0062-13",
+   "cutout": "s0062-13.jpg"
+  },
+  {
+   "id": "o62",
+   "framesSeen": 4,
+   "first": "s0060.jpg",
+   "last": "s0063.jpg",
+   "tallShare": 0.86,
+   "flat": false,
+   "sizeM": [
+    2.3,
+    1.5
+   ],
+   "strength": 46.5,
+   "best": "s0060-1",
+   "cutout": "s0060-1.jpg"
+  },
+  {
+   "id": "o63",
+   "framesSeen": 7,
+   "first": "s0061.jpg",
+   "last": "s0067.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    1.1
+   ],
+   "strength": 32.5,
+   "best": "s0065-4",
+   "cutout": "s0065-4.jpg"
+  },
+  {
+   "id": "o64",
+   "framesSeen": 3,
+   "first": "s0062.jpg",
+   "last": "s0065.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.0,
+    0.7
+   ],
+   "strength": 33.4,
+   "best": "s0065-3",
+   "cutout": "s0065-3.jpg"
+  },
+  {
+   "id": "o65",
+   "framesSeen": 3,
+   "first": "s0062.jpg",
+   "last": "s0065.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.4,
+    0.4
+   ],
+   "strength": 18.3,
+   "best": "s0062-12",
+   "cutout": "s0062-12.jpg",
+   "seen": {
+    "kind": "light or shadow only",
+    "note": "Right crop shows the same grassy texture; the dark band at left bottom is absent, likely shadow or shift."
+   }
+  },
+  {
+   "id": "o66",
+   "framesSeen": 3,
+   "first": "s0063.jpg",
+   "last": "s0065.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.5
+   ],
+   "strength": 23.7,
+   "best": "s0064-10",
+   "cutout": "s0064-10.jpg"
+  },
+  {
+   "id": "o67",
+   "framesSeen": 6,
+   "first": "s0066.jpg",
+   "last": "s0071.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.4,
+    1.2
+   ],
+   "strength": 31.3,
+   "best": "s0066-7",
+   "cutout": "s0066-7.jpg"
+  },
+  {
+   "id": "o68",
+   "framesSeen": 5,
+   "first": "s0067.jpg",
+   "last": "s0071.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.9,
+    0.5
+   ],
+   "strength": 24.6,
+   "best": "s0068-17",
+   "cutout": "s0068-17.jpg"
+  },
+  {
+   "id": "o69",
+   "framesSeen": 3,
+   "first": "s0069.jpg",
+   "last": "s0071.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.0,
+    1.1
+   ],
+   "strength": 18.1,
+   "best": "s0069-5",
+   "cutout": "s0069-5.jpg"
+  },
+  {
+   "id": "o70",
+   "framesSeen": 4,
+   "first": "s0070.jpg",
+   "last": "s0073.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.3,
+    1.4
+   ],
+   "strength": 30.5,
+   "best": "s0072-3",
+   "cutout": "s0072-3.jpg"
+  },
+  {
+   "id": "o71",
+   "framesSeen": 5,
+   "first": "s0070.jpg",
+   "last": "s0074.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.6,
+    1.2
+   ],
+   "strength": 22.7,
+   "best": "s0071-11",
+   "cutout": "s0071-11.jpg"
+  },
+  {
+   "id": "o72",
+   "framesSeen": 3,
+   "first": "s0073.jpg",
+   "last": "s0076.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.9,
+    0.4
+   ],
+   "strength": 17.7,
+   "best": "s0075-2",
+   "cutout": "s0075-2.jpg"
+  },
+  {
+   "id": "o73",
+   "framesSeen": 4,
+   "first": "s0073.jpg",
+   "last": "s0078.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.6
+   ],
+   "strength": 26.4,
+   "best": "s0074-5",
+   "cutout": "s0074-5.jpg"
+  },
+  {
+   "id": "o74",
+   "framesSeen": 3,
+   "first": "s0075.jpg",
+   "last": "s0079.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.6
+   ],
+   "strength": 25.0,
+   "best": "s0079-2",
+   "cutout": "s0079-2.jpg"
+  },
+  {
+   "id": "o75",
+   "framesSeen": 3,
+   "first": "s0080.jpg",
+   "last": "s0083.jpg",
+   "tallShare": 0.89,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.4
+   ],
+   "strength": 18.8,
+   "best": "s0082-2",
+   "cutout": "s0082-2.jpg"
+  },
+  {
+   "id": "o76",
+   "framesSeen": 4,
+   "first": "s0082.jpg",
+   "last": "s0085.jpg",
+   "tallShare": 0.07,
+   "flat": true,
+   "sizeM": [
+    0.7,
+    0.4
+   ],
+   "strength": 23.0,
+   "best": "s0084-1",
+   "cutout": "s0084-1.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop is sharper with more light patches among dark branches; possibly snow or light, but unclear."
+   }
+  },
+  {
+   "id": "o77",
+   "framesSeen": 4,
+   "first": "s0082.jpg",
+   "last": "s0086.jpg",
+   "tallShare": 0.46,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.5
+   ],
+   "strength": 23.9,
+   "best": "s0086-12",
+   "cutout": "s0086-12.jpg"
+  },
+  {
+   "id": "o78",
+   "framesSeen": 4,
+   "first": "s0086.jpg",
+   "last": "s0089.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.9,
+    1.1
+   ],
+   "strength": 35.0,
+   "best": "s0087-1",
+   "cutout": "s0087-1.jpg"
+  },
+  {
+   "id": "o79",
+   "framesSeen": 6,
+   "first": "s0086.jpg",
+   "last": "s0092.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.9
+   ],
+   "strength": 23.8,
+   "best": "s0086-3",
+   "cutout": "s0086-3.jpg"
+  },
+  {
+   "id": "o80",
+   "framesSeen": 10,
+   "first": "s0086.jpg",
+   "last": "s0095.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.5,
+    0.9
+   ],
+   "strength": 24.6,
+   "best": "s0089-12",
+   "cutout": "s0089-12.jpg"
+  },
+  {
+   "id": "o81",
+   "framesSeen": 7,
+   "first": "s0087.jpg",
+   "last": "s0093.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.5,
+    0.8
+   ],
+   "strength": 28.7,
+   "best": "s0090-13",
+   "cutout": "s0090-13.jpg"
+  },
+  {
+   "id": "o82",
+   "framesSeen": 5,
+   "first": "s0088.jpg",
+   "last": "s0092.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.0,
+    0.8
+   ],
+   "strength": 33.7,
+   "best": "s0091-16",
+   "cutout": "s0091-16.jpg"
+  },
+  {
+   "id": "o83",
+   "framesSeen": 3,
+   "first": "s0089.jpg",
+   "last": "s0091.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.3,
+    0.6
+   ],
+   "strength": 17.3,
+   "best": "s0091-1",
+   "cutout": "s0091-1.jpg"
+  },
+  {
+   "id": "o84",
+   "framesSeen": 3,
+   "first": "s0091.jpg",
+   "last": "s0093.jpg",
+   "tallShare": 0.97,
+   "flat": false,
+   "sizeM": [
+    1.1,
+    0.7
+   ],
+   "strength": 21.5,
+   "best": "s0093-1",
+   "cutout": "s0093-1.jpg"
+  },
+  {
+   "id": "o85",
+   "framesSeen": 6,
+   "first": "s0091.jpg",
+   "last": "s0096.jpg",
+   "tallShare": 0.95,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    1.0
+   ],
+   "strength": 27.8,
+   "best": "s0094-3",
+   "cutout": "s0094-3.jpg"
+  },
+  {
+   "id": "o86",
+   "framesSeen": 3,
+   "first": "s0095.jpg",
+   "last": "s0098.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.3
+   ],
+   "strength": 24.1,
+   "best": "s0096-11",
+   "cutout": "s0096-11.jpg"
+  },
+  {
+   "id": "o87",
+   "framesSeen": 4,
+   "first": "s0097.jpg",
+   "last": "s0100.jpg",
+   "tallShare": 0.94,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.9
+   ],
+   "strength": 24.0,
+   "best": "s0100-8",
+   "cutout": "s0100-8.jpg"
+  },
+  {
+   "id": "o88",
+   "framesSeen": 3,
+   "first": "s0097.jpg",
+   "last": "s0099.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.6
+   ],
+   "strength": 20.6,
+   "best": "s0097-6",
+   "cutout": "s0097-6.jpg"
+  },
+  {
+   "id": "o89",
+   "framesSeen": 3,
+   "first": "s0102.jpg",
+   "last": "s0104.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.1,
+    0.7
+   ],
+   "strength": 20.9,
+   "best": "s0103-1",
+   "cutout": "s0103-1.jpg"
+  },
+  {
+   "id": "o90",
+   "framesSeen": 3,
+   "first": "s0102.jpg",
+   "last": "s0104.jpg",
+   "tallShare": 0.01,
+   "flat": true,
+   "sizeM": [
+    1.4,
+    1.5
+   ],
+   "strength": 25.6,
+   "best": "s0104-10",
+   "cutout": "s0104-10.jpg",
+   "seen": {
+    "kind": "vegetation change",
+    "note": "Pale grassy cover on the left is replaced by darker, denser leafy shrub growth with scattered light leaves."
+   }
+  },
+  {
+   "id": "o91",
+   "framesSeen": 3,
+   "first": "s0103.jpg",
+   "last": "s0105.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.4
+   ],
+   "strength": 26.4,
+   "best": "s0104-6",
+   "cutout": "s0104-6.jpg"
+  },
+  {
+   "id": "o92",
+   "framesSeen": 3,
+   "first": "s0105.jpg",
+   "last": "s0107.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.7
+   ],
+   "strength": 34.8,
+   "best": "s0105-2",
+   "cutout": "s0105-2.jpg"
+  },
+  {
+   "id": "o93",
+   "framesSeen": 10,
+   "first": "s0108.jpg",
+   "last": "s0117.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.5,
+    0.4
+   ],
+   "strength": 28.3,
+   "best": "s0117-12",
+   "cutout": "s0117-12.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "A small dark blob appears in the right crop; too blurry and small to identify reliably."
+   }
+  },
+  {
+   "id": "o94",
+   "framesSeen": 3,
+   "first": "s0108.jpg",
+   "last": "s0110.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    1.0
+   ],
+   "strength": 28.8,
+   "best": "s0108-2",
+   "cutout": "s0108-2.jpg"
+  },
+  {
+   "id": "o95",
+   "framesSeen": 4,
+   "first": "s0108.jpg",
+   "last": "s0112.jpg",
+   "tallShare": 0.97,
+   "flat": false,
+   "sizeM": [
+    1.8,
+    1.8
+   ],
+   "strength": 23.9,
+   "best": "s0109-5",
+   "cutout": "s0109-5.jpg"
+  },
+  {
+   "id": "o96",
+   "framesSeen": 3,
+   "first": "s0112.jpg",
+   "last": "s0114.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.9,
+    0.7
+   ],
+   "strength": 19.7,
+   "best": "s0114-9",
+   "cutout": "s0114-9.jpg"
+  },
+  {
+   "id": "o97",
+   "framesSeen": 3,
+   "first": "s0113.jpg",
+   "last": "s0115.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.5,
+    0.7
+   ],
+   "strength": 28.1,
+   "best": "s0115-1",
+   "cutout": "s0115-1.jpg"
+  },
+  {
+   "id": "o98",
+   "framesSeen": 3,
+   "first": "s0113.jpg",
+   "last": "s0115.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.4,
+    0.9
+   ],
+   "strength": 32.9,
+   "best": "s0114-12",
+   "cutout": "s0114-12.jpg"
+  },
+  {
+   "id": "o99",
+   "framesSeen": 4,
+   "first": "s0115.jpg",
+   "last": "s0120.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.6
+   ],
+   "strength": 21.3,
+   "best": "s0120-6",
+   "cutout": "s0120-6.jpg"
+  },
+  {
+   "id": "o100",
+   "framesSeen": 4,
+   "first": "s0115.jpg",
+   "last": "s0119.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.4
+   ],
+   "strength": 30.0,
+   "best": "s0115-7",
+   "cutout": "s0115-7.jpg"
+  },
+  {
+   "id": "o101",
+   "framesSeen": 3,
+   "first": "s0115.jpg",
+   "last": "s0117.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.9,
+    0.8
+   ],
+   "strength": 37.2,
+   "best": "s0115-12",
+   "cutout": "s0115-12.jpg"
+  },
+  {
+   "id": "o102",
+   "framesSeen": 9,
+   "first": "s0118.jpg",
+   "last": "s0126.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    1.2,
+    0.9
+   ],
+   "strength": 33.4,
+   "best": "s0122-3",
+   "cutout": "s0122-3.jpg",
+   "seen": {
+    "kind": "stored material",
+    "note": "A colorful red-pink patterned object, likely a tarp or blanket, now lies on the bare patch."
+   }
+  },
+  {
+   "id": "o103",
+   "framesSeen": 3,
+   "first": "s0118.jpg",
+   "last": "s0120.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.5
+   ],
+   "strength": 19.5,
+   "best": "s0120-7",
+   "cutout": "s0120-7.jpg"
+  },
+  {
+   "id": "o104",
+   "framesSeen": 3,
+   "first": "s0125.jpg",
+   "last": "s0127.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.4,
+    0.4
+   ],
+   "strength": 22.3,
+   "best": "s0127-2",
+   "cutout": "s0127-2.jpg"
+  },
+  {
+   "id": "o105",
+   "framesSeen": 4,
+   "first": "s0131.jpg",
+   "last": "s0135.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.5
+   ],
+   "strength": 22.0,
+   "best": "s0135-6",
+   "cutout": "s0135-6.jpg"
+  },
+  {
+   "id": "o106",
+   "framesSeen": 6,
+   "first": "s0131.jpg",
+   "last": "s0137.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.5,
+    0.6
+   ],
+   "strength": 23.9,
+   "best": "s0133-9",
+   "cutout": "s0133-9.jpg"
+  },
+  {
+   "id": "o107",
+   "framesSeen": 6,
+   "first": "s0132.jpg",
+   "last": "s0137.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    1.0
+   ],
+   "strength": 27.8,
+   "best": "s0135-4",
+   "cutout": "s0135-4.jpg"
+  },
+  {
+   "id": "o108",
+   "framesSeen": 4,
+   "first": "s0136.jpg",
+   "last": "s0140.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.4
+   ],
+   "strength": 18.8,
+   "best": "s0138-2",
+   "cutout": "s0138-2.jpg"
+  },
+  {
+   "id": "o109",
+   "framesSeen": 4,
+   "first": "s0136.jpg",
+   "last": "s0140.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.5,
+    0.4
+   ],
+   "strength": 20.6,
+   "best": "s0138-4",
+   "cutout": "s0138-4.jpg"
+  },
+  {
+   "id": "o110",
+   "framesSeen": 5,
+   "first": "s0138.jpg",
+   "last": "s0142.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.6
+   ],
+   "strength": 22.6,
+   "best": "s0139-5",
+   "cutout": "s0139-5.jpg"
+  },
+  {
+   "id": "o111",
+   "framesSeen": 6,
+   "first": "s0143.jpg",
+   "last": "s0148.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.7,
+    1.3
+   ],
+   "strength": 43.0,
+   "best": "s0144-6",
+   "cutout": "s0144-6.jpg"
+  },
+  {
+   "id": "o112",
+   "framesSeen": 5,
+   "first": "s0144.jpg",
+   "last": "s0148.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.0,
+    1.8
+   ],
+   "strength": 25.2,
+   "best": "s0145-4",
+   "cutout": "s0145-4.jpg"
+  },
+  {
+   "id": "o113",
+   "framesSeen": 3,
+   "first": "s0144.jpg",
+   "last": "s0146.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.7
+   ],
+   "strength": 19.4,
+   "best": "s0145-9",
+   "cutout": "s0145-9.jpg"
+  },
+  {
+   "id": "o114",
+   "framesSeen": 3,
+   "first": "s0145.jpg",
+   "last": "s0147.jpg",
+   "tallShare": 0.38,
+   "flat": false,
+   "sizeM": [
+    0.4,
+    0.6
+   ],
+   "strength": 14.7,
+   "best": "s0146-3",
+   "cutout": "s0146-3.jpg"
+  },
+  {
+   "id": "o115",
+   "framesSeen": 3,
+   "first": "s0148.jpg",
+   "last": "s0151.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.4,
+    0.6
+   ],
+   "strength": 20.6,
+   "best": "s0150-12",
+   "cutout": "s0150-12.jpg"
+  },
+  {
+   "id": "o116",
+   "framesSeen": 3,
+   "first": "s0148.jpg",
+   "last": "s0150.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.2,
+    1.2
+   ],
+   "strength": 27.9,
+   "best": "s0148-3",
+   "cutout": "s0148-3.jpg"
+  },
+  {
+   "id": "o117",
+   "framesSeen": 12,
+   "first": "s0149.jpg",
+   "last": "s0160.jpg",
+   "tallShare": 0.98,
+   "flat": false,
+   "sizeM": [
+    1.2,
+    1.1
+   ],
+   "strength": 34.8,
+   "best": "s0158-14",
+   "cutout": "s0158-14.jpg"
+  },
+  {
+   "id": "o118",
+   "framesSeen": 10,
+   "first": "s0149.jpg",
+   "last": "s0158.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.7
+   ],
+   "strength": 26.2,
+   "best": "s0151-12",
+   "cutout": "s0151-12.jpg"
+  },
+  {
+   "id": "o119",
+   "framesSeen": 12,
+   "first": "s0150.jpg",
+   "last": "s0161.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.0,
+    0.9
+   ],
+   "strength": 31.7,
+   "best": "s0154-8",
+   "cutout": "s0154-8.jpg"
+  },
+  {
+   "id": "o120",
+   "framesSeen": 3,
+   "first": "s0152.jpg",
+   "last": "s0154.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.3
+   ],
+   "strength": 17.9,
+   "best": "s0154-14",
+   "cutout": "s0154-14.jpg"
+  },
+  {
+   "id": "o121",
+   "framesSeen": 5,
+   "first": "s0153.jpg",
+   "last": "s0157.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.6,
+    0.6
+   ],
+   "strength": 18.6,
+   "best": "s0153-2",
+   "cutout": "s0153-2.jpg",
+   "seen": {
+    "kind": "vegetation change",
+    "note": "Right crop shows sharper, denser bare branches and twigs, likely fallen limbs or brush differing from the left."
+   }
+  },
+  {
+   "id": "o122",
+   "framesSeen": 3,
+   "first": "s0154.jpg",
+   "last": "s0156.jpg",
+   "tallShare": 0.93,
+   "flat": false,
+   "sizeM": [
+    1.4,
+    1.4
+   ],
+   "strength": 18.8,
+   "best": "s0154-3",
+   "cutout": "s0154-3.jpg"
+  },
+  {
+   "id": "o123",
+   "framesSeen": 3,
+   "first": "s0156.jpg",
+   "last": "s0158.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.5
+   ],
+   "strength": 19.8,
+   "best": "s0158-6",
+   "cutout": "s0158-6.jpg"
+  },
+  {
+   "id": "o124",
+   "framesSeen": 3,
+   "first": "s0161.jpg",
+   "last": "s0163.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.4,
+    0.7
+   ],
+   "strength": 22.4,
+   "best": "s0162-5",
+   "cutout": "s0162-5.jpg"
+  },
+  {
+   "id": "o125",
+   "framesSeen": 4,
+   "first": "s0163.jpg",
+   "last": "s0166.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.7,
+    0.8
+   ],
+   "strength": 32.1,
+   "best": "s0165-4",
+   "cutout": "s0165-4.jpg",
+   "seen": {
+    "kind": "vegetation change",
+    "note": "Right crop shows pale branching tree limbs or fallen branches across the patch, absent from the left crop."
+   }
+  },
+  {
+   "id": "o126",
+   "framesSeen": 5,
+   "first": "s0164.jpg",
+   "last": "s0169.jpg",
+   "tallShare": 0.39,
+   "flat": false,
+   "sizeM": [
+    0.5,
+    0.7
+   ],
+   "strength": 20.0,
+   "best": "s0164-6",
+   "cutout": "s0164-6.jpg"
+  },
+  {
+   "id": "o127",
+   "framesSeen": 11,
+   "first": "s0167.jpg",
+   "last": "s0177.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    0.9
+   ],
+   "strength": 37.2,
+   "best": "s0169-16",
+   "cutout": "s0169-16.jpg"
+  },
+  {
+   "id": "o128",
+   "framesSeen": 3,
+   "first": "s0167.jpg",
+   "last": "s0169.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.0,
+    1.5
+   ],
+   "strength": 21.5,
+   "best": "s0169-17",
+   "cutout": "s0169-17.jpg"
+  },
+  {
+   "id": "o129",
+   "framesSeen": 3,
+   "first": "s0168.jpg",
+   "last": "s0171.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.4,
+    0.3
+   ],
+   "strength": 16.0,
+   "best": "s0171-21",
+   "cutout": "s0171-21.jpg",
+   "seen": {
+    "kind": "vegetation change",
+    "note": "Right crop shows bright, sharply defined branches or twigs where the left showed only dark, blurry foliage."
+   }
+  },
+  {
+   "id": "o130",
+   "framesSeen": 4,
+   "first": "s0169.jpg",
+   "last": "s0172.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.0,
+    0.6
+   ],
+   "strength": 28.3,
+   "best": "s0169-1",
+   "cutout": "s0169-1.jpg"
+  },
+  {
+   "id": "o131",
+   "framesSeen": 3,
+   "first": "s0169.jpg",
+   "last": "s0171.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.5,
+    0.7
+   ],
+   "strength": 15.2,
+   "best": "s0170-10",
+   "cutout": "s0170-10.jpg",
+   "seen": {
+    "kind": "light or shadow only",
+    "note": "Same pale rocky or bright patch appears in both, slightly shifted; no new object is visible."
+   }
+  },
+  {
+   "id": "o132",
+   "framesSeen": 8,
+   "first": "s0171.jpg",
+   "last": "s0178.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.9
+   ],
+   "strength": 33.0,
+   "best": "s0175-3",
+   "cutout": "s0175-3.jpg"
+  },
+  {
+   "id": "o133",
+   "framesSeen": 3,
+   "first": "s0175.jpg",
+   "last": "s0177.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.5,
+    0.6
+   ],
+   "strength": 21.4,
+   "best": "s0177-6",
+   "cutout": "s0177-6.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows a dark roughly circular patch with a small light object, too blurry to identify."
+   }
+  },
+  {
+   "id": "o134",
+   "framesSeen": 9,
+   "first": "s0176.jpg",
+   "last": "s0184.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.1,
+    1.5
+   ],
+   "strength": 29.2,
+   "best": "s0182-3",
+   "cutout": "s0182-3.jpg"
+  },
+  {
+   "id": "o135",
+   "framesSeen": 3,
+   "first": "s0177.jpg",
+   "last": "s0180.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.0,
+    1.2
+   ],
+   "strength": 24.9,
+   "best": "s0177-3",
+   "cutout": "s0177-3.jpg"
+  },
+  {
+   "id": "o136",
+   "framesSeen": 4,
+   "first": "s0181.jpg",
+   "last": "s0184.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.9,
+    0.8
+   ],
+   "strength": 25.7,
+   "best": "s0183-1",
+   "cutout": "s0183-1.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "A bright irregular patch and a pale diagonal linear object appear; too blurry to identify reliably."
+   }
+  },
+  {
+   "id": "o137",
+   "framesSeen": 4,
+   "first": "s0182.jpg",
+   "last": "s0185.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    1.1,
+    1.1
+   ],
+   "strength": 24.3,
+   "best": "s0184-2",
+   "cutout": "s0184-2.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows darker, higher-contrast mottled ground with pale patches; too blurry to identify any new object."
+   }
+  },
+  {
+   "id": "o138",
+   "framesSeen": 3,
+   "first": "s0186.jpg",
+   "last": "s0188.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    2.2,
+    1.4
+   ],
+   "strength": 30.7,
+   "best": "s0187-5",
+   "cutout": "s0187-5.jpg"
+  },
+  {
+   "id": "o139",
+   "framesSeen": 3,
+   "first": "s0187.jpg",
+   "last": "s0189.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.5,
+    0.5
+   ],
+   "strength": 32.5,
+   "best": "s0189-3",
+   "cutout": "s0189-3.jpg"
+  },
+  {
+   "id": "o140",
+   "framesSeen": 5,
+   "first": "s0187.jpg",
+   "last": "s0191.jpg",
+   "tallShare": 0.99,
+   "flat": false,
+   "sizeM": [
+    1.5,
+    1.5
+   ],
+   "strength": 43.9,
+   "best": "s0191-6",
+   "cutout": "s0191-6.jpg"
+  },
+  {
+   "id": "o141",
+   "framesSeen": 3,
+   "first": "s0190.jpg",
+   "last": "s0192.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.7
+   ],
+   "strength": 30.5,
+   "best": "s0191-2",
+   "cutout": "s0191-2.jpg"
+  },
+  {
+   "id": "o142",
+   "framesSeen": 3,
+   "first": "s0190.jpg",
+   "last": "s0193.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.3,
+    0.3
+   ],
+   "strength": 23.6,
+   "best": "s0191-5",
+   "cutout": "s0191-5.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Both blurry crops show similar branch-like textures; differences look like slight shift or sharpness, nothing clearly new."
+   }
+  },
+  {
+   "id": "o143",
+   "framesSeen": 3,
+   "first": "s0194.jpg",
+   "last": "s0197.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.3,
+    0.6
+   ],
+   "strength": 23.7,
+   "best": "s0197-11",
+   "cutout": "s0197-11.jpg"
+  },
+  {
+   "id": "o144",
+   "framesSeen": 11,
+   "first": "s0195.jpg",
+   "last": "s0205.jpg",
+   "tallShare": 0.89,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    1.0
+   ],
+   "strength": 31.2,
+   "best": "s0203-8",
+   "cutout": "s0203-8.jpg"
+  },
+  {
+   "id": "o145",
+   "framesSeen": 3,
+   "first": "s0195.jpg",
+   "last": "s0198.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.4,
+    0.4
+   ],
+   "strength": 24.3,
+   "best": "s0196-18",
+   "cutout": "s0196-18.jpg"
+  },
+  {
+   "id": "o146",
+   "framesSeen": 3,
+   "first": "s0196.jpg",
+   "last": "s0200.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.4
+   ],
+   "strength": 24.3,
+   "best": "s0200-2",
+   "cutout": "s0200-2.jpg"
+  },
+  {
+   "id": "o147",
+   "framesSeen": 4,
+   "first": "s0196.jpg",
+   "last": "s0199.jpg",
+   "tallShare": 0.88,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    0.6
+   ],
+   "strength": 23.1,
+   "best": "s0198-3",
+   "cutout": "s0198-3.jpg"
+  },
+  {
+   "id": "o148",
+   "framesSeen": 5,
+   "first": "s0196.jpg",
+   "last": "s0200.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.1,
+    1.2
+   ],
+   "strength": 24.7,
+   "best": "s0197-3",
+   "cutout": "s0197-3.jpg"
+  },
+  {
+   "id": "o149",
+   "framesSeen": 3,
+   "first": "s0196.jpg",
+   "last": "s0199.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.8,
+    1.1
+   ],
+   "strength": 26.6,
+   "best": "s0196-15",
+   "cutout": "s0196-15.jpg"
+  },
+  {
+   "id": "o150",
+   "framesSeen": 5,
+   "first": "s0196.jpg",
+   "last": "s0200.jpg",
+   "tallShare": 0.65,
+   "flat": false,
+   "sizeM": [
+    0.7,
+    1.1
+   ],
+   "strength": 25.7,
+   "best": "s0198-9",
+   "cutout": "s0198-9.jpg"
+  },
+  {
+   "id": "o151",
+   "framesSeen": 3,
+   "first": "s0201.jpg",
+   "last": "s0203.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    1.2,
+    0.8
+   ],
+   "strength": 28.4,
+   "best": "s0201-1",
+   "cutout": "s0201-1.jpg"
+  },
+  {
+   "id": "o152",
+   "framesSeen": 6,
+   "first": "s0201.jpg",
+   "last": "s0206.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    0.7,
+    0.7
+   ],
+   "strength": 33.1,
+   "best": "s0206-9",
+   "cutout": "s0206-9.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows mottled brown and white texture versus grey streaks left; too blurry to identify cause."
+   }
+  },
+  {
+   "id": "o153",
+   "framesSeen": 4,
+   "first": "s0202.jpg",
+   "last": "s0205.jpg",
+   "tallShare": 1.0,
+   "flat": false,
+   "sizeM": [
+    0.6,
+    0.8
+   ],
+   "strength": 28.0,
+   "best": "s0204-2",
+   "cutout": "s0204-2.jpg"
+  },
+  {
+   "id": "o154",
+   "framesSeen": 3,
+   "first": "s0204.jpg",
+   "last": "s0206.jpg",
+   "tallShare": 0.4,
+   "flat": false,
+   "sizeM": [
+    1.5,
+    1.8
+   ],
+   "strength": 27.8,
+   "best": "s0205-12",
+   "cutout": "s0205-12.jpg"
+  },
+  {
+   "id": "o155",
+   "framesSeen": 3,
+   "first": "s0209.jpg",
+   "last": "s0211.jpg",
+   "tallShare": 0.0,
+   "flat": true,
+   "sizeM": [
+    4.8,
+    3.3
+   ],
+   "strength": 41.2,
+   "best": "s0209-3",
+   "cutout": "s0209-3.jpg",
+   "seen": {
+    "kind": "cannot tell",
+    "note": "Right crop shows a bright, blurry pale patch over vegetation; too blurred to identify as object or lighting."
+   }
+  }
+ ],
+ "frames": [
+  {
+   "b": "s0000.jpg",
+   "a": "s0000.jpg",
+   "inliers": 919,
+   "changes": 27,
+   "threshold": 14.0,
+   "offsetM": [
+    -12.1,
+    -17.7
+   ]
+  },
+  {
+   "b": "s0001.jpg",
+   "a": "s0001.jpg",
+   "inliers": 924,
+   "changes": 28,
+   "threshold": 14.0,
+   "offsetM": [
+    -12.4,
+    -17.7
+   ]
+  },
+  {
+   "b": "s0002.jpg",
+   "a": "s0001.jpg",
+   "inliers": 1074,
+   "changes": 19,
+   "threshold": 14.0,
+   "offsetM": [
+    -11.4,
+    -16.3
+   ]
+  },
+  {
+   "b": "s0003.jpg",
+   "a": "s0001.jpg",
+   "inliers": 1259,
+   "changes": 17,
+   "threshold": 14.0,
+   "offsetM": [
+    -11.2,
+    -12.3
+   ]
+  },
+  {
+   "b": "s0004.jpg",
+   "a": "s0000.jpg",
+   "inliers": 1537,
+   "changes": 12,
+   "threshold": 14.0,
+   "offsetM": [
+    -10.5,
+    -6.6
+   ]
+  },
+  {
+   "b": "s0005.jpg",
+   "a": "s0002.jpg",
+   "inliers": 1601,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -9.1,
+    -5.0
+   ]
+  },
+  {
+   "b": "s0006.jpg",
+   "a": "s0000.jpg",
+   "inliers": 1829,
+   "changes": 8,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.1,
+    -0.0
+   ]
+  },
+  {
+   "b": "s0007.jpg",
+   "a": "s0002.jpg",
+   "inliers": 1791,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.9,
+    -2.0
+   ]
+  },
+  {
+   "b": "s0008.jpg",
+   "a": "s0002.jpg",
+   "inliers": 1825,
+   "changes": 13,
+   "threshold": 14.0,
+   "offsetM": [
+    -4.8,
+    -1.7
+   ]
+  },
+  {
+   "b": "s0009.jpg",
+   "a": "s0002.jpg",
+   "inliers": 1846,
+   "changes": 5,
+   "threshold": 14.0,
+   "offsetM": [
+    -3.6,
+    0.0
+   ]
+  },
+  {
+   "b": "s0010.jpg",
+   "a": "s0004.jpg",
+   "inliers": 1804,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.7,
+    -4.0
+   ]
+  },
+  {
+   "b": "s0011.jpg",
+   "a": "s0004.jpg",
+   "inliers": 1781,
+   "changes": 16,
+   "threshold": 14.0,
+   "offsetM": [
+    -2.6,
+    -3.3
+   ]
+  },
+  {
+   "b": "s0012.jpg",
+   "a": "s0004.jpg",
+   "inliers": 1783,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -1.6,
+    -2.0
+   ]
+  },
+  {
+   "b": "s0013.jpg",
+   "a": "s0004.jpg",
+   "inliers": 1714,
+   "changes": 21,
+   "threshold": 14.0,
+   "offsetM": [
+    -2.2,
+    -0.9
+   ]
+  },
+  {
+   "b": "s0014.jpg",
+   "a": "s0004.jpg",
+   "inliers": 1662,
+   "changes": 25,
+   "threshold": 14.0,
+   "offsetM": [
+    -2.2,
+    -0.0
+   ]
+  },
+  {
+   "b": "s0015.jpg",
+   "a": "s0004.jpg",
+   "inliers": 1762,
+   "changes": 26,
+   "threshold": 14.0,
+   "offsetM": [
+    -1.3,
+    1.8
+   ]
+  },
+  {
+   "b": "s0016.jpg",
+   "a": "s0005.jpg",
+   "inliers": 1826,
+   "changes": 24,
+   "threshold": 14.0,
+   "offsetM": [
+    -3.2,
+    0.3
+   ]
+  },
+  {
+   "b": "s0017.jpg",
+   "a": "s0005.jpg",
+   "inliers": 1792,
+   "changes": 22,
+   "threshold": 14.0,
+   "offsetM": [
+    -2.1,
+    3.3
+   ]
+  },
+  {
+   "b": "s0018.jpg",
+   "a": "s0006.jpg",
+   "inliers": 1768,
+   "changes": 21,
+   "threshold": 14.0,
+   "offsetM": [
+    -3.7,
+    2.0
+   ]
+  },
+  {
+   "b": "s0019.jpg",
+   "a": "s0007.jpg",
+   "inliers": 1785,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.0,
+    0.6
+   ]
+  },
+  {
+   "b": "s0020.jpg",
+   "a": "s0008.jpg",
+   "inliers": 1764,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    -0.8
+   ]
+  },
+  {
+   "b": "s0021.jpg",
+   "a": "s0009.jpg",
+   "inliers": 1778,
+   "changes": 8,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.4,
+    -2.0
+   ]
+  },
+  {
+   "b": "s0022.jpg",
+   "a": "s0009.jpg",
+   "inliers": 1803,
+   "changes": 9,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    0.7
+   ]
+  },
+  {
+   "b": "s0023.jpg",
+   "a": "s0009.jpg",
+   "inliers": 1775,
+   "changes": 10,
+   "threshold": 14.0,
+   "offsetM": [
+    -4.2,
+    3.4
+   ]
+  },
+  {
+   "b": "s0024.jpg",
+   "a": "s0010.jpg",
+   "inliers": 1735,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.3,
+    1.9
+   ]
+  },
+  {
+   "b": "s0025.jpg",
+   "a": "s0010.jpg",
+   "inliers": 1559,
+   "changes": 20,
+   "threshold": 14.0,
+   "offsetM": [
+    -3.9,
+    4.2
+   ]
+  },
+  {
+   "b": "s0026.jpg",
+   "a": "s0010.jpg",
+   "inliers": 1494,
+   "changes": 22,
+   "threshold": 14.0,
+   "offsetM": [
+    -2.8,
+    4.8
+   ]
+  },
+  {
+   "b": "s0027.jpg",
+   "a": "s0011.jpg",
+   "inliers": 1563,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -4.3,
+    2.3
+   ]
+  },
+  {
+   "b": "s0028.jpg",
+   "a": "s0012.jpg",
+   "inliers": 1705,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.5,
+    1.4
+   ]
+  },
+  {
+   "b": "s0029.jpg",
+   "a": "s0012.jpg",
+   "inliers": 1747,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -3.8,
+    5.0
+   ]
+  },
+  {
+   "b": "s0030.jpg",
+   "a": "s0013.jpg",
+   "inliers": 1770,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -4.6,
+    4.6
+   ]
+  },
+  {
+   "b": "s0031.jpg",
+   "a": "s0014.jpg",
+   "inliers": 1773,
+   "changes": 3,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.2,
+    3.9
+   ]
+  },
+  {
+   "b": "s0032.jpg",
+   "a": "s0015.jpg",
+   "inliers": 1810,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    3.2
+   ]
+  },
+  {
+   "b": "s0033.jpg",
+   "a": "s0016.jpg",
+   "inliers": 1720,
+   "changes": 8,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.4,
+    2.2
+   ]
+  },
+  {
+   "b": "s0034.jpg",
+   "a": "s0017.jpg",
+   "inliers": 1716,
+   "changes": 17,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.9,
+    1.0
+   ]
+  },
+  {
+   "b": "s0035.jpg",
+   "a": "s0017.jpg",
+   "inliers": 1694,
+   "changes": 17,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.2,
+    4.1
+   ]
+  },
+  {
+   "b": "s0036.jpg",
+   "a": "s0018.jpg",
+   "inliers": 1588,
+   "changes": 20,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.9,
+    2.6
+   ]
+  },
+  {
+   "b": "s0037.jpg",
+   "a": "s0018.jpg",
+   "inliers": 1505,
+   "changes": 25,
+   "threshold": 14.0,
+   "offsetM": [
+    -4.5,
+    5.0
+   ]
+  },
+  {
+   "b": "s0038.jpg",
+   "a": "s0019.jpg",
+   "inliers": 1495,
+   "changes": 25,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.3,
+    2.8
+   ]
+  },
+  {
+   "b": "s0039.jpg",
+   "a": "s0020.jpg",
+   "inliers": 1456,
+   "changes": 21,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    0.5
+   ]
+  },
+  {
+   "b": "s0040.jpg",
+   "a": "s0021.jpg",
+   "inliers": 1522,
+   "changes": 21,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.2,
+    -2.0
+   ]
+  },
+  {
+   "b": "s0041.jpg",
+   "a": "s0021.jpg",
+   "inliers": 1605,
+   "changes": 19,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.3,
+    0.0
+   ]
+  },
+  {
+   "b": "s0042.jpg",
+   "a": "s0021.jpg",
+   "inliers": 1553,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.5,
+    2.0
+   ]
+  },
+  {
+   "b": "s0043.jpg",
+   "a": "s0022.jpg",
+   "inliers": 1606,
+   "changes": 19,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.4,
+    -0.7
+   ]
+  },
+  {
+   "b": "s0044.jpg",
+   "a": "s0022.jpg",
+   "inliers": 1579,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.6,
+    0.9
+   ]
+  },
+  {
+   "b": "s0045.jpg",
+   "a": "s0022.jpg",
+   "inliers": 1596,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -4.9,
+    2.2
+   ]
+  },
+  {
+   "b": "s0046.jpg",
+   "a": "s0023.jpg",
+   "inliers": 1567,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.1,
+    -1.3
+   ]
+  },
+  {
+   "b": "s0047.jpg",
+   "a": "s0023.jpg",
+   "inliers": 1539,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    -1.0
+   ]
+  },
+  {
+   "b": "s0048.jpg",
+   "a": "s0023.jpg",
+   "inliers": 1540,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.5,
+    -1.1
+   ]
+  },
+  {
+   "b": "s0049.jpg",
+   "a": "s0023.jpg",
+   "inliers": 1549,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.4,
+    -1.2
+   ]
+  },
+  {
+   "b": "s0050.jpg",
+   "a": "s0022.jpg",
+   "inliers": 1544,
+   "changes": 21,
+   "threshold": 14.0,
+   "offsetM": [
+    -4.0,
+    3.5
+   ]
+  },
+  {
+   "b": "s0051.jpg",
+   "a": "s0023.jpg",
+   "inliers": 1651,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.5,
+    -0.5
+   ]
+  },
+  {
+   "b": "s0052.jpg",
+   "a": "s0023.jpg",
+   "inliers": 1642,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.4,
+    1.2
+   ]
+  },
+  {
+   "b": "s0053.jpg",
+   "a": "s0024.jpg",
+   "inliers": 1741,
+   "changes": 10,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.4,
+    -1.7
+   ]
+  },
+  {
+   "b": "s0054.jpg",
+   "a": "s0024.jpg",
+   "inliers": 1788,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.0,
+    0.4
+   ]
+  },
+  {
+   "b": "s0055.jpg",
+   "a": "s0025.jpg",
+   "inliers": 1914,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.6,
+    -1.5
+   ]
+  },
+  {
+   "b": "s0056.jpg",
+   "a": "s0025.jpg",
+   "inliers": 1938,
+   "changes": 13,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.0,
+    2.0
+   ]
+  },
+  {
+   "b": "s0057.jpg",
+   "a": "s0026.jpg",
+   "inliers": 1936,
+   "changes": 21,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.4,
+    0.5
+   ]
+  },
+  {
+   "b": "s0058.jpg",
+   "a": "s0026.jpg",
+   "inliers": 1882,
+   "changes": 12,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.6,
+    3.9
+   ]
+  },
+  {
+   "b": "s0059.jpg",
+   "a": "s0027.jpg",
+   "inliers": 1940,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.7,
+    2.6
+   ]
+  },
+  {
+   "b": "s0060.jpg",
+   "a": "s0028.jpg",
+   "inliers": 1958,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.9,
+    1.3
+   ]
+  },
+  {
+   "b": "s0061.jpg",
+   "a": "s0028.jpg",
+   "inliers": 1904,
+   "changes": 14,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.2,
+    4.7
+   ]
+  },
+  {
+   "b": "s0062.jpg",
+   "a": "s0029.jpg",
+   "inliers": 1883,
+   "changes": 13,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.3,
+    3.4
+   ]
+  },
+  {
+   "b": "s0063.jpg",
+   "a": "s0030.jpg",
+   "inliers": 1879,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.4,
+    2.0
+   ]
+  },
+  {
+   "b": "s0064.jpg",
+   "a": "s0031.jpg",
+   "inliers": 1852,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.5,
+    0.6
+   ]
+  },
+  {
+   "b": "s0065.jpg",
+   "a": "s0031.jpg",
+   "inliers": 1896,
+   "changes": 10,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.1,
+    4.2
+   ]
+  },
+  {
+   "b": "s0066.jpg",
+   "a": "s0033.jpg",
+   "inliers": 1869,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    -1.8
+   ]
+  },
+  {
+   "b": "s0067.jpg",
+   "a": "s0033.jpg",
+   "inliers": 1861,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.5,
+    2.0
+   ]
+  },
+  {
+   "b": "s0068.jpg",
+   "a": "s0034.jpg",
+   "inliers": 1834,
+   "changes": 20,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    0.9
+   ]
+  },
+  {
+   "b": "s0069.jpg",
+   "a": "s0035.jpg",
+   "inliers": 1772,
+   "changes": 14,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    -0.3
+   ]
+  },
+  {
+   "b": "s0070.jpg",
+   "a": "s0036.jpg",
+   "inliers": 1816,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.7,
+    -1.6
+   ]
+  },
+  {
+   "b": "s0071.jpg",
+   "a": "s0037.jpg",
+   "inliers": 1865,
+   "changes": 19,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.7,
+    -2.9
+   ]
+  },
+  {
+   "b": "s0072.jpg",
+   "a": "s0038.jpg",
+   "inliers": 1913,
+   "changes": 12,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    -3.9
+   ]
+  },
+  {
+   "b": "s0073.jpg",
+   "a": "s0039.jpg",
+   "inliers": 1949,
+   "changes": 26,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    -4.7
+   ]
+  },
+  {
+   "b": "s0074.jpg",
+   "a": "s0039.jpg",
+   "inliers": 1814,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.4,
+    -0.6
+   ]
+  },
+  {
+   "b": "s0075.jpg",
+   "a": "s0040.jpg",
+   "inliers": 1875,
+   "changes": 13,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.5,
+    -1.7
+   ]
+  },
+  {
+   "b": "s0076.jpg",
+   "a": "s0041.jpg",
+   "inliers": 1881,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.7,
+    -3.1
+   ]
+  },
+  {
+   "b": "s0077.jpg",
+   "a": "s0042.jpg",
+   "inliers": 1984,
+   "changes": 10,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    -4.7
+   ]
+  },
+  {
+   "b": "s0078.jpg",
+   "a": "s0042.jpg",
+   "inliers": 1939,
+   "changes": 9,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.4,
+    -1.1
+   ]
+  },
+  {
+   "b": "s0079.jpg",
+   "a": "s0043.jpg",
+   "inliers": 1895,
+   "changes": 2,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.6,
+    -3.1
+   ]
+  },
+  {
+   "b": "s0080.jpg",
+   "a": "s0044.jpg",
+   "inliers": 1843,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.9,
+    -5.2
+   ]
+  },
+  {
+   "b": "s0081.jpg",
+   "a": "s0044.jpg",
+   "inliers": 1851,
+   "changes": 6,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.5,
+    -2.0
+   ]
+  },
+  {
+   "b": "s0082.jpg",
+   "a": "s0045.jpg",
+   "inliers": 1866,
+   "changes": 4,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    -4.1
+   ]
+  },
+  {
+   "b": "s0083.jpg",
+   "a": "s0045.jpg",
+   "inliers": 1861,
+   "changes": 2,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.5,
+    -0.8
+   ]
+  },
+  {
+   "b": "s0084.jpg",
+   "a": "s0046.jpg",
+   "inliers": 1794,
+   "changes": 3,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    -2.9
+   ]
+  },
+  {
+   "b": "s0085.jpg",
+   "a": "s0046.jpg",
+   "inliers": 1801,
+   "changes": 3,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.6,
+    0.3
+   ]
+  },
+  {
+   "b": "s0086.jpg",
+   "a": "s0047.jpg",
+   "inliers": 1849,
+   "changes": 12,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.9,
+    -1.8
+   ]
+  },
+  {
+   "b": "s0087.jpg",
+   "a": "s0048.jpg",
+   "inliers": 1824,
+   "changes": 14,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.3,
+    -3.8
+   ]
+  },
+  {
+   "b": "s0088.jpg",
+   "a": "s0048.jpg",
+   "inliers": 1811,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.1,
+    -0.4
+   ]
+  },
+  {
+   "b": "s0089.jpg",
+   "a": "s0049.jpg",
+   "inliers": 1840,
+   "changes": 14,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.4,
+    -2.3
+   ]
+  },
+  {
+   "b": "s0090.jpg",
+   "a": "s0049.jpg",
+   "inliers": 1861,
+   "changes": 17,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    1.1
+   ]
+  },
+  {
+   "b": "s0091.jpg",
+   "a": "s0050.jpg",
+   "inliers": 1838,
+   "changes": 17,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.5,
+    -0.8
+   ]
+  },
+  {
+   "b": "s0092.jpg",
+   "a": "s0050.jpg",
+   "inliers": 1797,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    2.8
+   ]
+  },
+  {
+   "b": "s0093.jpg",
+   "a": "s0051.jpg",
+   "inliers": 1780,
+   "changes": 9,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.5,
+    0.9
+   ]
+  },
+  {
+   "b": "s0094.jpg",
+   "a": "s0051.jpg",
+   "inliers": 1753,
+   "changes": 8,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.3,
+    4.6
+   ]
+  },
+  {
+   "b": "s0095.jpg",
+   "a": "s0052.jpg",
+   "inliers": 1763,
+   "changes": 6,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.5,
+    2.9
+   ]
+  },
+  {
+   "b": "s0096.jpg",
+   "a": "s0054.jpg",
+   "inliers": 1773,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.3,
+    -4.3
+   ]
+  },
+  {
+   "b": "s0097.jpg",
+   "a": "s0054.jpg",
+   "inliers": 1762,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.0,
+    -0.6
+   ]
+  },
+  {
+   "b": "s0098.jpg",
+   "a": "s0054.jpg",
+   "inliers": 1782,
+   "changes": 5,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.8,
+    3.1
+   ]
+  },
+  {
+   "b": "s0099.jpg",
+   "a": "s0055.jpg",
+   "inliers": 1721,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.0,
+    1.3
+   ]
+  },
+  {
+   "b": "s0100.jpg",
+   "a": "s0055.jpg",
+   "inliers": 1704,
+   "changes": 9,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.8,
+    5.0
+   ]
+  },
+  {
+   "b": "s0101.jpg",
+   "a": "s0057.jpg",
+   "inliers": 1731,
+   "changes": 4,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.4,
+    -2.3
+   ]
+  },
+  {
+   "b": "s0102.jpg",
+   "a": "s0058.jpg",
+   "inliers": 1754,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.6,
+    -4.3
+   ]
+  },
+  {
+   "b": "s0103.jpg",
+   "a": "s0058.jpg",
+   "inliers": 1773,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.4,
+    -0.9
+   ]
+  },
+  {
+   "b": "s0104.jpg",
+   "a": "s0059.jpg",
+   "inliers": 1782,
+   "changes": 10,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.6,
+    -2.9
+   ]
+  },
+  {
+   "b": "s0105.jpg",
+   "a": "s0060.jpg",
+   "inliers": 1776,
+   "changes": 13,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.8,
+    -4.9
+   ]
+  },
+  {
+   "b": "s0106.jpg",
+   "a": "s0060.jpg",
+   "inliers": 1825,
+   "changes": 9,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.5,
+    -1.3
+   ]
+  },
+  {
+   "b": "s0107.jpg",
+   "a": "s0060.jpg",
+   "inliers": 1811,
+   "changes": 3,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.3,
+    2.2
+   ]
+  },
+  {
+   "b": "s0108.jpg",
+   "a": "s0061.jpg",
+   "inliers": 1811,
+   "changes": 4,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.5,
+    0.3
+   ]
+  },
+  {
+   "b": "s0109.jpg",
+   "a": "s0061.jpg",
+   "inliers": 1840,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.3,
+    3.8
+   ]
+  },
+  {
+   "b": "s0110.jpg",
+   "a": "s0062.jpg",
+   "inliers": 1889,
+   "changes": 5,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.5,
+    1.9
+   ]
+  },
+  {
+   "b": "s0111.jpg",
+   "a": "s0063.jpg",
+   "inliers": 1873,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.6,
+    -0.0
+   ]
+  },
+  {
+   "b": "s0112.jpg",
+   "a": "s0063.jpg",
+   "inliers": 1907,
+   "changes": 10,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.4,
+    3.5
+   ]
+  },
+  {
+   "b": "s0113.jpg",
+   "a": "s0064.jpg",
+   "inliers": 1823,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.5,
+    1.6
+   ]
+  },
+  {
+   "b": "s0114.jpg",
+   "a": "s0064.jpg",
+   "inliers": 1840,
+   "changes": 14,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.3,
+    5.1
+   ]
+  },
+  {
+   "b": "s0115.jpg",
+   "a": "s0065.jpg",
+   "inliers": 1728,
+   "changes": 12,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.4,
+    3.2
+   ]
+  },
+  {
+   "b": "s0116.jpg",
+   "a": "s0066.jpg",
+   "inliers": 1642,
+   "changes": 14,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.5,
+    1.4
+   ]
+  },
+  {
+   "b": "s0117.jpg",
+   "a": "s0066.jpg",
+   "inliers": 1593,
+   "changes": 14,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.2,
+    5.0
+   ]
+  },
+  {
+   "b": "s0118.jpg",
+   "a": "s0068.jpg",
+   "inliers": 1663,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.7,
+    -2.3
+   ]
+  },
+  {
+   "b": "s0119.jpg",
+   "a": "s0069.jpg",
+   "inliers": 1704,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.7,
+    -4.2
+   ]
+  },
+  {
+   "b": "s0120.jpg",
+   "a": "s0069.jpg",
+   "inliers": 1629,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.0,
+    -0.9
+   ]
+  },
+  {
+   "b": "s0121.jpg",
+   "a": "s0070.jpg",
+   "inliers": 1705,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.8,
+    -3.0
+   ]
+  },
+  {
+   "b": "s0122.jpg",
+   "a": "s0071.jpg",
+   "inliers": 1785,
+   "changes": 4,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.8,
+    -5.0
+   ]
+  },
+  {
+   "b": "s0123.jpg",
+   "a": "s0071.jpg",
+   "inliers": 1838,
+   "changes": 2,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    -1.5
+   ]
+  },
+  {
+   "b": "s0124.jpg",
+   "a": "s0072.jpg",
+   "inliers": 1917,
+   "changes": 2,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    -3.1
+   ]
+  },
+  {
+   "b": "s0125.jpg",
+   "a": "s0073.jpg",
+   "inliers": 1903,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.3,
+    -4.3
+   ]
+  },
+  {
+   "b": "s0126.jpg",
+   "a": "s0073.jpg",
+   "inliers": 1871,
+   "changes": 9,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.9,
+    -0.0
+   ]
+  },
+  {
+   "b": "s0127.jpg",
+   "a": "s0074.jpg",
+   "inliers": 1840,
+   "changes": 6,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.0,
+    -1.1
+   ]
+  },
+  {
+   "b": "s0128.jpg",
+   "a": "s0075.jpg",
+   "inliers": 1862,
+   "changes": 3,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.0,
+    -2.3
+   ]
+  },
+  {
+   "b": "s0129.jpg",
+   "a": "s0076.jpg",
+   "inliers": 1855,
+   "changes": 3,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    -3.3
+   ]
+  },
+  {
+   "b": "s0130.jpg",
+   "a": "s0076.jpg",
+   "inliers": 1935,
+   "changes": 1,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    1.3
+   ]
+  },
+  {
+   "b": "s0131.jpg",
+   "a": "s0077.jpg",
+   "inliers": 1870,
+   "changes": 4,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.9,
+    0.4
+   ]
+  },
+  {
+   "b": "s0132.jpg",
+   "a": "s0078.jpg",
+   "inliers": 1775,
+   "changes": 12,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    -0.7
+   ]
+  },
+  {
+   "b": "s0133.jpg",
+   "a": "s0079.jpg",
+   "inliers": 1764,
+   "changes": 10,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.4,
+    -2.3
+   ]
+  },
+  {
+   "b": "s0134.jpg",
+   "a": "s0080.jpg",
+   "inliers": 1768,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.7,
+    -3.9
+   ]
+  },
+  {
+   "b": "s0135.jpg",
+   "a": "s0081.jpg",
+   "inliers": 1882,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.0,
+    -5.2
+   ]
+  },
+  {
+   "b": "s0136.jpg",
+   "a": "s0081.jpg",
+   "inliers": 1961,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.6,
+    -0.7
+   ]
+  },
+  {
+   "b": "s0137.jpg",
+   "a": "s0082.jpg",
+   "inliers": 1943,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.8,
+    -1.6
+   ]
+  },
+  {
+   "b": "s0138.jpg",
+   "a": "s0083.jpg",
+   "inliers": 1975,
+   "changes": 5,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.9,
+    -2.6
+   ]
+  },
+  {
+   "b": "s0139.jpg",
+   "a": "s0084.jpg",
+   "inliers": 2031,
+   "changes": 6,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.1,
+    -3.7
+   ]
+  },
+  {
+   "b": "s0140.jpg",
+   "a": "s0084.jpg",
+   "inliers": 2028,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.6,
+    0.8
+   ]
+  },
+  {
+   "b": "s0141.jpg",
+   "a": "s0085.jpg",
+   "inliers": 2091,
+   "changes": 3,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.8,
+    0.0
+   ]
+  },
+  {
+   "b": "s0142.jpg",
+   "a": "s0085.jpg",
+   "inliers": 2099,
+   "changes": 1,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.4,
+    4.7
+   ]
+  },
+  {
+   "b": "s0143.jpg",
+   "a": "s0086.jpg",
+   "inliers": 2128,
+   "changes": 2,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.5,
+    4.0
+   ]
+  },
+  {
+   "b": "s0144.jpg",
+   "a": "s0087.jpg",
+   "inliers": 2042,
+   "changes": 6,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.3,
+    3.2
+   ]
+  },
+  {
+   "b": "s0145.jpg",
+   "a": "s0088.jpg",
+   "inliers": 1989,
+   "changes": 12,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    2.3
+   ]
+  },
+  {
+   "b": "s0146.jpg",
+   "a": "s0089.jpg",
+   "inliers": 1860,
+   "changes": 12,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    1.0
+   ]
+  },
+  {
+   "b": "s0147.jpg",
+   "a": "s0089.jpg",
+   "inliers": 1855,
+   "changes": 9,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.6,
+    4.7
+   ]
+  },
+  {
+   "b": "s0148.jpg",
+   "a": "s0090.jpg",
+   "inliers": 1889,
+   "changes": 9,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.7,
+    3.1
+   ]
+  },
+  {
+   "b": "s0149.jpg",
+   "a": "s0091.jpg",
+   "inliers": 1897,
+   "changes": 17,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.8,
+    1.8
+   ]
+  },
+  {
+   "b": "s0150.jpg",
+   "a": "s0092.jpg",
+   "inliers": 1916,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.0,
+    1.0
+   ]
+  },
+  {
+   "b": "s0151.jpg",
+   "a": "s0094.jpg",
+   "inliers": 1900,
+   "changes": 22,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.8,
+    -4.9
+   ]
+  },
+  {
+   "b": "s0152.jpg",
+   "a": "s0094.jpg",
+   "inliers": 1800,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.3,
+    -0.6
+   ]
+  },
+  {
+   "b": "s0153.jpg",
+   "a": "s0095.jpg",
+   "inliers": 1659,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.6,
+    -4.3
+   ]
+  },
+  {
+   "b": "s0154.jpg",
+   "a": "s0095.jpg",
+   "inliers": 1634,
+   "changes": 14,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.4,
+    -3.0
+   ]
+  },
+  {
+   "b": "s0155.jpg",
+   "a": "s0095.jpg",
+   "inliers": 1555,
+   "changes": 12,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    -2.8
+   ]
+  },
+  {
+   "b": "s0156.jpg",
+   "a": "s0095.jpg",
+   "inliers": 1568,
+   "changes": 15,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    -2.0
+   ]
+  },
+  {
+   "b": "s0157.jpg",
+   "a": "s0095.jpg",
+   "inliers": 1617,
+   "changes": 16,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.1,
+    -0.7
+   ]
+  },
+  {
+   "b": "s0158.jpg",
+   "a": "s0096.jpg",
+   "inliers": 1829,
+   "changes": 19,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.6,
+    -3.9
+   ]
+  },
+  {
+   "b": "s0159.jpg",
+   "a": "s0096.jpg",
+   "inliers": 1872,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.4,
+    -0.4
+   ]
+  },
+  {
+   "b": "s0160.jpg",
+   "a": "s0097.jpg",
+   "inliers": 1965,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.7,
+    -1.5
+   ]
+  },
+  {
+   "b": "s0161.jpg",
+   "a": "s0098.jpg",
+   "inliers": 1992,
+   "changes": 12,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.0,
+    -2.1
+   ]
+  },
+  {
+   "b": "s0162.jpg",
+   "a": "s0099.jpg",
+   "inliers": 2058,
+   "changes": 5,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.1,
+    -2.0
+   ]
+  },
+  {
+   "b": "s0163.jpg",
+   "a": "s0100.jpg",
+   "inliers": 2063,
+   "changes": 3,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.2,
+    -1.7
+   ]
+  },
+  {
+   "b": "s0164.jpg",
+   "a": "s0101.jpg",
+   "inliers": 2076,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.3,
+    -1.3
+   ]
+  },
+  {
+   "b": "s0165.jpg",
+   "a": "s0101.jpg",
+   "inliers": 2007,
+   "changes": 5,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.8,
+    4.5
+   ]
+  },
+  {
+   "b": "s0166.jpg",
+   "a": "s0102.jpg",
+   "inliers": 1988,
+   "changes": 5,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.9,
+    4.4
+   ]
+  },
+  {
+   "b": "s0167.jpg",
+   "a": "s0103.jpg",
+   "inliers": 1869,
+   "changes": 11,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.0,
+    3.5
+   ]
+  },
+  {
+   "b": "s0168.jpg",
+   "a": "s0104.jpg",
+   "inliers": 1765,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.1,
+    1.8
+   ]
+  },
+  {
+   "b": "s0169.jpg",
+   "a": "s0104.jpg",
+   "inliers": 1727,
+   "changes": 22,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.8,
+    5.4
+   ]
+  },
+  {
+   "b": "s0170.jpg",
+   "a": "s0105.jpg",
+   "inliers": 1559,
+   "changes": 16,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.1,
+    2.6
+   ]
+  },
+  {
+   "b": "s0171.jpg",
+   "a": "s0105.jpg",
+   "inliers": 1470,
+   "changes": 21,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.0,
+    4.2
+   ]
+  },
+  {
+   "b": "s0172.jpg",
+   "a": "s0106.jpg",
+   "inliers": 1547,
+   "changes": 17,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.4,
+    0.5
+   ]
+  },
+  {
+   "b": "s0173.jpg",
+   "a": "s0107.jpg",
+   "inliers": 1615,
+   "changes": 24,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.7,
+    -1.9
+   ]
+  },
+  {
+   "b": "s0174.jpg",
+   "a": "s0107.jpg",
+   "inliers": 1556,
+   "changes": 16,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.5,
+    1.0
+   ]
+  },
+  {
+   "b": "s0175.jpg",
+   "a": "s0108.jpg",
+   "inliers": 1572,
+   "changes": 16,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.8,
+    -1.7
+   ]
+  },
+  {
+   "b": "s0176.jpg",
+   "a": "s0109.jpg",
+   "inliers": 1591,
+   "changes": 13,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.2,
+    -4.4
+   ]
+  },
+  {
+   "b": "s0177.jpg",
+   "a": "s0109.jpg",
+   "inliers": 1609,
+   "changes": 13,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.1,
+    -1.5
+   ]
+  },
+  {
+   "b": "s0178.jpg",
+   "a": "s0110.jpg",
+   "inliers": 1644,
+   "changes": 6,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.4,
+    -4.2
+   ]
+  },
+  {
+   "b": "s0179.jpg",
+   "a": "s0110.jpg",
+   "inliers": 1771,
+   "changes": 2,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.2,
+    -0.5
+   ]
+  },
+  {
+   "b": "s0180.jpg",
+   "a": "s0110.jpg",
+   "inliers": 1717,
+   "changes": 2,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.0,
+    3.5
+   ]
+  },
+  {
+   "b": "s0181.jpg",
+   "a": "s0111.jpg",
+   "inliers": 1724,
+   "changes": 3,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.2,
+    1.8
+   ]
+  },
+  {
+   "b": "s0182.jpg",
+   "a": "s0111.jpg",
+   "inliers": 1601,
+   "changes": 4,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.9,
+    5.1
+   ]
+  },
+  {
+   "b": "s0183.jpg",
+   "a": "s0112.jpg",
+   "inliers": 1490,
+   "changes": 5,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.0,
+    2.7
+   ]
+  },
+  {
+   "b": "s0184.jpg",
+   "a": "s0112.jpg",
+   "inliers": 1545,
+   "changes": 6,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.7,
+    6.1
+   ]
+  },
+  {
+   "b": "s0185.jpg",
+   "a": "s0113.jpg",
+   "inliers": 1607,
+   "changes": 5,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.7,
+    4.7
+   ]
+  },
+  {
+   "b": "s0186.jpg",
+   "a": "s0114.jpg",
+   "inliers": 1477,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.7,
+    3.2
+   ]
+  },
+  {
+   "b": "s0187.jpg",
+   "a": "s0115.jpg",
+   "inliers": 1412,
+   "changes": 13,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.8,
+    1.8
+   ]
+  },
+  {
+   "b": "s0188.jpg",
+   "a": "s0116.jpg",
+   "inliers": 1420,
+   "changes": 10,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.9,
+    0.9
+   ]
+  },
+  {
+   "b": "s0189.jpg",
+   "a": "s0118.jpg",
+   "inliers": 1490,
+   "changes": 8,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.6,
+    -5.2
+   ]
+  },
+  {
+   "b": "s0190.jpg",
+   "a": "s0119.jpg",
+   "inliers": 1483,
+   "changes": 7,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.7,
+    -5.9
+   ]
+  },
+  {
+   "b": "s0191.jpg",
+   "a": "s0119.jpg",
+   "inliers": 1500,
+   "changes": 6,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.1,
+    -1.3
+   ]
+  },
+  {
+   "b": "s0192.jpg",
+   "a": "s0120.jpg",
+   "inliers": 1516,
+   "changes": 4,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.3,
+    -3.0
+   ]
+  },
+  {
+   "b": "s0193.jpg",
+   "a": "s0121.jpg",
+   "inliers": 1507,
+   "changes": 8,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.4,
+    -4.6
+   ]
+  },
+  {
+   "b": "s0194.jpg",
+   "a": "s0121.jpg",
+   "inliers": 1490,
+   "changes": 3,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.0,
+    -0.5
+   ]
+  },
+  {
+   "b": "s0195.jpg",
+   "a": "s0122.jpg",
+   "inliers": 1536,
+   "changes": 6,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.2,
+    -2.4
+   ]
+  },
+  {
+   "b": "s0196.jpg",
+   "a": "s0123.jpg",
+   "inliers": 1564,
+   "changes": 19,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.3,
+    -4.2
+   ]
+  },
+  {
+   "b": "s0197.jpg",
+   "a": "s0123.jpg",
+   "inliers": 1590,
+   "changes": 13,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.0,
+    -0.5
+   ]
+  },
+  {
+   "b": "s0198.jpg",
+   "a": "s0123.jpg",
+   "inliers": 1604,
+   "changes": 10,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.8,
+    3.3
+   ]
+  },
+  {
+   "b": "s0199.jpg",
+   "a": "s0124.jpg",
+   "inliers": 1601,
+   "changes": 13,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.0,
+    1.5
+   ]
+  },
+  {
+   "b": "s0200.jpg",
+   "a": "s0124.jpg",
+   "inliers": 1606,
+   "changes": 8,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.7,
+    5.4
+   ]
+  },
+  {
+   "b": "s0201.jpg",
+   "a": "s0125.jpg",
+   "inliers": 1650,
+   "changes": 8,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.9,
+    3.7
+   ]
+  },
+  {
+   "b": "s0202.jpg",
+   "a": "s0126.jpg",
+   "inliers": 1596,
+   "changes": 12,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.1,
+    2.0
+   ]
+  },
+  {
+   "b": "s0203.jpg",
+   "a": "s0126.jpg",
+   "inliers": 1519,
+   "changes": 9,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.9,
+    5.9
+   ]
+  },
+  {
+   "b": "s0204.jpg",
+   "a": "s0130.jpg",
+   "inliers": 1331,
+   "changes": 18,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.3,
+    4.6
+   ]
+  },
+  {
+   "b": "s0205.jpg",
+   "a": "s0130.jpg",
+   "inliers": 1168,
+   "changes": 16,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.1,
+    8.5
+   ]
+  },
+  {
+   "b": "s0206.jpg",
+   "a": "s0130.jpg",
+   "inliers": 933,
+   "changes": 13,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.9,
+    12.5
+   ]
+  },
+  {
+   "b": "s0207.jpg",
+   "a": "s0133.jpg",
+   "inliers": 691,
+   "changes": 0,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.5,
+    17.5
+   ]
+  },
+  {
+   "b": "s0208.jpg",
+   "a": "s0133.jpg",
+   "inliers": 535,
+   "changes": 0,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.3,
+    21.7
+   ]
+  },
+  {
+   "b": "s0209.jpg",
+   "a": "s0135.jpg",
+   "inliers": 433,
+   "changes": 10,
+   "threshold": 14.0,
+   "offsetM": [
+    -6.2,
+    26.6
+   ]
+  },
+  {
+   "b": "s0210.jpg",
+   "a": "s0135.jpg",
+   "inliers": 350,
+   "changes": 9,
+   "threshold": 14.0,
+   "offsetM": [
+    -5.9,
+    30.7
+   ]
+  },
+  {
+   "b": "s0211.jpg",
+   "a": "s0135.jpg",
+   "inliers": 251,
+   "changes": 6,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.9,
+    34.1
+   ]
+  },
+  {
+   "b": "s0212.jpg",
+   "a": "s0135.jpg",
+   "inliers": 187,
+   "changes": 0,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.8,
+    38.3
+   ]
+  },
+  {
+   "b": "s0213.jpg",
+   "a": "s0135.jpg",
+   "inliers": 98,
+   "changes": 0,
+   "threshold": 14.0,
+   "offsetM": [
+    -7.6,
+    43.2
+   ]
+  },
+  {
+   "b": "s0214.jpg",
+   "a": "s0135.jpg",
+   "inliers": 45,
+   "changes": 0,
+   "threshold": 14.0,
+   "offsetM": [
+    -8.7,
+    49.8
+   ]
+  },
+  {
+   "b": "s0215.jpg",
+   "a": null,
+   "inliers": 29
+  },
+  {
+   "b": "s0216.jpg",
+   "a": null,
+   "inliers": 5
+  },
+  {
+   "b": "s0217.jpg",
+   "a": null,
+   "inliers": 4
+  },
+  {
+   "b": "s0218.jpg",
+   "a": null,
+   "inliers": 6
+  },
+  {
+   "b": "s0219.jpg",
+   "a": null,
+   "inliers": 5
+  },
+  {
+   "b": "s0220.jpg",
+   "a": null,
+   "inliers": 5
+  },
+  {
+   "b": "s0221.jpg",
+   "a": null,
+   "inliers": 5
+  },
+  {
+   "b": "s0222.jpg",
+   "a": null,
+   "inliers": 4
+  },
+  {
+   "b": "s0223.jpg",
+   "a": null,
+   "inliers": 4
+  },
+  {
+   "b": "s0224.jpg",
+   "a": null,
+   "inliers": 0
+  },
+  {
+   "b": "s0225.jpg",
+   "a": null,
+   "inliers": 4
+  },
+  {
+   "b": "s0226.jpg",
+   "a": null,
+   "inliers": 4
+  },
+  {
+   "b": "s0227.jpg",
+   "a": null,
+   "inliers": 0
+  }
+ ]
+}
