@@ -156,7 +156,7 @@ export default function PatrolApp() {
   // ---- status line ----
   const statusLines =
     view === 'plan'
-      ? land ? [P.status.plan(utc(land.lastPass)), P.status.planRoutes] : [P.status.loading]
+      ? land ? [land.mock ? P.status.plan(utc(land.lastPass)) : P.status.planReal(new Date(land.lastPass).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })), P.status.planRoutes] : [P.status.loading]
       : mission ? [P.status.fly, P.status.flyNav] : [P.status.loading];
 
   const selectedPoint: [number, number] | null = selectedFinding

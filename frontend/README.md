@@ -21,10 +21,10 @@ Then open http://localhost:5173. Everything runs offline: the map, fonts, line r
 
 | View | What it shows | What is real |
 |---|---|---|
-| **1 Plan**: where to fly first | Power lines and the stretches flagged for a patrol, ranked by a priority score | Line routes, roads and towns: real (OpenStreetMap). Findings: **samples**, not Sentinel-1 results |
+| **1 Plan**: where to fly first | Power lines and the stretches flagged for a patrol, ranked by a priority score | Line routes, roads and towns: real (OpenStreetMap). Findings: **real** Copernicus results since 28 Nov, written by `analysis/to_console.py`; see `analysis/README.md`. Each one shown was looked at by a person |
 | **2 Fly**: the patrol | A replay of one patrol along 20 km of the Kymi–Yllikkälä 400 kV line: the drone's position and its uncertainty, where it comes from (Galileo HAS, Galileo open service, ALAN, inertial only), Galileo authentication, the link to the operator, and what the drone reports and when | The line route: real. The position and its uncertainty: computed by ALAN's navigation filter (`nav_core.eskf`) on a simulated flight. Jamming, spoofing, link gaps and the three findings: **scripted**. ALAN's fixes: **modelled** at the rate the satellite-only test measured |
 
-Open Plan, select No. 001 and press **Fly this stretch**. Space plays and pauses the patrol. Esc clears the selection.
+Open Plan, select the finding on the patrol's stretch (No. 026 since the real findings went in) and press **Fly this stretch**. Space plays and pauses the patrol. Esc clears the selection.
 
 ## Patrol data
 

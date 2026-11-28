@@ -1,0 +1,139 @@
+# Analysis
+
+Weekend work (night of 27–28 Nov 2026). Two parts:
+
+1. **Satellite, for the Plan view:** where did forest or ground cover disappear within 100 m of a 400 kV line? Real results for all 705 km of line in the console.
+2. **Drone, for the Fly and Report views:** what is on the ground on this pass that was not there on the last one? Built and self-tested; waiting for real footage.
+
+**What the satellite part can see:** felling, clearing and earthworks of 0.1 ha or more. **What it cannot:** one machine, a person, a small structure. That is the drone's job.
+
+## Results: 705 km of 400 kV line in southern Finland
+
+| | Count |
+|---|---|
+| Line scanned | 705 of 705 km |
+| Places that lost forest or ground cover within 100 m, 0.1 ha or more | **157** (233 ha) |
+| Inside 30 m of a line | 80 |
+| Covered by a felling declaration filed beforehand | 101 |
+| Not covered | 56 |
+| Radar agrees (lasting drop) | 71 |
+| Radar could put a date on it | 61 |
+| Shown in the console, each judged real from its picture by an AI model (Claude). No human check yet | 40, of which 10 "fly first" (15.9 km to fly) |
+
+**The 56 undeclared, each picture read by an AI model (Claude), not by a human** (`verdicts.py`): 18 real, 19 farm fields, 19 too small or ambiguous to call. The 18 real ones are what Fingrid asked about, people and machines near the line: road works crossing under a line, a quarry growing towards a line, a 6 ha construction site, clearing and ground works at substations, strips cleared inside the corridor.
+
+**The 32 largest declared ones:** all 32 real. Mostly plain clear-cuts. Also a 25 ha construction site and a quarry extension that were declared as fellings first.
+
+**The mission stretch** (Kymi - Yllikkälä, 20 km): 3 changes, all on declared fellings. The largest is 3.4 ha, 14 m from the line, declared on 10 Dec 2024. Radar puts the felling between 7 Oct and 18 Nov 2025. It scores 60 ("this round"), not "fly first".
+
+## How we know the checks mean something
+
+| Check | On the real changes | On 60 patches of standing forest the scan did not flag (`control.py`) |
+|---|---|---|
+| A felling declaration covers it | 101 of 142 fellings (71 %) | 16 of 60 (27 %) |
+| Radar sees a lasting drop | 46 of the 55 clear, declared fellings (84 %) | 0 of 60 |
+| Radar says "this was forest" | 101 of 101 declared fellings | 56 of 60 |
+
+- A declaration is evidence, not proof: a quarter of ordinary forest near the lines carries one.
+- The radar thresholds were chosen on this same data, so expect slightly worse elsewhere.
+- **Farm fields are the main false alarm.** ESA WorldCover labels some fields as tree cover. Radar removes most of them: before the change, 18 of the 19 farm fields were more than 1 dB darker than the forest around them, and none of the 101 declared fellings was (`check_rules.py`). One field passes.
+- For land that was **not** forest by this rule (38 of the 157: fields, but also quarries and road works on open ground), radar cannot tell a real change from a field. Those need someone to read the picture (here an AI model did) or a field-parcel map.
+
+## The pipeline
+
+| Step | Script | Data | Account |
+|---|---|---|---|
+| 1. Find changes | `scan_s2.py` | Copernicus Sentinel-2 L2A, summer 2025 against summer 2026 (Earth Search on AWS). Forest mask: ESA WorldCover 2021 | No |
+| 2. Second opinion and date | `radar.py` | Copernicus Sentinel-1 RTC, every pass since June 2025 (Microsoft Planetary Computer) | No |
+| 3. Independent check | `declared.py` | Felling declarations, Finnish Forest Centre (open data, CC BY 4.0). **Not space data: used for checking only. Needs the team's agreement before it goes in the pitch.** | No |
+| 4. Base rates | `control.py`, `check_rules.py` | Re-runs 2 and 3 on unchanged forest; compares with `verdicts.py` | |
+| 5. Into the console | `to_console.py` | Writes `frontend/public/mock/land.json` and `frontend/public/evidence/` | |
+
+```bash
+uv venv -p 3.12 .venv && uv pip install -p .venv/bin/python numpy rasterio shapely pyproj requests pillow opencv-python-headless "anthropic[bedrock]"
+```
+
+```bash
+.venv/bin/python scan_s2.py --land ../frontend/public/mock/land.json --workers 10
+```
+
+```bash
+.venv/bin/python radar.py out/network
+```
+
+```bash
+.venv/bin/python declared.py out/network
+```
+
+```bash
+.venv/bin/python to_console.py out/network --max 40
+```
+
+The numbers on this page come from the run of 28 Nov 2026, kept in `results/` (the small result files; pictures and caches are not in git, and declaration numbers are left out).
+
+On a laptop: scan 50 minutes, radar 40, declarations 2 to 8. Everything is read in place; no scene is downloaded whole. `out/` and `cache/` are not in git. The radar series are cached in `out/<name>/radar/`, so changing a threshold costs no downloads.
+
+### Step 1 in detail
+
+- Lines are cut into 4 km stretches. For each, every June-to-September scene is checked for cloud over the corridor.
+- Last year's and this year's scenes are **paired by day of year** (at most 16 days apart), up to three pairs, and the median is used. Same sun height, same stage of the growing season, so tree shadows in the corridor and leaf colour cancel out. Pairing and the land-cover mask together took the test stretch from 10 flags to 4; the dropped ones were corridor shadow and fields.
+- "Felled": closed tree canopy last summer, and the NBR index dropped by 0.20 or more after removing the stretch-wide shift. "Ground": green open land last summer, bare now.
+- Patches closer than 30 m are one event. Events under 0.1 ha, or further than 100 m from the line, are dropped. Where lines share a corridor an event is kept once (181 before, 157 after).
+- In the console, "bare ground" (NDVI under 0.35 afterwards) is shown as earthworks: clear-cuts keep slash and undergrowth and stay above 0.39.
+
+### Step 2 in detail
+
+A felled patch scatters less cross-polarised (VH) radar signal than standing forest. The script follows each patch's VH brightness against the unchanged forest around it, on every track, and finds where the mean dropped for good.
+
+- **Agrees:** a lasting drop of 0.5 dB or more, at least 8 standard errors.
+- **Was forest:** before the change the patch is within 1 dB of the forest around it.
+- **Dated:** patches of 0.5 ha or more. The date is a range: every split that explains the series nearly as well as the best one. **Median range 90 days; 8 of 61 within 30 days.** The signal is about 1 dB, so the date is rarely sharper than a season.
+
+## What failed
+
+**Radar-first scan (`scan_s1.py`): not reliable, not used.** The idea was to find fresh fellings from Sentinel-1 alone in the dark season, when Sentinel-2 is blind. Tested by hindcast: pretend it is 20 Dec 2025 or 31 Jan 2026 and ask whether the scan finds the 3.4 ha felling we know happened that autumn. It did not, at either date, with either threshold set. Measured reason: in its first two months the patch was about 1 dB darker on three tracks and 0.2 dB on the fourth, which is inside pixel noise. Radar confirms a change once optical has found the patch. Finding it blind needs patch-level statistics we have not built.
+
+**So the honest latency today:** a change is found at the next cloud-free summer picture. A felling in October is found the following June.
+
+## Drone: pass B against pass A (`drone.py`)
+
+Needs no telemetry. Each frame of pass B is matched by image content to the frame of pass A showing the same ground, laid over it, and compared. A difference that vanishes when one frame slides a few pixels is treetop parallax, not change. Output: a box, a before/after cut-out, and a size in metres when the ground resolution is given. It does not name the object.
+
+```bash
+.venv/bin/python drone.py --a PASS_A --b PASS_B --out out/drone/NAME --gsd 0.03
+```
+
+**Self-test, all SYNTHETIC** (`--selftest`): frames of one public top-down drone clip stand in for two passes, flown a little apart; seven flat-coloured objects (car, tarp, pallet, ladder, person-sized, green tarp, grey crate) are pasted into "pass B". 10 frame pairs per row.
+
+| Offset between passes, as share of flying height | Objects found | False alarms per frame |
+|---|---|---|
+| 0.8 % | 70 of 70 | 0.3 |
+| 1.2 % | 70 of 70 | 0.2 |
+| 2.5 % | 70 of 70 | 0.6 |
+| 4.9 % | 70 of 70 | 1.8 |
+| 9.7 % | 69 of 70 | 6.3 |
+
+- Reading: keep the repeat pass within about 2.5 % of the flying height (2.5 m at 100 m, 1 m at 40 m) and false alarms stay under one per frame. A hand-flown repeat will not hold that at low height. A 20 cm position (Galileo HAS) is 0.2 % at 100 m.
+- The clip has few tall trees, so 2.5 % is optimistic for forest.
+- Pasted objects have hard edges and a black shadow, which is the easy case. One clip, one landscape. Real objects will be harder; the morning flight decides.
+- The real path (`--a`, `--b` on two folders) was run once on the same clip with objects planted in 2 of 10 frames: all 14 found, nothing flagged in the other 8, about 2.4 s per frame pair on a laptop.
+- **Naming (`--describe`, optional):** each cut-out goes to Claude Opus 5.5 on Amazon Bedrock (EU inference profile, Stockholm), which answers with a kind (vehicle, machine, person, stored material, structure, ground works, vegetation change, light or shadow only, cannot tell) and one sentence. Credentials come from the usual AWS chain: `AWS_PROFILE=<your profile> .venv/bin/python drone.py --describe --out out/drone/NAME`. Run on the 14 synthetic cut-outs: all 14 answered; 9 came back "cannot tell", which is right for flat pasted rectangles. That proves the plumbing, not the naming. The comparison itself never calls a model.
+- Not built yet: merging the same object across frames, position on the map, distance to the line.
+
+## Open decisions for the team
+
+1. **Felling declarations in the pitch?** They are national data, not space data. Today they are a check and a score factor ("no declared work matches").
+   - Several top findings are works at substations, most likely Fingrid's own. A felling register cannot know about those. **The operator's own planned-works list is the missing input**: with it, "nobody announced this" becomes a real signal.
+2. **Which stretch does the simulated patrol fly?** Its stretch holds only declared forestry, so "Fly this stretch" now sits on finding No. 026 ("this round"), not No. 001. The demo script "select No. 001, press Fly" no longer works as written. The top real findings elsewhere: road works under Anttila - Nurmijärvi (25.0365 E, 60.5157 N), a 6 ha construction site 55 m from Line 1263 (26.2669 E, 60.4678 N), substation works on KR-KM (28.0311 E, 61.0165 N).
+3. **Mission finding format** (`frontend/src/types.ts`): `kind` allows three values, `photo` is not a file path, `sigmaM` is the drone's position uncertainty, not the finding's. Drone findings need a picture path, a size and their own uncertainty.
+4. **Who builds the Report view.** Default: add pictures to the Fly view's finding panel, as done here for Plan.
+5. **Console files touched by this branch:** `types.ts` (optional `evidence`, `confidence`), `Land.tsx` (evidence section, dates with year), `copy.ts`, `PatrolApp.tsx` (status line), `ChartView.tsx` (map's northern limit 61.3 to 61.5), `styles.css`.
+
+## Limits to say out loud
+
+- 10 m pixels. The smallest thing reported is 0.1 ha.
+- Optical works June to September at this latitude.
+- Line routes are from OpenStreetMap, a few metres off. "Within 30 m" means "at the corridor", not a tape measure.
+- A felling declaration says work was announced, not that it was done safely. The Forest Centre's code lists were not verified, so declarations are reported by filing date only.
+- The verdicts in `verdicts.py` and the "From the picture" notes in the console are an AI model's (Claude's) reading of 10 m images during the build session. No human has checked them, and the reading is not yet a script anyone can re-run.
+- The priority score's weights are ours and untested with Fingrid.

@@ -130,10 +130,15 @@ export const copy = {
     feedTitle: 'Where to fly first',
     summaryUnit: 'km to fly first',
     summaryBody: (stretches: number, watchedKm: number) =>
-      `${stretches} ${stretches === 1 ? 'stretch' : 'stretches'}, out of ${watchedKm} km of line watched. Each one is a place where radar shows people or machines at work near a line.`,
+      `${stretches} ${stretches === 1 ? 'stretch' : 'stretches'}, out of ${watchedKm} km of line watched. Each one is a place where satellites show forest or ground cover gone near a line.`,
     priority: { first: 'Fly first', round: 'This round', noted: 'Noted' },
     firstSeen: 'seen',
     sample: 'Sample finding. Not a real Sentinel-1 result.',
+    evidence: 'Evidence',
+    evidenceOptical: (before: string, after: string) => `Copernicus Sentinel-2, 10 m pixels. Left ${before}, right ${after}. Yellow: the change. Magenta: the line.`,
+    evidenceRadar: 'Copernicus Sentinel-1 radar: the patch against the forest around it, every pass since June 2025.',
+    evidenceRadarStep: (from: string, to: string) => ` The red line marks the drop, between ${from} and ${to}.`,
+    evidenceRadarNone: ' No lasting drop found.',
     scoreTitle: 'Priority score',
     todo: 'What to do',
     details: 'Details',
@@ -160,6 +165,7 @@ export const copy = {
     follow: 'Follow the drone',
     status: {
       plan: (when: string) => `Sentinel-1: sample findings, not real results. Sample pass ${when}.`,
+      planReal: (when: string) => `Real Copernicus results: Sentinel-2 and Sentinel-1. Latest radar pass ${when}.`,
       planRoutes: 'Line routes, roads and towns are real, from OpenStreetMap.',
       fly: 'Simulated patrol. The line route is real; jamming, link gaps and findings are scripted.',
       flyNav: "Position and its uncertainty come from ALAN's navigation filter.",
@@ -275,7 +281,7 @@ export const copy = {
     },
   },
 
-  patrolAttribution: 'Land: Natural Earth. Power lines, roads, towns: OpenStreetMap contributors (ODbL).',
+  patrolAttribution: 'Land: Natural Earth. Power lines, roads, towns: OpenStreetMap contributors (ODbL). Findings: Copernicus Sentinel-1 and -2 data 2025–2026; ESA WorldCover 2021 (CC BY 4.0); felling declarations, Finnish Forest Centre (CC BY 4.0).',
   attribution: 'Land: Natural Earth. AIS: Fintraffic Digitraffic, CC BY 4.0. Pipeline: EMODnet. Power lines, roads, towns: OpenStreetMap contributors. Cable routes approximate.',
   loadError: 'Could not load the data. Check that the mock files exist (npm run mock:build) or that the backend is running.',
 };

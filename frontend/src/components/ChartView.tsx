@@ -248,7 +248,7 @@ export function ChartView(props: Props) {
       style,
       bounds: AREA_BOUNDS,
       fitBoundsOptions: { padding: 24 },
-      maxBounds: [[20.8, 58.6], [31.2, 61.3]],
+      maxBounds: [[20.8, 58.6], [31.2, 61.5]], // the bundled basemap ends at 61.5 N; the northernmost line reaches 61.44
       minZoom: 5,
       maxZoom: 16,
       attributionControl: false,

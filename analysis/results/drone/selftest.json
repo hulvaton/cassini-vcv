@@ -1,0 +1,81 @@
+{
+ "synthetic": true,
+ "gsdM": 0.02,
+ "results": [
+  {
+   "gap": 0,
+   "pairs": 10,
+   "offsetPctOfHeight": 0.8,
+   "found": {
+    "car": "10/10",
+    "tarp": "10/10",
+    "pallet": "10/10",
+    "ladder": "10/10",
+    "person": "10/10",
+    "green tarp": "10/10",
+    "grey crate": "10/10"
+   },
+   "falseAlarmsPerFrame": 0.3
+  },
+  {
+   "gap": 2,
+   "pairs": 10,
+   "offsetPctOfHeight": 1.2,
+   "found": {
+    "car": "10/10",
+    "tarp": "10/10",
+    "pallet": "10/10",
+    "ladder": "10/10",
+    "person": "10/10",
+    "green tarp": "10/10",
+    "grey crate": "10/10"
+   },
+   "falseAlarmsPerFrame": 0.2
+  },
+  {
+   "gap": 4,
+   "pairs": 10,
+   "offsetPctOfHeight": 2.5,
+   "found": {
+    "car": "10/10",
+    "tarp": "10/10",
+    "pallet": "10/10",
+    "ladder": "10/10",
+    "person": "10/10",
+    "green tarp": "10/10",
+    "grey crate": "10/10"
+   },
+   "falseAlarmsPerFrame": 0.6
+  },
+  {
+   "gap": 8,
+   "pairs": 10,
+   "offsetPctOfHeight": 4.9,
+   "found": {
+    "car": "10/10",
+    "tarp": "10/10",
+    "pallet": "10/10",
+    "ladder": "10/10",
+    "person": "10/10",
+    "green tarp": "10/10",
+    "grey crate": "10/10"
+   },
+   "falseAlarmsPerFrame": 1.8
+  },
+  {
+   "gap": 16,
+   "pairs": 10,
+   "offsetPctOfHeight": 9.7,
+   "found": {
+    "car": "10/10",
+    "tarp": "10/10",
+    "pallet": "10/10",
+    "ladder": "9/10",
+    "person": "10/10",
+    "green tarp": "10/10",
+    "grey crate": "10/10"
+   },
+   "falseAlarmsPerFrame": 6.3
+  }
+ ]
+}

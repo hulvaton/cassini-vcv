@@ -188,6 +188,17 @@ export interface LandFinding {
   mock: boolean;
   /** Set when a planned (or simulated) drone mission covers this stretch. */
   missionId?: string;
+  /** clear = strong signal over a patch big enough to judge by eye; possible = thinning, or small. */
+  confidence?: 'clear' | 'possible';
+  /** Real findings carry their pictures. Written by analysis/to_console.py. */
+  evidence?: {
+    image: string; // last summer | this summer, true colour, change outlined
+    before: string; // dates of the two pictures, YYYY-MM-DD
+    after: string;
+    radar: string | null; // the patch's radar brightness over time
+    radarFrom: string | null; // radar dates the change between these two passes
+    radarTo: string | null;
+  };
 }
 export interface LandLineGroup {
   id: string;

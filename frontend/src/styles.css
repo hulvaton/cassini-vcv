@@ -426,3 +426,7 @@ button { font: inherit; color: inherit; border-radius: 0; }
   .sheet-wrap { padding: 0; background: #fff; }
   .sheet { max-width: none; padding: 0; border: 0; }
 }
+
+/* Plan view: a finding's satellite pictures */
+.evidence img { display: block; width: 100%; margin-top: 0.7rem; border: 1.5px solid var(--ink); }
+.evidence .fineprint { padding-top: 0.4rem; }
