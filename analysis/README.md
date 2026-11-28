@@ -120,6 +120,28 @@ Needs no telemetry. Each frame of pass B is matched by image content to the fram
 - **Naming (`--describe`, optional):** each cut-out goes to Claude Opus 5.5 on Amazon Bedrock (EU inference profile, Stockholm), which answers with a kind (vehicle, machine, person, stored material, structure, ground works, vegetation change, light or shadow only, cannot tell) and one sentence. Credentials come from the usual AWS chain: `AWS_PROFILE=<your profile> .venv/bin/python drone.py --describe --out out/drone/NAME`. Run on the 14 synthetic cut-outs: all 14 answered; 9 came back "cannot tell", which is right for flat pasted rectangles. That proves the plumbing, not the naming. The comparison itself never calls a model.
 - Not built yet: merging the same object across frames, position on the map, distance to the line.
 
+## From a trigger to a route (`flightplan.py`)
+
+One flight, two triggers: a satellite finding, or a fault the grid has located to "km 13.6, give or take 1 km".
+
+```bash
+.venv/bin/python flightplan.py --finding s2-osm-41282082-0030045 --out out/plans/no001
+```
+
+```bash
+.venv/bin/python flightplan.py --line osm-8119193 --km 13.6 --pm 1.0 --look 28.24689,60.88360 --out out/plans/fault
+```
+
+- **Stage 1, sweep:** along the line at 120 m, a picture every 20 m, for the comparison in `drone.py`.
+- **Stage 2, close look:** per inspection point, a pass at 50 m beside the line on the point's side, following the line's bends, camera pointed at the point. No low leg comes within 50 m of any line in the network; if both sides are blocked by a parallel line the close look is skipped and the script says so.
+- **Output:** a QGroundControl `.plan` for PX4 (same item layout as `alan-vcv`'s `alan/flightplan.py`), a `.geojson` to look at, and a `.stretch.json` in the shape of `mission.json`'s `stretch`, so the patrol simulation can fly any finding. Examples for No. 001, No. 002 and a fault are in `results/plans/`.
+- **Checked:** `--selfcheck` plans all 157 findings and tests every file as written: no height above 120 m, no low leg closer than 50 m to a line. 156 get a close look, 1 does not. A typical finding is 3.7 km flown, about 7 minutes.
+- **Not done:**
+  - The files have not been flown, in a simulator or for real, and have not been opened in QGroundControl. No autopilot simulator fits on this laptop.
+  - The sweep does not yet feed the close look: `drone.py` gives pixel boxes, not map positions. Inspection points come from the satellite finding or are typed in.
+  - Heights are relative to the take-off point. Right over a short flat stretch, wrong over hills.
+  - 120 m, 50 m, the 50 m keep-out and the speeds are our assumptions, not the operator's rules. Airspace is not checked. Every route here goes beyond line of sight, which needs an authorisation.
+
 ## Open decisions for the team
 
 1. **Felling declarations in the pitch?** They are national data, not space data. Today they are a check and a score factor ("no declared work matches").
