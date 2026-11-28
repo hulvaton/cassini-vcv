@@ -25,14 +25,14 @@ Grid operators check their lines in forests and remote areas largely on foot: so
 |---|---|---|
 | **Plan**: where to go | Copernicus Sentinel-2 and Sentinel-1 find where forest or ground changed near a line | **Real** (Lauri's scan, 705 km; the findings were read by an AI model, not yet by a person) |
 | **Fly**: knowing where the drone is | **Galileo HAS** gives a precise position anywhere, with no ground station and no mobile coverage needed. **OSNMA** proves the signal is genuine. When Galileo is jammed or spoofed, **ALAN** keeps the drone located by matching its camera to a Copernicus map | **Simulated** |
-| **Report**: what's there | The drone's photos, compared with the last pass, or close-ups of one spot | **Not built** in the console; Lauri's `drone.py` tested on synthetic objects only |
+| **Report**: what's there | The drone's photos, compared with the last pass, or close-ups of one spot | **Real** on the test site (L, 16:50): `drone.py` finds the towel and the person at 100 m, misses the backpack; 7 false alarms on flat ground. Shown in the Fly view's finding cards (H). One site, Draft |
 
 **Galileo HAS and ALAN together are the capability.** HAS is the everyday position; ALAN is the backup that keeps the drone working when Galileo is jammed. ALAN doesn't need to work perfectly on Sunday, and the demo can rely on satellite positioning most of the time.
 
 **Why HAS matters here** (Draft; each point to check):
 
 - **Remote areas:** the corrections come from the satellites themselves (Galileo E6 signal), free, Europe-wide. No RTK base station, no mobile network. *Open: which drones or receivers can use HAS today (H3).*
-- **Repeat passes:** finding changes needs the second pass to repeat the first within about 2.5 % of the flying height (Lauri's synthetic test): 2.5 m at 100 m. HAS's 20 cm target is 0.2 % at 100 m. Today's flight measures how well ordinary GNSS repeats a route.
+- **Repeat passes** *(Draft, rewritten by L 16:50 from the real flight)*: the two passes at 100 m flew a median 5 m apart sideways, up to 16 m (5 to 16 % of the flying height), flown by the app's map. The comparison still found the towel and the person on open ground, so "within 2.5 %" from the synthetic test was too strict there. What the offset costs is treetops: 83 of the 92 objects flagged were tall things seen from a different spot, and they have to be filtered out. With HAS's 20 cm both passes would see the trees from the same spot. *Open: how much a tighter repeat helps is not measured; we have one pair of passes.*
 - **Findings a crew can walk straight to:** a position good to decimetres, not metres.
 - **Inspection near the wires:** holding a precise orbit around one spot.
 - **OSNMA:** a spoofed signal shows up instead of quietly moving the drone.
@@ -52,7 +52,7 @@ Not written down anywhere before this file.
 | Sensor | Camera straight down; thermal later | 4K camera, zoom, good weather; a 3D model if there is time |
 | Output | What changed since the last pass, with its position | Close-ups and maybe a 3D model, for the repair crew |
 | Space data | Copernicus picks the stretch. Galileo HAS for repeat passes and positions. ALAN if jammed | Galileo HAS to hold position near the wires. ALAN if jammed |
-| Status | Change detection **built**, tested on synthetic objects | **Not built** |
+| Status | Change detection **Real** on one site: 2 of 3 placed items found at 100 m (`analysis/README.md`) | **Not built** |
 
 **Open:** which use case leads the pitch (M, after the mentors).
 
@@ -114,15 +114,16 @@ Each person keeps their own list below current. **Before starting something new,
 | L1 | Fix the three text errors on `analysis/corridor-scan` and merge it into `main` | 11:00 | Merge `done` (H, 16:07). Text errors `blocked`: L has no list of the three. One found and fixed by L: the console said 704 km in one place and 705 km in another (now 705 everywhere, set by `to_console.py`). **H: which are the other two?** |
 | L2 | A person checks the 10 "fly first" findings | 13:30 | `todo` |
 | L3 | Write his next steps here, including the planned backend changes | before starting them | `done` 16:30: see L10–L12. No backend is planned: the console keeps reading files |
-| L4 | `drone.py` ready for real footage: positions from the photos' GPS, distance to the line | 13:00 | `blocked`: the footage, H's experiment and `NOTES.md` are on H's Mac only. The footage has no GPS, so positions need a tower in the frame (see `docs/api-contract.md`, Open 2). L starts when the frames and notes are on his machine |
+| L4 | `drone.py` ready for real footage: positions from the photos' GPS, distance to the line | 13:00 | Ready for footage: `done` 16:50 (see L10). Positions: **Not built**; the footage has no GPS, so they are by hand from a tower (H). See L11 |
 | L5 | The drone-finding format with H (H2) | 12:00 | *Draft* `done` 16:30: `docs/api-contract.md` writes down H's `MissionFinding.footage` shape and which fields `drone.py` fills today. H to confirm; one open point on `sigmaM` |
-| L6 | `drone.py` on today's Patrol footage → findings | 19:00 | `doing` (H ran it, *Draft*): unchanged, it flags only treetops and misses the items. An experiment on top of it finds the towel and the person; the backpack is missed at 100 m. Footage, results and notes for L: H's Mac, `VCV-footage/work/NOTES.md` (not in git: it shows a person). L decides what goes into `drone.py` |
+| L6 | `drone.py` on today's Patrol footage → findings | 19:00 | `done` 16:50 for the 100 m pair (*Real, Draft*): 1,531 raw changes → 9 objects on flat ground; the towel (20 frames) and the person (19 frames) found, the backpack missed, 7 false alarms (frost on vegetation, each seen in 3 or 4 frames). Passes flew a median 5 m apart. Result and review sheet: `analysis/results/drone/test-site-100m/`. Naming the cut-outs with an AI model does not work at 100 m |
 | L7 | Flight planner: from a finding or a known fault to a drone mission (sweep at 120 m, low pass beside each inspection point), as a QGroundControl plan. *Not flown or simulated.* | | `done` (`analysis/flightplan.py`, branch `analysis/corridor-scan`) |
 | L8 | First draft of `docs/space-data.md` and the APIs list | | `done` (same branch); M to review |
 | L9 | His `AGENTS.md` (ownership, generated files, data contract, git rules) and H's (planning rules) both exist: merge them into one when his branch merges | with L1 | `done` by H in the merge; checked by L 16:15, nothing lost |
-| L10 | H's three fixes from the real footage into `drone.py`, so the script itself finds the towel and the person. L decides after reading H's notes | 19:00 | `todo`, waits on the frames and notes (as L4) |
+| L10 | H's fixes from the real footage into `drone.py`, so the script itself finds the towel and the person | 19:00 | `done` 16:50: route-following match, 2560 px, nearby-colour test, tall check, as in H's `drone_x.py`; plus joining changes into objects across frames (new). Same boxes as H's run on the frame checked |
 | L11 | `drone.py` writes findings in the `MissionFinding.footage` shape, so the test-site findings come from a script, not by hand | after L10 | `todo` |
 | L12 | Proposal (*Open*): a footage finding's `sigmaM` is its own position uncertainty, not the simulated drone's 0.1 m (`docs/api-contract.md`, Open 1) | | `done`: H decided yes (28 Nov); the mission script writes half the `lineRangeM` span |
+| L13 | The 60 m pair of passes: is the backpack found there? | 19:00 | `doing` |
 
 ### M
 

@@ -3,7 +3,7 @@
 Weekend work (night of 27–28 Nov 2026). Two parts:
 
 1. **Satellite, for the Plan view:** where did forest or ground cover disappear within 100 m of a 400 kV line? Real results for all 705 km of line in the console.
-2. **Drone, for the Fly and Report views:** what is on the ground on this pass that was not there on the last one? Built and self-tested; waiting for real footage.
+2. **Drone, for the Fly and Report views:** what is on the ground on this pass that was not there on the last one? **Real** on the team's test flight of 28 Nov: two of three placed items found. One site, Draft numbers.
 
 **What the satellite part can see:** felling, clearing and earthworks of 0.1 ha or more. **What it cannot:** one machine, a person, a small structure. That is the drone's job.
 
@@ -97,28 +97,68 @@ A felled patch scatters less cross-polarised (VH) radar signal than standing for
 
 ## Drone: pass B against pass A (`drone.py`)
 
-Needs no telemetry. Each frame of pass B is matched by image content to the frame of pass A showing the same ground, laid over it, and compared. A difference that vanishes when one frame slides a few pixels is treetop parallax, not change. Output: a box, a before/after cut-out, and a size in metres when the ground resolution is given. It does not name the object.
+Needs no telemetry. Each frame of pass B is matched by image content to the frame of pass A showing the same ground, laid over it, and compared. Four things keep treetops from drowning the result; the first four came out of H's experiment on the real footage (`drone_x.py` in the release `footage-2026-11-28`), the fifth is new:
+
+1. **Follow the route:** besides look-alike frames, also try the A frames next to the last match. Both passes fly the line in order.
+2. **Compare at 2560 px** (match at 1280), so a small object is more than a few pixels.
+3. **Nearby colours:** a pixel of B is a change only if its colour lies outside everything A shows within 40 px. A treetop seen from a slightly different spot is explained by its own neighbours.
+4. **Tall or flat:** pass B is laid over itself 2 seconds later. Things on the ground line up, treetops shift. Each change gets the share of its box that is tall.
+5. **One object, many frames:** changes that are the same spot in consecutive frames are joined into one object, kept if seen in 3 or more frames.
+
+Output: per object, the frames it was seen in, a before/after cut-out, a size in metres when the ground resolution is given, and `review.jpg`, one sheet of the flat-ground objects for a person to check. It does not name the object.
 
 ```bash
-.venv/bin/python drone.py --a PASS_A --b PASS_B --out out/drone/NAME --gsd 0.03
+.venv/bin/python drone.py --a PASS_A.mp4 --b PASS_B.mp4 --out out/drone/NAME --gsd 0.039
 ```
 
-**Self-test, all SYNTHETIC** (`--selftest`): frames of one public top-down drone clip stand in for two passes, flown a little apart; seven flat-coloured objects (car, tarp, pallet, ladder, person-sized, green tarp, grey crate) are pasted into "pass B". 10 frame pairs per row.
+### Real footage: the team's test site, 28 Nov 2026 (Real, Draft, one site)
+
+Two passes at 100 m over an 800 m stretch of a 110 kV line in frosty forest, 13 minutes apart, 4K video straight down, no position data. For pass B the team placed a red towel, a standing person and a black backpack. Footage: release `footage-2026-11-28`. Result: `results/drone/test-site-100m/`.
+
+| | The script as it was last night (H's run) | Now |
+|---|---|---|
+| Frames of pass B matched to pass A | 111 of 195 | 184 of 195 |
+| Changes flagged, frame by frame | 2,562, mostly treetops | 1,531 |
+| Objects seen in 3 or more frames | not built | 92 |
+| ... of them on flat ground | not built | **9** |
+| Red towel, 1.5 x 1.1 m | missed: its frames found no match | **found:** one object, 20 frames in a row |
+| Person standing, 0.7 x 0.5 m from above | missed | **found:** one object, 19 frames in a row |
+| Black backpack | missed | **missed** |
+
+- **The other 7 flat-ground objects** were each seen in 3 or 4 frames: frost or snow on low vegetation that differed between the passes (an AI model's reading of `review.jpg`, not checked by a person). The two real items are the only ones seen in more than 4 frames. A rule "seen for most of the time it was in view" would leave just those two; it is not built, and it would be a rule chosen after seeing the answer.
+- **How far apart the passes flew:** pass A's picture centre lands a median 5.0 m to the side in pass B (9 frames in 10 within 14.4 m, largest 16.4 m), and pass A flew about 2 m lower. That is 5 to 16 % of the flying height, from a pilot repeating a route by the app's map. A Galileo HAS position (20 cm) would make it 0.2 %.
+- **Speed:** about 1.5 s per 4K frame on a laptop, 5 to 9 minutes for the pass.
+- **Naming at 100 m does not work** (`--describe`, an AI model's reading). Shown the 9 cut-outs, the model called the towel "a small red-and-white object ... its identity is unclear" and the person "a small dark blob". It did sort 3 of the 7 false alarms as light or vegetation only. At 4 cm per pixel there is not enough picture to name anything. That is what the close look is for.
+- **Limits:**
+  - The thresholds were chosen on this footage. One site, one day, one kind of ground (frost, no leaves).
+  - The backpack is missed: within 1.5 m of it pass A shows soil just as dark, so the nearby-colours test explains it away.
+  - Sizes rest on a guessed ground resolution (0.039 m per pixel, from an assumed 73 degree lens): good to about 15 %.
+  - No positions: the footage has no GPS. The console's three positions were placed by hand from a tower in the picture (`docs/api-contract.md`).
+
+### Self-test, all SYNTHETIC (`--selftest`)
+
+Frames of one public top-down drone clip stand in for two passes flown a little apart; seven flat-coloured objects (car, tarp, pallet, ladder, person-sized, green tarp, grey crate) are pasted into "pass B". 10 frame pairs per row, single frames compared, so without the tall check and without joining into objects. Re-run 28 Nov with the comparison as it is now.
 
 | Offset between passes, as share of flying height | Objects found | False alarms per frame |
 |---|---|---|
-| 0.8 % | 70 of 70 | 0.3 |
-| 1.2 % | 70 of 70 | 0.2 |
-| 2.5 % | 70 of 70 | 0.6 |
-| 4.9 % | 70 of 70 | 1.8 |
-| 9.7 % | 69 of 70 | 6.3 |
+| 0.4 % | 69 of 70 | 1.9 |
+| 1.2 % | 68 of 70 | 1.3 |
+| 2.5 % | 70 of 70 | 1.8 |
+| 4.9 % | 67 of 70 | 1.0 |
+| 9.7 % | 68 of 70 | 2.6 |
 
-- Reading: keep the repeat pass within about 2.5 % of the flying height (2.5 m at 100 m, 1 m at 40 m) and false alarms stay under one per frame. A hand-flown repeat will not hold that at low height. A 20 cm position (Galileo HAS) is 0.2 % at 100 m.
-- The clip has few tall trees, so 2.5 % is optimistic for forest.
-- Pasted objects have hard edges and a black shadow, which is the easy case. One clip, one landscape. Real objects will be harder; the morning flight decides.
-- The real path (`--a`, `--b` on two folders) was run once on the same clip with objects planted in 2 of 10 frames: all 14 found, nothing flagged in the other 8, about 2.4 s per frame pair on a laptop.
-- **Naming (`--describe`, optional):** each cut-out goes to Claude Opus 5.5 on Amazon Bedrock (EU inference profile, Stockholm), which answers with a kind (vehicle, machine, person, stored material, structure, ground works, vegetation change, light or shadow only, cannot tell) and one sentence. Credentials come from the usual AWS chain: `AWS_PROFILE=<your profile> .venv/bin/python drone.py --describe --out out/drone/NAME`. Run on the 14 synthetic cut-outs: all 14 answered; 9 came back "cannot tell", which is right for flat pasted rectangles. That proves the plumbing, not the naming. The comparison itself never calls a model.
-- Not built yet: merging the same object across frames, position on the map, distance to the line.
+- Last night's version of this table (0.2 to 0.6 false alarms up to 2.5 %, 6.3 at 9.7 %) led to "keep the repeat pass within 2.5 % of the flying height". The real passes were 5 to 16 % apart and the two items were still found, so that reading was too strict for objects on open ground. What a wide offset costs is treetops: 83 of the 92 objects are tall things.
+- Pasted objects have hard edges and a black shadow. The misses are the grey crate, the pallet and the green tarp: low contrast against their surroundings, like the real backpack.
+
+### Naming (`--describe`, optional)
+
+The cut-out of each flat-ground object goes to Claude Opus 5.5 on Amazon Bedrock (EU inference profile, Stockholm), which answers with a kind (vehicle, machine, person, stored material, structure, ground works, vegetation change, light or shadow only, cannot tell) and one sentence. Credentials come from the usual AWS chain: `AWS_PROFILE=<your profile> .venv/bin/python drone.py --describe --out out/drone/NAME`. The comparison itself never calls a model.
+
+### Not built
+
+- Position on the map and distance to the line (needs a known point in the frame; see `docs/api-contract.md`).
+- A second look at lower height feeding the naming.
+- Anything for the backpack: a low-contrast object on similar ground.
 
 ## From a trigger to a route (`flightplan.py`)
 

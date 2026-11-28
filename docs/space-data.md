@@ -35,7 +35,7 @@ What the satellite step proves and does not:
 | OSNMA authentication | Detecting spoofing: when it fails, or Galileo and the camera disagree, the drone distrusts GNSS | **Simulated** |
 | Open service | Fallback when HAS has not settled | **Simulated** |
 
-No Galileo signal was received or processed this weekend. Why HAS matters to the picture comparison is measured, though: repeat passes must coincide within about 2.5 % of flying height (2.5 m at 100 m), and 20 cm is 0.2 %.
+No Galileo signal was received or processed this weekend. What we did measure (Draft, one pair of passes): two passes at 100 m, flown by the drone app's map on ordinary positioning, were a median 5 m apart sideways and up to 16 m. Two of three placed items were still found on open ground, but most of what the comparison flagged (83 of 92 objects) was treetops seen from a different spot, which then had to be filtered out. At HAS's 20 cm target both passes would see the trees from the same spot. How much that helps is not measured yet.
 
 ## Not space data
 
