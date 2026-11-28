@@ -147,23 +147,25 @@ Each person keeps their own list below current. **Before starting something new,
 2. Inspect: a close-up set of one spot, enough for a 3D model.
 3. Twenty to thirty seconds of video for the pitch.
 
-**Patrol, about 15 minutes**
+**Where (checked Sat 11:40 against Traficom's drone zones and Fintraffic Sky's danger areas; confirm on site with "Create a drone plan"):**
 
-1. A straight leg of 1–2 km along something line-like: a road, a forest edge, or a power-line corridor at a safe distance. Forest and open ground mixed.
-2. A **waypoint mission**, so both passes fly the same route. 100–120 m, camera straight down, a photo every 1–2 s (or 4K video), locked exposure if possible.
-3. **Pass A.**
-4. **Change the scene:** move a car about 10 m, a person standing still in the open, a tarp, a ladder or pallet, one object at the forest edge (the hard case). A phone photo of each with its position: that's the answer key.
-5. **Pass B:** the same mission file, unchanged. This also measures how well ordinary GNSS repeats a route, the baseline HAS improves on.
-6. If the drone has a thermal camera, record one pass with it too.
+- **Not Espoo south of Niipperi:** temporary military danger area EFD569A–J (NOTAM A6651/26), ground to 1300 ft, drones and flares, active 26 Nov–4 Dec 18:00. Mankkaa is inside it.
+- **Plan A:** Fingrid 400 kV line in Nurmijärvi forest, about 22 km north of Otaniemi: 1 km stretch from 60.3838 N 24.8381 E to 60.3881 N 24.8222 E. 90 % forest around it (WorldCover). Helsinki-Vantaa's drone zone starts at 120 m here; a zone starting at 50 m is 2.7 km south-east.
+- **Plan B:** Fingrid 110 kV line, about 7 km from Otaniemi: 800 m stretch from 60.2445 N 24.8164 E to 60.2487 N 24.8281 E. 94 % forest, some houses within 350 m. Danger area 2.8 km away. Same 120 m zone.
 
-**Inspect, about 15 minutes**
+**Patrol:** one pair of passes at 100 m, 4K video straight down, steady speed, 30–50 m to the side of the line so the corridor is in frame. No GPS log: screenshot the drone app's map at the start and end of each pass.
 
-1. One spot standing in for a known problem: a mast, a building, or a pylon at a safe distance.
-2. A slow orbit at about 50 m height, radius 30–50 m, camera angled down at the spot (about 45°), 4K, a photo every 2 s.
-3. A second orbit at another height or radius if the battery allows (better 3D).
-4. A few zoomed stills of details, as a repair crew would want.
+| | Pass A | Pass B |
+|---|---|---|
+| Red towel (easy) | Spot 1, in the corridor | Moved about 10 m |
+| H, standing (medium) | At take-off, off the route | Spot 3, in the open |
+| Black backpack (hard) | Not there | Spot 2, corridor edge |
 
-**Then:** the pitch video, and a notes file (drone and camera model, heights, times, what was placed where). Upload the original files, not re-encoded, to the shared folder.
+A phone photo of each spot with the time: that's the answer key. L: run `drone.py` on full 4K frames, since the 1280 px working width hides objects under about 0.8 m² at 100 m. The alignment between the passes also measures how far ordinary GNSS drifted: the baseline Galileo HAS improves on.
+
+**Inspect:** a slow orbit around the items at 30–40 m height, radius about 30 m, camera at about 45°, 4K. Then hover and zoom on the backpack.
+
+**Then:** the pitch video, a notes file (drone and camera model, heights, times, what was placed where), and the original files in the shared folder.
 
 ## 9. Not this weekend
 
