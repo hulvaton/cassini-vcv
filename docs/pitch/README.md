@@ -3,6 +3,7 @@
 **Status: Draft, Sun 29 Nov 2026 (updated before the pitch), H.** A snapshot of the live deck (a Claude Slides artifact owned by H) for the team to use as reference.
 
 - [`vcv-pitch-deck-wip.pdf`](vcv-pitch-deck-wip.pdf): the 9 slides. The video slide shows a still.
+- [`vcv-pitch-deck.pptx`](vcv-pitch-deck.pptx): PowerPoint with speaker notes and the video embedded on slide 6 (plays on click). Slides are images of the live deck, so their text is not editable.
 - [`vcv-pitch-video.mp4`](vcv-pitch-video.mp4): the 43 s video from slide 6 on its own (H.264, no sound).
 - [`index.html`](index.html): the same slides as one web page, with the video playing (open it in a browser).
 - [`source/`](source/): the slide files (`slides/*.html`, shared styles in `deck.css`, order in `deck.json`) and their pictures and video in `assets/`. Speaker notes are the `<aside>` at the end of each slide.
