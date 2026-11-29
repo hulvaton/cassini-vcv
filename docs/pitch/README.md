@@ -8,6 +8,12 @@
 - [`index.html`](index.html): the same slides as one web page, with the video playing (open it in a browser).
 - [`source/`](source/): the slide files (`slides/*.html`, shared styles in `deck.css`, order in `deck.json`) and their pictures and video in `assets/`. Speaker notes are the `<aside>` at the end of each slide.
 
+## Version for the pitch (L, Sun 29 Nov, 13:20)
+
+- `vcv-pitch-deck.pptx` and `vcv-pitch-video.mp4` now carry the 51 s video: the Plan and Fly parts slowed 1.3x, a fixed-wing drone picture following the route in the Fly part with "100 m", and "VCV visual navigation" in the Fly subtitle. The video is set to start by itself on slide 6 (not yet checked in PowerPoint).
+- `vcv-pitch-deck-backup-no-video.pptx` / `.pdf`: the same deck with four stills in place of the video.
+- The PDF `vcv-pitch-deck-wip.pdf` and the slide sources below are H's earlier snapshot, with the 43 s video's still.
+
 ## The video (slide 6)
 
 `source/assets/vcv-plan-fly-report.mp4`, 43 s, no sound. Lauri's Plan and Patrol video at 0.6× speed in the deck's colours and fonts, with the Fly part cut in between:
