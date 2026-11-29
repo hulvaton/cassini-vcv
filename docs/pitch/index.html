@@ -107,9 +107,11 @@ section.cover::after, section.accent::after { content: ""; }
 .person.end { align-items: flex-end; text-align: right; }
 .person .role { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-dark); }
 .person .orgs { font-size: 26px; line-height: 1.35; color: #E6ECE8; }
+.person .ptitle { font-size: 26px; line-height: 1.3; color: #E6ECE8; }
 .person { width: 520px; }
 .person.end { width: 600px; }
-.logos { display: flex; gap: 12px; margin-top: 14px; }
+.logos { display: flex; gap: 12px; margin-top: 6px; align-items: center; }
+.person .xp { font-size: 22px; font-weight: 600; letter-spacing: 1px; color: #BCCAC3; margin-top: 14px; }
 .chip { display: flex; align-items: center; gap: 10px; height: 76px; box-sizing: border-box; padding: 0 18px; background: #F2F0E9; border-radius: 10px; }
 .chip .chip-t { font-size: 24px; font-weight: 600; color: #13211C; white-space: nowrap; }
 section.dark .team-credit { color: #D5DDD9; width: 1500px; }
@@ -119,9 +121,8 @@ section.dark .team-credit { color: #D5DDD9; width: 1500px; }
 </style></head><body><section id="cover" class="dark cover" data-transition="fade">
 <p class="eyebrow">Team 14 · 12th CASSINI Hackathon · Espoo</p>
 <h1 class="cover-title fade-up" style="font-size:100px" data-fit="grow">Our critical infrastructure is not protected well enough.</h1>
-<p class="cover-sub fade-up" style="--i:1">Power grids, transportation lines and xxx face more diverse risks than before.</p>
+<p class="cover-sub fade-up" style="--i:1">Power grids, transportation lines and telecom lines face more diverse risks than before.</p>
 <div class="spacer"></div>
-<p class="cover-meta">Draft deck · 28 Nov 2026</p>
 <aside>The risks against critical infrastructure have diversified. While we rely on it every day, it is not protected well enough.</aside>
 </section>
 <section id="problem">
@@ -129,18 +130,20 @@ section.dark .team-credit { color: #D5DDD9; width: 1500px; }
 <h2>Monitoring the grid is slow, expensive and inefficient.</h2>
 <p class="lede">Power lines run for thousands of kilometres through diverse terrains. The verification people trust is a line worker walking there and looking.</p>
 <div class="stats two">
-<div class="stat fade-up"><p class="num">[__ km]</p><p class="label">of line one grid operator has to keep watch over</p></div>
+<div class="stat fade-up"><p class="num">14,500 km</p><p class="label">of high-voltage transmission line in Finland</p><p class="label" style="margin-top:8px">…out of <b style="color:#B93E0C">~200,000 km</b> of overhead power line in total</p></div>
 <div class="stat fade-up" style="--i:1"><p class="num">~10 km</p><p class="label">walked to look at a single spot (grid operator’s mentors, 28 Nov)</p></div>
 </div>
-<p class="foot">VCV · CASSINI Hackathon 2026</p>
-<aside>Take e.g. power lines. The common way today of monitoring the risks against them is slow, expensive and inefficient, and it often still relies on human eyes.</aside>
+<p class="foot" style="width:1500px">Sources: Finland’s transmission grid operator · Energy Authority data, our estimate (overhead total)</p>
+<aside>Take e.g. power lines. The common way today of monitoring the risks against them is slow, expensive and inefficient, and it often still relies on human eyes.
+
+If asked about ~200,000 km: about half of Finland’s 400,000 km electricity network is still overhead; the rest is underground cable. Our sum by voltage level: ~14,500 km transmission, ~85,600 km of 20 kV and ~95,000 km of 400 V overhead line.</aside>
 </section>
 <section id="stakes">
 <p class="eyebrow">The stakes</p>
 <h2>If the grid fails, everyone pays.</h2>
 <div class="cards">
 <div class="card fade-up"><p class="tag">Storm Hannes · Finland · Dec 2025</p><p class="big">185,000</p><p class="text">households without power. One network company counted 20,000 trees fallen on its lines alone.</p></div>
-<div class="card fade-up" style="--i:1"><p class="tag">Iberian blackout · Apr 2025</p><p class="big">58 million</p><p class="text">people without power for about 10 hours. Losses estimated at up to €1.6 billion.</p></div>
+<div class="card fade-up" style="--i:1"><p class="tag">Iberian blackout · Apr 2025</p><p class="big">58 million</p><p class="text">people without power for about 10 hours. Losses estimated at up to 1.6 billion€.</p></div>
 <div class="card fade-up" style="--i:2"><p class="tag">Finland</p><p class="big">70 %</p><p class="text">of the land is forest. Almost every kilometre of line runs through trees.</p></div>
 </div>
 <p class="foot" style="width:1500px">Sources: Elenia and Finnish Energy (Hannes) · Euronews, CEOE estimate (Iberia) · NHESS 2025 (forest cover)</p>
@@ -158,7 +161,7 @@ section.dark .team-credit { color: #D5DDD9; width: 1500px; }
 <p class="cap"><b>Copernicus Sentinel-2, 10 m pixels.</b> July 2025 against July 2026; the pink line is the power line, yellow is what changed.</p>
 </div>
 </div>
-<p class="foot">VCV · CASSINI Hackathon 2026</p>
+<p class="foot" style="width:1500px">Contains modified Copernicus Sentinel data 2025–2026 · Line route © OpenStreetMap contributors</p>
 <aside>We could use EU satellite data for monitoring, but the free data is not currently precise enough.</aside>
 </section>
 <section id="closer" class="accent" style="justify-content:center">
@@ -172,31 +175,31 @@ section.dark .team-credit { color: #D5DDD9; width: 1500px; }
 <section id="hook" class="dark" style="justify-content:center" data-transition="fade">
 <h1 class="fade-up" style="max-width:1600px">46 people died on a Spanish railway this January.</h1>
 <h2 class="fade-up" style="--i:3;margin-top:56px;color:#F0884A">The rail had broken the day before. Nobody saw it.</h2>
-<p class="foot" style="width:1500px">Adamuz, 18 Jan 2026. Cause still under investigation; broken rail is the leading suspect (Spanish Civil Guard, via Euronews).</p>
-<aside>Better awareness can save money, but it can also save lives. The risks against critical infrastructure go beyond power lines. This January, 46 people died in a railway accident in Spain. Investigators believe a broken rail went unnoticed.</aside>
+<aside>Better awareness can save money, but it can also save lives. The risks against critical infrastructure go beyond power lines. This January, 46 people died in a railway accident in Spain. Investigators believe a broken rail went unnoticed.
+
+If asked for the source: Adamuz, 18 Jan 2026. The Spanish Civil Guard reported that the track broke the day before and went undetected (Euronews, Apr 2026); the official investigation is still open.</aside>
 </section>
 <section id="cost">
 <p class="eyebrow">The cost</p>
 <h2>A fraction of what it costs to look today.</h2>
-<div class="stats three">
-<div class="stat fade-up"><p class="num">€3.55</p><p class="label">our cost per km flown, at full capacity, with the core team flying</p></div>
+<div class="stats two">
+<div class="stat fade-up"><p class="num">3.55€</p><p class="label">our cost per km flown</p></div>
 <div class="stat fade-up" style="--i:1"><p class="num">50,000 km</p><p class="label">flown a year by one fleet of 10 drones</p></div>
-<div class="stat fade-up" style="--i:2"><p class="num">€5</p><p class="label">per flight minute, and one fleet pays for itself</p></div>
 </div>
-<p class="lede" style="margin-top:56px">Against <b>[€__ per km]</b> on foot and <b>[€__ per km]</b> by helicopter.</p>
-<p class="note">Our own Draft estimates: €149,000 fixed a year, €1.90 variable per minute. At 60 km/h one minute is one km flown; one km of line takes 1 to 3 km of flight, depending on the route.</p>
-<p class="foot">VCV · CASSINI Hackathon 2026</p>
+<p class="lede" style="margin-top:56px">Against <b>~50–200€ per km</b> on foot and <b>~200–600€ per km</b> by helicopter.</p>
+<p class="foot" style="width:1500px">Our figures: own estimates ·Foot and helicopter: industry estimates for corridor inspection (Rigzone, USD figures, rounded)</p>
 <aside>Rail infrastructure is just one more case where our product can offer extra awareness, cost-effectively. We have estimated that we can offer the same coverage up to 20 times cheaper than the current practice.</aside>
 </section>
 <section id="team" class="dark">
 <img src="source/assets/team.jpg" alt="Miska, Lauri and Matias, left to right, on a cobbled square in front of a gothic town hall with flags, illustrated in a warm purple evening light" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover">
-<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg, rgba(16,32,27,0.94) 0%, rgba(16,32,27,0.55) 24%, rgba(16,32,27,0) 40%, rgba(16,32,27,0) 56%, rgba(16,32,27,0.95) 82%)"></div>
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg, rgba(16,32,27,0.94) 0%, rgba(16,32,27,0.55) 24%, rgba(16,32,27,0) 40%, rgba(16,32,27,0) 50%, rgba(16,32,27,0.96) 76%)"></div>
 <p class="eyebrow">The team</p>
 <h2>14 - VCV</h2>
 <div class="spacer"></div>
 <div class="people">
 <div class="person">
-<p class="role">Business</p><h3>Miska</h3>
+<p class="role">Business</p><h3>Miska</h3><p class="ptitle">Defence R&amp;D</p>
+<p class="xp">XP from:</p>
 <div class="logos">
 <div class="chip"><img src="source/assets/logo-finnish-defence-forces.png" alt="Finnish Defence Forces" style="width:41px;height:48px;object-fit:contain"></div>
 <div class="chip"><img src="source/assets/logo-nato.png" alt="NATO" style="width:96px;height:48px;object-fit:contain"></div>
@@ -204,7 +207,8 @@ section.dark .team-credit { color: #D5DDD9; width: 1500px; }
 </div>
 </div>
 <div class="person mid">
-<p class="role">Tech</p><h3>Lauri</h3>
+<p class="role">Tech</p><h3>Lauri</h3><p class="ptitle">AI Product Engineering Manager</p>
+<p class="xp">XP from:</p>
 <div class="logos">
 <div class="chip"><img src="source/assets/logo-valuatum.png" alt="Valuatum" style="width:184px;height:52px;object-fit:contain"></div>
 <div class="chip"><img src="source/assets/logo-athlos.png" alt="Athlos" style="width:100px;height:56px;object-fit:contain"></div>
@@ -212,7 +216,8 @@ section.dark .team-credit { color: #D5DDD9; width: 1500px; }
 </div>
 </div>
 <div class="person end">
-<p class="role">Product</p><h3>Matias</h3>
+<p class="role">Product</p><h3>Matias</h3><p class="ptitle">AI Innovation Manager</p>
+<p class="xp">XP from:</p>
 <div class="logos">
 <div class="chip"><img src="source/assets/logo-supercell.png" alt="Supercell" style="width:59px;height:48px;object-fit:contain"></div>
 <div class="chip"><img src="source/assets/logo-forbes-30-under-30.png" alt="Forbes 30 Under 30" style="width:57px;height:56px;object-fit:contain"></div>
@@ -220,7 +225,6 @@ section.dark .team-credit { color: #D5DDD9; width: 1500px; }
 </div>
 </div>
 </div>
-<p class="foot team-credit">Data: Copernicus Sentinel-1 and Sentinel-2 (ESA), OpenStreetMap contributors. Drone footage: the team, 28 Nov 2026.</p>
 <aside>Here is our team, experienced in AI engineering, security and international business. Thank you and we are happy to answer your questions.</aside>
 </section>
 </body></html>
