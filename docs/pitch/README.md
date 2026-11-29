@@ -1,8 +1,9 @@
 # Pitch deck (WIP)
 
-**Status: Draft, Sun 29 Nov 2026, H.** A snapshot of the live deck (a Claude Slides artifact owned by H) for the team to use as reference.
+**Status: Draft, Sun 29 Nov 2026 (updated before the pitch), H.** A snapshot of the live deck (a Claude Slides artifact owned by H) for the team to use as reference.
 
 - [`vcv-pitch-deck-wip.pdf`](vcv-pitch-deck-wip.pdf): the 9 slides. The video slide shows a still.
+- [`vcv-pitch-video.mp4`](vcv-pitch-video.mp4): the 43 s video from slide 6 on its own (H.264, no sound).
 - [`index.html`](index.html): the same slides as one web page, with the video playing (open it in a browser).
 - [`source/`](source/): the slide files (`slides/*.html`, shared styles in `deck.css`, order in `deck.json`) and their pictures and video in `assets/`. Speaker notes are the `<aside>` at the end of each slide.
 
@@ -14,10 +15,10 @@
 - Fly: a simulated flight on real Copernicus data (ALAN experiment E52), no GNSS.
 - Patrol: the team's real test flight, 28 Nov 2026. The comparison flagged the red cloth and the person; the backpack was spotted on review.
 
-## Still open
+## Figures and their sources
 
-- Placeholders: "xxx" in the cover subtitle, the km of line on slide 2, and the cost per km on foot and by helicopter on slide 8. Public sources only.
-- Slide 8's speaker note claims "up to 20 times cheaper than the current practice": needs the slide's foot and helicopter figures to back it.
+- Slide 2: 14,500 km of transmission line (Finland's transmission grid operator); ~200,000 km of overhead line in total is our estimate from Energy Authority network data, about half of the 400,000 km network (Finnish Energy).
+- Slide 8: our cost per km flown is our own estimate ([`docs/costs.md`](../costs.md)); foot and helicopter costs are industry estimates for corridor inspection (Rigzone), given there in USD and rounded to euros.
 
 ## Where the content comes from
 

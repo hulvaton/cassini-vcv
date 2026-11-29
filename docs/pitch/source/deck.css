@@ -107,9 +107,11 @@ section.cover::after, section.accent::after { content: ""; }
 .person.end { align-items: flex-end; text-align: right; }
 .person .role { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-dark); }
 .person .orgs { font-size: 26px; line-height: 1.35; color: #E6ECE8; }
+.person .ptitle { font-size: 26px; line-height: 1.3; color: #E6ECE8; }
 .person { width: 520px; }
 .person.end { width: 600px; }
-.logos { display: flex; gap: 12px; margin-top: 14px; }
+.logos { display: flex; gap: 12px; margin-top: 6px; align-items: center; }
+.person .xp { font-size: 22px; font-weight: 600; letter-spacing: 1px; color: #BCCAC3; margin-top: 14px; }
 .chip { display: flex; align-items: center; gap: 10px; height: 76px; box-sizing: border-box; padding: 0 18px; background: #F2F0E9; border-radius: 10px; }
 .chip .chip-t { font-size: 24px; font-weight: 600; color: #13211C; white-space: nowrap; }
 section.dark .team-credit { color: #D5DDD9; width: 1500px; }
